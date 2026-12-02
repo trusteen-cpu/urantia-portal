@@ -1,6 +1,7 @@
 /* 회원 확인 (2026-11-13) — 모든 페이지 <head> 맨 앞에:  <script src="/auth.js"></script>
    - 첫 화면(/)·가입(/join/)·로그인(/login/)·관리자(/join/admin.html)는 누구나 본다.
    - 첫 화면에서는 메뉴가 다 보이지만, 회원이 아니면 메뉴를 누를 때 가입 안내가 뜬다.
+   - 책에 인쇄된 오디오북 주소(아래 OPEN 목록)도 누구나 본다.
    - 그 밖의 모든 화면은 회원이 아니면 내용 대신 가입 안내를 보인다.
    - 회원 정보는 urantia-members 워커(/api/me)로 확인하고, 30분 동안 이 창에 기억한다.
    이 확인은 브라우저 안에서 하는 것이라, 일부러 자바스크립트를 끄면 지나갈 수 있다(사용자에게 설명함). */
@@ -29,6 +30,10 @@
   var PUBLIC = ['/', '/join/', '/join/admin.html', '/login/'];
   var isHome = path === '/';
   var isPublic = PUBLIC.indexOf(path) >= 0;
+  // 책에 인쇄된 오디오북 주소(QR)는 로그인 없이 연다 (2026-12-02 사용자 결정):
+  // A New Reader's Guide(/audiobook/en/nr01~12/), Core Doctrines(/mirror/audiobook-en/), 유란시아서 핵심 교리(/mirror/audiobook-kr/)
+  var OPEN = ['/audiobook/en/nr', '/mirror/audiobook-en/', '/mirror/audiobook-kr/'];
+  for (var oi = 0; oi < OPEN.length; oi++) if (path.indexOf(OPEN[oi]) === 0) return;
   var root = document.documentElement;
   var next = location.pathname + location.search + location.hash;
 
