@@ -45,6 +45,19 @@ tr.out td{background:#fbf0ef;color:#8a6a66}
 .st{font-weight:700;color:var(--teal);white-space:nowrap}.st.x{color:var(--crimson)}
 .empty{padding:30px;text-align:center;color:var(--dim)}
 .oldnote{margin:0 0 10px;padding:10px 12px;background:#fdf6ea;border-radius:8px;font-size:13px}
+.vcards{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.vcard{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.vcard .k{font-size:12.5px;color:var(--dim)}.vcard .v{font-size:26px;font-weight:700;color:var(--navy)}
+.vchart{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 10px 6px;margin-bottom:12px;overflow-x:auto}
+.vbars{display:flex;align-items:flex-end;gap:3px;height:150px;min-width:560px}
+.vbar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;height:100%}
+.vbar .m{width:100%;background:var(--teal);border-radius:3px 3px 0 0}.vbar .a{width:100%;background:#d8cfb8}
+.vbar .c{font-size:10.5px;color:var(--dim);margin-bottom:2px}.vbar.on .m{background:var(--gold)}
+.vdays{display:flex;gap:3px;min-width:560px;font-size:10px;color:var(--dim)}.vdays span{flex:1;text-align:center}
+.vleg{font-size:12px;color:var(--dim);margin-top:6px}.vleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.vnames{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.vnames h3{margin:0 0 10px;font-size:15px;color:var(--navy)}
+.vnames ol{margin:0;padding-left:22px;columns:3 200px}.vnames li{padding:2px 0;break-inside:avoid}.vnames li small{color:var(--dim);margin-left:6px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -57,7 +70,7 @@ tr.out td{background:#fbf0ef;color:#8a6a66}
     <div class="err" id="lerr"></div>
   </div>
   <div id="app" hidden>
-    <div class="tabs"><button class="on" data-t="users">정회원</button><button data-t="old">예전 가입 원서 (11월 13일 이전)</button>
+    <div class="tabs"><button class="on" data-t="users">정회원</button><button data-t="old">예전 가입 원서 (11월 13일 이전)</button><button data-t="visits">방문 통계</button>
       <span style="flex:1"></span><button class="ghost" id="reload">새로 읽기</button><button class="ghost" id="out">닫기</button></div>
 
     <section id="users">
@@ -87,6 +100,18 @@ tr.out td{background:#fbf0ef;color:#8a6a66}
         <tbody id="otb"></tbody>
       </table></div>
     </section>
+    <section id="visits" hidden>
+      <div class="vcards">
+        <div class="vcard"><div class="k">오늘 들어온 회원</div><div class="v" id="vToday">–</div></div>
+        <div class="vcard"><div class="k">오늘 회원 아닌 방문 (브라우저 수)</div><div class="v" id="vAnon">–</div></div>
+        <div class="vcard"><div class="k">최근 7일 들어온 회원 (중복 없이)</div><div class="v" id="vWeek">–</div></div>
+        <div class="vcard"><div class="k">최근 30일 들어온 회원 (중복 없이)</div><div class="v" id="vMonth">–</div></div>
+      </div>
+      <div class="vchart"><div class="vbars" id="vbars"></div><div class="vdays" id="vdays"></div>
+        <div class="vleg"><i style="background:var(--teal)"></i>회원<i style="background:#d8cfb8"></i>회원 아닌 방문 · 막대를 누르면 그날 명단이 나옵니다</div></div>
+      <div class="vnames"><h3 id="vTitle"></h3><ol id="vList"></ol></div>
+      <p class="oldnote" style="margin-top:12px">회원은 하루에 한 번, 처음 들어온 시각(한국 시각)으로 기록됩니다. 회원 아닌 방문은 브라우저 하나를 하루 한 명으로 셉니다. 2026년 12월 4일부터 기록합니다.</p>
+    </section>
     <div class="err" id="err"></div>
   </div>
 </main>
@@ -109,6 +134,7 @@ function load() {
   $('err').textContent = '';
   return Promise.all([call('GET', '/api/users'), call('GET', '/api/members')]).then(function (x) {
     users = x[0].rows; olds = x[1].rows; $('login').hidden = true; $('app').hidden = false; draw(); drawOld();
+    if (!$('visits').hidden) loadVisits();
   }).catch(fail);
 }
 function shown() {
@@ -151,9 +177,32 @@ $('lf').addEventListener('submit', function (e) {
 document.querySelectorAll('.tabs [data-t]').forEach(function (b) {
   b.addEventListener('click', function () {
     document.querySelectorAll('.tabs [data-t]').forEach(function (x) { x.classList.toggle('on', x === b); });
-    $('users').hidden = b.dataset.t !== 'users'; $('old').hidden = b.dataset.t !== 'old';
+    $('users').hidden = b.dataset.t !== 'users'; $('old').hidden = b.dataset.t !== 'old'; $('visits').hidden = b.dataset.t !== 'visits';
+    if (b.dataset.t === 'visits') loadVisits();
   });
 });
+var vdays = [], vpick = 0;
+function loadVisits() {
+  return call('GET', '/api/visits?days=30').then(function (j) { vdays = j.days || []; vpick = 0; drawVisits(); }).catch(fail);
+}
+function uniq(n) { var s = {}; vdays.slice(0, n).forEach(function (d) { d.members.forEach(function (m) { s[m.uid] = 1; }); }); return Object.keys(s).length; }
+function drawVisits() {
+  if (!vdays.length) return;
+  $('vToday').textContent = vdays[0].members.length + '명'; $('vAnon').textContent = vdays[0].anon + '명';
+  $('vWeek').textContent = uniq(7) + '명'; $('vMonth').textContent = uniq(30) + '명';
+  var rev = vdays.slice().reverse(), max = 1;
+  rev.forEach(function (d) { max = Math.max(max, d.members.length + d.anon); });
+  $('vbars').innerHTML = rev.map(function (d, i) {
+    var k = rev.length - 1 - i, mh = d.members.length / max * 130, ah = d.anon / max * 130;
+    return '<div class="vbar' + (k === vpick ? ' on' : '') + '" data-k="' + k + '" title="' + d.date + ' · 회원 ' + d.members.length + '명 · 회원 아닌 방문 ' + d.anon + '명">' +
+      '<span class="c">' + (d.members.length || '') + '</span><div class="a" style="height:' + ah + 'px"></div><div class="m" style="height:' + mh + 'px"></div></div>';
+  }).join('');
+  $('vdays').innerHTML = rev.map(function (d, i) { return '<span>' + ((rev.length - 1 - i) % 5 === 0 ?d.date.slice(5).replace('-', '/') : '') + '</span>'; }).join('');
+  var d = vdays[vpick];
+  $('vTitle').textContent = d.date + (vpick === 0 ? ' (오늘)' : '') + ' 들어온 회원 ' + d.members.length + '명 · 회원 아닌 방문 ' + d.anon + '명';
+  $('vList').innerHTML = d.members.length ? d.members.map(function (m) { return '<li>' + esc(m.name) + '<small>' + esc(m.t) + '</small></li>'; }).join('') : '<li style="list-style:none;color:var(--dim)">이날 들어온 회원이 없습니다.</li>';
+}
+$('vbars').addEventListener('click', function (e) { var b = e.target.closest('.vbar'); if (!b) return; vpick = Number(b.dataset.k); drawVisits(); });
 $('q').addEventListener('input', draw); $('fst').addEventListener('change', draw);
 $('reload').addEventListener('click', load);
 $('out').addEventListener('click', function () { KEY = ''; users = []; olds = []; try { sessionStorage.removeItem('memberKey'); } catch (x) {} $('key').value = ''; $('app').hidden = true; $('login').hidden = false; $('tb').innerHTML = $('otb').innerHTML = ''; });

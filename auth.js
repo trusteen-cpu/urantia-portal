@@ -99,6 +99,22 @@
   }
   function whenBody(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
 
+  // 방문 알림 (2026-12-04): 한 브라우저가 하루에 한 번(로그인하면 한 번 더) 워커에 알린다. 관리자 화면의 「방문 통계」에 쓰인다.
+  function seen() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);       // 한국 날짜
+    var mark = d + (A.isMember() ? 'm' : 'a');
+    if (get(localStorage, 'urSeen') === mark) return;
+    var id = get(localStorage, 'urVid');
+    if (!/^[0-9a-f]{16}$/.test(id)) {
+      id = ''; for (var i = 0; i < 16; i++) id += Math.floor(Math.random() * 16).toString(16);
+      set(localStorage, 'urVid', id);
+    }
+    try {
+      fetch(API + '/api/visit', { method: 'POST', keepalive: true, headers: A.headers({ 'content-type': 'application/json' }), body: JSON.stringify({ id: id }) })
+        .then(function (r) { if (r.ok) set(localStorage, 'urSeen', mark); }).catch(function () {});
+    } catch (e) {}
+  }
+
   // 회원 확인: 30분 안에 확인했으면 바로 통과, 아니면 서버에 묻는다.
   function verify(done) {
     var t = A.token();
@@ -130,18 +146,18 @@
         if (u.origin === location.origin && PUBLIC.indexOf(u.pathname.replace(/index\.html$/, '')) >= 0) return;
         e.preventDefault(); e.stopPropagation(); gate(true);
       }, true);
-      verify(function () {});                                // 정지된 회원이면 기억을 지운다
-    }
+      verify(function () { seen(); });                       // 정지된 회원이면 기억을 지운다
+    } else if (path !== '/join/admin.html') seen();
     return;
   }
 
   // 회원 화면
-  if (!A.isMember()) { root.classList.add('ur-lock'); whenBody(function () { gate(false); }); return; }
+  if (!A.isMember()) { root.classList.add('ur-lock'); whenBody(function () { gate(false); }); seen(); return; }
   var at0 = Number(get(sessionStorage, OK)) || 0;
   if (Date.now() - at0 >= 30 * 60 * 1000) root.classList.add('ur-wait');
   verify(function (ok) {
     root.classList.remove('ur-wait');
     if (!ok) { root.classList.add('ur-lock'); whenBody(function () { gate(false); }); }
-    else whenBody(badge);
+    else { whenBody(badge); seen(); }
   });
 })();
