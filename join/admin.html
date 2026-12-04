@@ -102,15 +102,17 @@ tr.out td{background:#fbf0ef;color:#8a6a66}
     </section>
     <section id="visits" hidden>
       <div class="vcards">
-        <div class="vcard"><div class="k">오늘 들어온 회원</div><div class="v" id="vToday">–</div></div>
-        <div class="vcard"><div class="k">오늘 회원 아닌 방문 (브라우저 수)</div><div class="v" id="vAnon">–</div></div>
+        <div class="vcard"><div class="k">오늘 들어온 사람 (모두)</div><div class="v" id="vAll">–</div></div>
+        <div class="vcard"><div class="k">오늘 회원 / 회원 아닌 방문</div><div class="v" id="vToday">–</div></div>
+        <div class="vcard"><div class="k">최근 7일 들어온 사람 (날마다 더함)</div><div class="v" id="vWeekAll">–</div></div>
+        <div class="vcard"><div class="k">최근 30일 들어온 사람 (날마다 더함)</div><div class="v" id="vMonthAll">–</div></div>
         <div class="vcard"><div class="k">최근 7일 들어온 회원 (중복 없이)</div><div class="v" id="vWeek">–</div></div>
         <div class="vcard"><div class="k">최근 30일 들어온 회원 (중복 없이)</div><div class="v" id="vMonth">–</div></div>
       </div>
       <div class="vchart"><div class="vbars" id="vbars"></div><div class="vdays" id="vdays"></div>
         <div class="vleg"><i style="background:var(--teal)"></i>회원<i style="background:#d8cfb8"></i>회원 아닌 방문 · 막대를 누르면 그날 명단이 나옵니다</div></div>
       <div class="vnames"><h3 id="vTitle"></h3><ol id="vList"></ol></div>
-      <p class="oldnote" style="margin-top:12px">회원은 하루에 한 번, 처음 들어온 시각(한국 시각)으로 기록됩니다. 회원 아닌 방문은 브라우저 하나를 하루 한 명으로 셉니다. 2026년 12월 4일부터 기록합니다.</p>
+      <p class="oldnote" style="margin-top:12px">회원은 하루에 한 번, 처음 들어온 시각(한국 시각)으로 기록됩니다. 회원 아닌 방문은 브라우저 하나를 하루 한 명으로 셉니다. 2026년 12월 4일부터 기록하고, 같은 날 모든 화면을 누구나 볼 수 있게 열었습니다. 막대 위 숫자는 그날 들어온 사람 모두(회원+회원 아닌 방문)입니다. 회원이 로그인하기 전에 둘러보면 그날은 두 번 셀 수 있습니다.</p>
     </section>
     <div class="err" id="err"></div>
   </div>
@@ -188,18 +190,20 @@ function loadVisits() {
 function uniq(n) { var s = {}; vdays.slice(0, n).forEach(function (d) { d.members.forEach(function (m) { s[m.uid] = 1; }); }); return Object.keys(s).length; }
 function drawVisits() {
   if (!vdays.length) return;
-  $('vToday').textContent = vdays[0].members.length + '명'; $('vAnon').textContent = vdays[0].anon + '명';
+  var tot = function (d) { return d.members.length + d.anon; }, sum = function (n) { return vdays.slice(0, n).reduce(function (a, d) { return a + tot(d); }, 0); };
+  $('vAll').textContent = tot(vdays[0]) + '명'; $('vToday').textContent = vdays[0].members.length + ' / ' + vdays[0].anon;
+  $('vWeekAll').textContent = sum(7) + '명'; $('vMonthAll').textContent = sum(30) + '명';
   $('vWeek').textContent = uniq(7) + '명'; $('vMonth').textContent = uniq(30) + '명';
   var rev = vdays.slice().reverse(), max = 1;
   rev.forEach(function (d) { max = Math.max(max, d.members.length + d.anon); });
   $('vbars').innerHTML = rev.map(function (d, i) {
     var k = rev.length - 1 - i, mh = d.members.length / max * 130, ah = d.anon / max * 130;
     return '<div class="vbar' + (k === vpick ? ' on' : '') + '" data-k="' + k + '" title="' + d.date + ' · 회원 ' + d.members.length + '명 · 회원 아닌 방문 ' + d.anon + '명">' +
-      '<span class="c">' + (d.members.length || '') + '</span><div class="a" style="height:' + ah + 'px"></div><div class="m" style="height:' + mh + 'px"></div></div>';
+      '<span class="c">' + (d.members.length + d.anon || '') + '</span><div class="a" style="height:' + ah + 'px"></div><div class="m" style="height:' + mh + 'px"></div></div>';
   }).join('');
   $('vdays').innerHTML = rev.map(function (d, i) { return '<span>' + ((rev.length - 1 - i) % 5 === 0 ?d.date.slice(5).replace('-', '/') : '') + '</span>'; }).join('');
   var d = vdays[vpick];
-  $('vTitle').textContent = d.date + (vpick === 0 ? ' (오늘)' : '') + ' 들어온 회원 ' + d.members.length + '명 · 회원 아닌 방문 ' + d.anon + '명';
+  $('vTitle').textContent = d.date + (vpick === 0 ? ' (오늘)' : '') + ' 들어온 사람 ' + (d.members.length + d.anon) + '명 (회원 ' + d.members.length + '명 · 회원 아닌 방문 ' + d.anon + '명)';
   $('vList').innerHTML = d.members.length ? d.members.map(function (m) { return '<li>' + esc(m.name) + '<small>' + esc(m.t) + '</small></li>'; }).join('') : '<li style="list-style:none;color:var(--dim)">이날 들어온 회원이 없습니다.</li>';
 }
 $('vbars').addEventListener('click', function (e) { var b = e.target.closest('.vbar'); if (!b) return; vpick = Number(b.dataset.k); drawVisits(); });

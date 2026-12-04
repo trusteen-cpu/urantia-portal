@@ -1,10 +1,9 @@
-/* 회원 확인 (2026-11-13) — 모든 페이지 <head> 맨 앞에:  <script src="/auth.js"></script>
-   - 첫 화면(/)·가입(/join/)·로그인(/login/)·관리자(/join/admin.html)는 누구나 본다.
-   - 첫 화면에서는 메뉴가 다 보이지만, 회원이 아니면 메뉴를 누를 때 가입 안내가 뜬다.
-   - 책에 인쇄된 오디오북 주소(아래 OPEN 목록)도 누구나 본다.
-   - 그 밖의 모든 화면은 회원이 아니면 내용 대신 가입 안내를 보인다.
-   - 회원 정보는 urantia-members 워커(/api/me)로 확인하고, 30분 동안 이 창에 기억한다.
-   이 확인은 브라우저 안에서 하는 것이라, 일부러 자바스크립트를 끄면 지나갈 수 있다(사용자에게 설명함). */
+/* 회원 확인 (2026-11-13, 2026-12-04 바꿈) — 모든 페이지 <head> 맨 앞에:  <script src="/auth.js"></script>
+   - 2026-12-04 사용자 결정: 모든 화면을 누구나 자유롭게 본다(정회원 잠금 없앰).
+   - 첫 화면 머리의 「정회원 가입 · 로그인」 단추(회원이면 이름·로그아웃)는 그대로 둔다.
+   - 자유게시판(/board/)만 회원 전용으로 남긴다(글쓴이 이름이 계정 이름이라 로그인이 필요하다).
+   - 방문 통계: 들어온 브라우저를 하루 한 번씩 모두 센다(로그인하면 회원으로 한 번 더).
+   - 회원 정보는 urantia-members 워커(/api/me)로 확인하고, 30분 동안 이 창에 기억한다. */
 (function () {
   if (window.URAuth) return;
   var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : 'https://urantia-members.trusteen.workers.dev';
@@ -30,10 +29,6 @@
   var PUBLIC = ['/', '/join/', '/join/admin.html', '/login/'];
   var isHome = path === '/';
   var isPublic = PUBLIC.indexOf(path) >= 0;
-  // 책에 인쇄된 오디오북 주소(QR)는 로그인 없이 연다 (2026-12-02 사용자 결정):
-  // A New Reader's Guide(/audiobook/en/nr01~12/), Core Doctrines(/mirror/audiobook-en/), 유란시아서 핵심 교리(/mirror/audiobook-kr/)
-  var OPEN = ['/audiobook/en/nr', '/mirror/audiobook-en/', '/mirror/audiobook-kr/'];
-  for (var oi = 0; oi < OPEN.length; oi++) if (path.indexOf(OPEN[oi]) === 0) return;
   var root = document.documentElement;
   var next = location.pathname + location.search + location.hash;
 
@@ -64,8 +59,8 @@
     var tgt = top ? ' target="_top"' : '';
     var n = encodeURIComponent(top ? '/' : next);
     g.innerHTML = '<div class="bx">' + (closable ? '<button class="x" aria-label="닫기">×</button>' : '') +
-      '<div class="ic">📖</div><h2>정회원 전용입니다</h2>' +
-      '<p>한국 유란시아서 독자회의 모든 자료는 정회원께 열려 있습니다.<br>정회원으로 가입하시면 바로 보실 수 있습니다.</p>' +
+      '<div class="ic">📖</div><h2>정회원 전용 게시판입니다</h2>' +
+      '<p>자유게시판은 정회원이 이름을 걸고 글을 나누는 곳입니다.<br>정회원으로 가입하시면 바로 읽고 쓰실 수 있습니다.</p>' +
       '<a class="j" href="/join/?next=' + n + '"' + tgt + '>정회원 가입하기</a>' +
       '<a class="l" href="/login/?next=' + n + '"' + tgt + '>이미 회원이에요 — 로그인</a>' +
       (closable ? '' : '<a class="h" href="/"' + tgt + '>홈페이지 첫 화면으로</a>') + '</div>';
@@ -130,28 +125,18 @@
       .catch(function () { done(true); });
   }
 
-  if (isPublic) {
+  // 정회원 전용 화면: 자유게시판만
+  var MEMBERS_ONLY = path.indexOf('/board/') === 0;
+
+  if (isPublic || !MEMBERS_ONLY) {
     whenBody(badge);
-    if (isHome) {
-      // 첫 화면: 회원이 아니면 메뉴(링크)를 누를 때 안내를 띄운다.
-      document.addEventListener('click', function (e) {
-        if (A.isMember()) return;
-        var a = e.target.closest && e.target.closest('a[href]');
-        if (!a) return;
-        var h = a.getAttribute('href') || '';
-        if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return;
-        if (a.closest('.share,.sharebox,#shareBox,#shareBg,.givebg,.ur-gate,.ur-who') || /^share/.test(a.id || '')) return;
-        if (/(facebook\.com\/sharer|twitter\.com\/intent|band\.us\/plugin|line\.me\/lineit)/.test(h)) return;
-        var u; try { u = new URL(h, location.href); } catch (x) { return; }
-        if (u.origin === location.origin && PUBLIC.indexOf(u.pathname.replace(/index\.html$/, '')) >= 0) return;
-        e.preventDefault(); e.stopPropagation(); gate(true);
-      }, true);
-      verify(function () { seen(); });                       // 정지된 회원이면 기억을 지운다
-    } else if (path !== '/join/admin.html') seen();
+    if (path === '/join/admin.html') return;
+    if (A.isMember()) verify(function () { seen(); });       // 정지된 회원이면 기억을 지운다
+    else seen();
     return;
   }
 
-  // 회원 화면
+  // 회원 화면 (자유게시판)
   if (!A.isMember()) { root.classList.add('ur-lock'); whenBody(function () { gate(false); }); seen(); return; }
   var at0 = Number(get(sessionStorage, OK)) || 0;
   if (Date.now() - at0 >= 30 * 60 * 1000) root.classList.add('ur-wait');
