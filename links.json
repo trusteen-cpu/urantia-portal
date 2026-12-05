@@ -164,7 +164,7 @@
         },
         {
           "name": "유란시아서 읽어 주는 리더",
-          "url": "https://spontaneous-frangollo-7faf5c.netlify.app/"
+          "url": "/mirror/reader-kr/"
         },
         {
           "member": false,
@@ -471,7 +471,7 @@
         },
         {
           "name": "The Teaching of Jesus",
-          "url": "https://effervescent-pika-b00240.netlify.app/"
+          "url": "/mirror/teachings-of-jesus/"
         },
         {
           "name": "예수의 열두 사도",
@@ -2100,7 +2100,7 @@
         },
         {
           "name": "Urantia Educational Resources",
-          "url": "https://cozy-dragon-4626f0.netlify.app/"
+          "url": "/mirror/edu-resources/"
         }
       ]
     },
