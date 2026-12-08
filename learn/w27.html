@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제27강 종교의 본질, 체험 그리고 신앙의 기초 · 유란시아서 핵심 52주 스터디</title>
+<style>
+:root{
+  --ink:#1B1B1F; --muted:#5F6270; --line:#DCDCE4; --bg:#FBFAF7; --card:#FFFFFF;
+  --indigo:#2B3A8C; --teal:#138A8A; --coral:#C0392B; --gold:#B98314; --plum:#6A3D9A; --green:#3E8E5A; --sky:#2F7FC1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+
+/* ── 머리 ── */
+header.hero{background:var(--indigo);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+  border:3px solid rgba(212,160,23,.55)}
+header.hero::before{content:"";position:absolute;right:20px;top:120px;width:96px;height:96px;border-radius:50%;background:rgba(212,160,23,.35)}
+.eyebrow{letter-spacing:.22em;font-size:12.5px;color:#C9D3F5;font-weight:700;margin:0 0 10px}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.papers{color:#A9BBF0;font-size:15px;margin:0 0 26px}
+.lead{background:rgba(255,255,255,.10);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:1.9;max-width:760px}
+
+/* ── 목차 ── */
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0}
+nav.toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus{border-color:var(--indigo);color:var(--indigo)}
+
+/* ── 절 ── */
+main{padding:34px 0 60px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 22px;
+  border-top:5px solid var(--c)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;font-size:15px;margin-right:12px;flex:none}
+.head{display:flex;align-items:flex-start}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:26px;margin:0;line-height:1.35;color:var(--c);font-weight:800}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.summary{margin:16px 0 18px;font-size:15.8px;line-height:1.95}
+
+/* ── 단추 ── */
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+button.tab{font:inherit;font-size:14px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);
+  border-radius:9px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button.tab:hover{background:var(--c);color:#fff}
+button.tab[aria-expanded="true"]{background:var(--c);color:#fff}
+button.tab .chev{font-size:11px;opacity:.8}
+.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:16px}
+.panel.open{display:block}
+
+.more p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+
+/* 질문 */
+.qa{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;background:#FCFCFE}
+.qa > .qa-toggle{width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;color:var(--ink);
+  background:none;border:0;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qa > .qa-toggle .qmark{color:var(--c);font-weight:800;flex:none}
+.qa .answer{display:none;padding:0 16px 15px 42px;font-size:15px;color:#33343C;line-height:1.9;border-top:1px solid #EFEFF4}
+.qa .answer.open{display:block;padding-top:13px}
+.qa .answer::before{content:"모범답안 ";font-weight:700;color:var(--c);font-size:13px;letter-spacing:.03em}
+
+/* 인용 */
+.quotes{counter-reset:q}
+.quote{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEEEF3;align-items:flex-start}
+.quote:last-child{border-bottom:0}
+.ref{flex:0 0 74px;width:74px;font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;padding-top:2px}
+.qtext{flex:1 1 auto}
+.qtext{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:15.3px;line-height:1.9}
+.qcount{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* 인쇄 단추 */
+.printbar{position:fixed;right:20px;bottom:20px;z-index:30}
+.printbar button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,140,.32)}
+.printbar button:hover{background:#222E70}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 40px}
+
+@media (max-width:560px){
+  .quote{display:block}
+  .ref{width:auto}
+  section.part{padding:20px 16px}
+  h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.printbar,.btns{display:none!important}
+  header.hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:3px solid var(--indigo)}
+  header.hero::after,header.hero::before{display:none}
+  .eyebrow{color:var(--indigo)}
+  .papers{color:#555}
+  .lead{background:#F4F5FA;color:#000;border-left:4px solid var(--gold)}
+  .panel{display:block!important;border-top:1px solid #ddd}
+  .qa .answer{display:block!important}
+  section.part{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .quote{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">유란시아서 핵심 52주 스터디 · 제27강</p>
+    <h1>종교의 본질, 체험 그리고 신앙의 기초</h1>
+    <p class="papers">유란시아서 86 · 92 · 99 · 100 · 101 · 102 · 103편</p>
+    <div class="lead">종교는 어디에서 왔으며, 무엇이고, 무엇 위에 서는가. 유란시아서는 이 물음을 일곱 편에 걸쳐 다룬다. 86편과 92편에 따르면 종교는 우연과 불안, 죽음의 충격과 귀신 꿈에서 시작되었고, 예배 보조 영과 지혜 보조 영, 성령의 사역 아래 서서히 자랐으며, 사람이 받아들일 수 있는 만큼씩 주어진 계시를 통해 높아졌다. 100편과 101편은 종교가 삶의 한 기능이 아니라 삶의 방식이며, 신앙이며 신뢰이고 확신이라고 말한다. 가르침을 받아들이는 믿음은 고정시키고, 삶을 지배하는 신앙은 해방시킨다. 102편은 과학에게 가능성인 하나님이 종교에게는 확실성이며, 그 확실성의 근거가 사람의 체험 그 자체라고 말한다. 103편은 신학이 종교를 낳는 것이 아니라 종교가 신학을 낳으며, 이기적 충동에 맞선 비이기적 선택이 종교 체험의 첫 모습이라고 한다. 99편은 제도화된 종교의 한계를 지적하고, 개인의 영적 체험만이 변하는 사회를 창조적으로 이끌 수 있다고 본다. 이 학습 페이지는 그 내용을 일곱 마디로 나누어 살펴본다.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례"><div class="wrap"><ol><li><a href="#s1">1. 종교의 초기 진화</a></li><li><a href="#s2">2. 종교의 후기 진화와 계시</a></li><li><a href="#s3">3. 인간 체험 속의 종교</a></li><li><a href="#s4">4. 종교의 진정한 본성</a></li><li><a href="#s5">5. 종교적 신앙의 기초</a></li><li><a href="#s6">6. 종교적 체험의 실체</a></li><li><a href="#s7">7. 종교의 사회적 문제</a></li></ol></div></nav>
+
+<main><div class="wrap"><section class="part" id="s1" style="--c:var(--indigo)">
+  <div class="head"><span class="num">1</span>
+    <div><h2>종교의 초기 진화</h2><p class="sub">우연, 불안, 죽음, 그리고 귀신 꿈에서 시작된 종교</p></div></div>
+  <p class="summary">86편은 종교가 계시 없이도 인간 마음의 정상적인 작용으로 생겨났다고 말한다. 원시인은 사냥의 결과가 매번 달랐기에 행운과 불운을 생각하게 되었고, 아무 일도 우연으로 여기지 않았다. 불안은 야만인 마음의 자연스러운 상태였고, 죽음은 가장 큰 충격이었다. 여러 사람이 죽은 추장의 꿈을 함께 꾸면 그가 돌아왔다고 믿었고, 여기서 혼이라는 생각이 나왔다. 사람은 자연 환경과 사회 환경 위에 귀신 환경을 상상했고, 종교는 그 상상된 환경에 대한 반응으로 자랐다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-quo">유란시아서 인용 10개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s1-more"><p>86편의 분석은 차갑게 보일 수 있지만 경멸하는 태도는 아니다. 본문은 원시 종교의 개념이 처음에는 잘못되고 비논리적이었더라도 자기 유지라는 기능을 수행했다고 평가한다. 출발점은 우연이다. 사냥하는 사람에게 결과는 언제나 들쭉날쭉했고, 그 체험이 행운과 불운이라는 해석을 낳았다. 원시인은 모든 자연을 살아 있는 것으로 보았고, 무엇이든 누군가의 의도로 일어난다고 여겼다. 오늘날에도 문에 부딪히면 문을 발로 차는 사람이 있다는 본문의 지적은 이런 반응이 아직 우리 안에 남아 있음을 보여 준다. 다음은 불안과 죽음이다. 본문은 생명의 신성함이 아니라 죽음의 충격이 두려움을 불러일으켜 종교를 길렀다고 말한다. 폭력으로 죽는 일이 흔했으므로 조용히 숨을 거두는 죽음은 오히려 더 신비롭게 여겨졌다. 귀신 꿈은 셋째 요인이다. 꿈에서 본 죽은 사람이 실제로 돌아왔다는 믿음이 꿈속의 또 다른 자아, 곧 혼의 개념으로 이어졌고, 나중에는 무생물까지 혼을 가진다는 생각으로 번졌다. 이렇게 상상된 귀신 세계가 사람의 환경 일부가 되자, 사람은 그 위험에 대비해 두려움과 미신, 사제에게 바치는 선물이라는 보험료를 지불했다. 본문은 국가가 자연 환경에, 가정이 사회 환경에, 교회가 귀신 환경에 대한 반응이라고 정리한다.</p></div>
+  <div class="panel" id="s1-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>86편은 종교가 생겨난 첫 요인으로 무엇을 듭니까?</span></button><div class="answer">자연적인 예배 충동과 함께 우연, 곧 행운과 일상의 사건들을 듭니다. 사냥하며 살던 원시인에게 결과는 언제나 달랐고, 그 체험이 행운과 불운이라는 해석을 낳았습니다. 원시인은 아무것도 우연이라 여기지 않고 모든 일을 누군가의 의도로 보았기 때문에, 행운은 영의 세계가 기분에 따라 내리는 반응으로 이해되었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>본문이 종교를 보험에 비유한 까닭은 무엇입니까?</span></button><div class="answer">야만인은 불운을 피하려고 두려움과 미신, 공포, 그리고 사제에게 주는 선물이라는 비싼 대가를 기꺼이 치렀기 때문입니다. 본문은 원시 종교가 숲속의 위험에 대비한 보험료였고, 문명인이 산업 사고에 대비해 보험료를 내는 것과 같은 구조라고 설명합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>국가, 가정, 교회는 각각 어떤 환경에 대한 반응입니까?</span></button><div class="answer">국가는 물려받은 자연 환경에 대한 반응이고, 가정은 얻어 낸 사회적 환경에 대한 반응이며, 교회는 상상한 귀신 환경에 대한 반응입니다. 이 구분은 종교를 다른 사회 제도와 같은 차원에서 분석하게 해 주며, 초기 종교가 실제가 아닌 상상된 환경에 적응하려는 시도였음을 보여 줍니다.</div></div></div>
+  <div class="panel" id="s1-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">86:0.1</div><div class="qtext">앞서 존재한 원시적 예배 충동에서 발전한 종교의 진화는 계시에 의존하지 않는다. 보편적 영의 증여 가운데 여섯째와 일곱째 마음 보조 영들의 인도적 영향 아래 정상적으로 작동하는 인간 마음의 기능만으로도 이러한 발달을 보장하기에 충분하다.</div></div><div class="quote"><div class="ref">86:1.1</div><div class="qtext">자연적인 예배 충동 외에도 초기의 진화 종교는 인간이 체험하는 우연, 즉 이른바 행운과 일상적인 사건들에 그 기원을 두었다. 원시 인간은 식량을 사냥하며 살았고, 사냥의 결과는 언제나 달랐다. 이것이 인간이 행운과 불운으로 해석하게 되는 체험의 근원이 되었다. 위태롭고 곤궁한 실존의 벼랑 끝에서 끊임없이 살아가던 남자와 여자에게 불운은 큰 요인이었다.</div></div><div class="quote"><div class="ref">86:2.1</div><div class="qtext">불안은 야만인의 마음에서 자연스러운 상태였다. 사람들이 지나친 불안의 희생자가 될 때, 그들은 단지 아주 먼 조상들의 자연 상태로 되돌아간 것이다. 그리고 불안이 실제로 고통으로 변하면, 활동을 억제하고 어김없이 진화적 변화와 생물학적 적응을 일으킨다. 고통과 고난은 진보적 진화에 반드시 필요한 요소이다.</div></div><div class="quote"><div class="ref">86:2.6</div><div class="qtext">야만인은 모든 자연을 살아 있는 존재로, 무엇인가에 사로잡힌 것으로 보았다. 문명인은 여전히 그들의 길을 방해하거나 부딪히는 무생물체를 발로 차며 욕한다. 원시인은 아무것도 우연이라 여기지 않았고, 모든 것은 의도적인 것으로 여겼다. 그에게 운명의 영역, 행운의 기능, 영의 세계는 원시 사회만큼이나 무질서하고 혼란스러웠다. 행운은 영의 세계의 변덕스럽고 기분에 따른 반응으로 여겨졌고, 나중에는 신들의 변덕으로 간주되었다.</div></div><div class="quote"><div class="ref">86:3.1</div><div class="qtext">죽음은 진화하는 인간에게 가장 큰 충격이었으며, 우연과 신비의 가장 당혹스러운 결합이었다. 생명의 신성함이 아니라 죽음의 충격이 두려움을 불러일으켜 종교를 효과적으로 육성했다. 야만인들 사이에서 죽음은 대개 폭력에 의해 이루어졌기에, 비폭력적인 죽음은 점차 더욱 신비롭게 인식되었다. 죽음이 삶의 자연스럽고 필연적인 종말이라는 개념은 원시인의 의식에 분명히 자리 잡지 못했으며, 인간이 그 불가피성을 깨닫기까지는 긴 세월이 걸렸다.</div></div><div class="quote"><div class="ref">86:4.1</div><div class="qtext">필사 인격의 초물질적 국면에 대한 개념은 일상의 사건들과 귀신 꿈의 무의식적이고 순전히 우연한 결합에서 탄생했다. 한 부족의 여러 구성원이 이미 세상을 떠난 추장에 대해 동시에 꿈을 꾸면, 이는 옛 추장이 어떤 형태로든 실제로 돌아왔다는 설득력 있는 증거로 여겨졌다. 그러한 꿈에서 깨어난 야만인은 온몸에 땀을 흘리며 떨고 소리를 지르며, 그 체험을 실제처럼 느꼈다.</div></div><div class="quote"><div class="ref">86:5.1</div><div class="qtext">인간의 비물질적인 부분은 귀신, 영, 그림자, 환영, 망령, 그리고 나중에는 혼이라는 다양한 이름으로 불려 왔다. 혼은 초기 인간에게 꿈속의 또 다른 자아로 여겨졌으며, 만질 수 없다는 점만 제외하면 필사자 자신과 동일했다. 꿈속의 또 다른 자아에 대한 믿음은 모든 살아 있는 것과 심지어 무생물까지도 혼을 가지고 있다는 개념으로 이어졌다. 이러한 사상은 자연 영에 대한 믿음을 오랫동안 지속시켰고, 에스키모인들은 지금도 자연의 모든 것이 영을 지닌다고 믿는다.</div></div><div class="quote"><div class="ref">86:6.1</div><div class="qtext">인간은 자연 환경을 물려받고, 사회적 환경을 획득하며, 귀신 환경을 상상했다. 국가는 인간의 자연 환경에 대한 반응이고, 가정은 사회적 환경에 대한 반응이며, 교회는 환상적인 귀신 환경에 대한 반응이다.</div></div><div class="quote"><div class="ref">86:7.1</div><div class="qtext">야만인은 보험이 필요하다고 느꼈고, 불운을 피하기 위한 마법적 보험의 일환으로 두려움, 미신, 공포, 그리고 사제들에게 주는 선물이라는 부담스러운 보험료를 기꺼이 지불했다. 원시 종교는 단지 숲속의 위험에 대비하기 위한 보험료 지불에 불과했다. 문명인은 산업 사고나 현대 생활의 위험에 대비해 물질적 보험료를 지불한다.</div></div><div class="quote"><div class="ref">86:7.5</div><div class="qtext">산업, 전쟁, 노예제, 그리고 시민 정부는 인간이 자연 환경 속에서 사회적으로 진화한 결과로 생겨났다. 종교 또한 상상된 귀신 세계라는 환상적 환경에 대한 인간의 반응으로 생겨났다. 종교는 자기 유지의 진화적 발달이었으며, 비록 그 개념이 처음에는 잘못되고 전혀 비논리적이었더라도 그 기능을 수행했다.</div></div></div></div>
+</section>
+<section class="part" id="s2" style="--c:var(--teal)">
+  <div class="head"><span class="num">2</span>
+    <div><h2>종교의 후기 진화와 계시</h2><p class="sub">보조 영, 성령, 그리고 진보하는 계시</p></div></div>
+  <p class="summary">92편은 진화 종교가 세 가지 영향 아래서 서서히 생겨났다고 말한다. 예배 보조 영은 신을 찾는 원초적 본능이고, 지혜 보조 영은 그 예배를 더 높은 개념으로 이끌며, 성령은 모든 참된 인격에게 주어지는 첫 초마음 부여이다. 그 위에 계시가 더해진다. 계시는 진화적이지만 언제나 진보적이며, 진화 종교를 분류하고 검열한다. 그러나 계시는 그 시대 사람들이 받아들일 수 있는 한도를 넘지 못한다. 본문은 모든 종교가 사람을 하나님께로 이끄는 한 선하다고 결론짓는다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s2-more"><p>92편은 종교의 진화를 사회적 지층에 비유한다. 고대의 종교와 신화는 사라진 민족들의 신념을 충실히 보여 주는 화석과 같다. 신들의 도덕은 그 신들을 처음 구상한 사람들의 도덕을 그대로 반영한다. 본문은 제의가 진리를 발견하려고 만들어진 것이 아니라 신조를 퍼뜨리려고 생겨났다는 점을 늘 기억하라고 당부한다. 주물은 토템과 부족 신으로, 마법의 주문은 기도로 바뀌었고, 할례는 희생에서 위생 절차로 변했다. 이렇게 진화 종교가 자라는 동안 하늘은 가만히 있지 않았다. 계시는 여러 차례 주어졌지만, 매번 그 시대의 생각에서 너무 멀리 벗어나지 않는 가르침이어야 했다. 계시의 사명은 연속하는 진화 종교들을 분류하고 검열하는 것이며, 계시된 종교는 언제나 사람의 수용 능력에 제한된다. 이 원리는 유란시아서 자체를 읽을 때도 중요하다. 진화 종교에서는 신들이 사람 모습으로 그려지지만, 계시된 종교에서 사람은 자신이 하나님의 아들이라고 배운다. 92편은 오늘날 세계의 종교들을 살피며 아직 귀신 제의 단계에 머문 민족들도 있다고 적는다. 그러나 마지막 장의 결론은 너그럽다. 어떤 종교 단체도 자기 신조만을 진리라고 여겨서는 안 되며, 이웃이 가진 살아 있는 신앙에서 가장 좋은 것을 빌려 오는 편이 그들의 낡은 의식을 비난하는 것보다 훨씬 낫다는 것이다.</p></div>
+  <div class="panel" id="s2-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>진화 종교를 이끈 세 가지 영향은 무엇입니까?</span></button><div class="answer">첫째는 예배 보조 영으로, 신에 대한 원초적 인간 본능이라 부를 수 있는 초동물적 잠재력입니다. 둘째는 지혜 보조 영으로, 예배하는 마음이 더 높은 표현과 넓어지는 신 개념을 향하게 합니다. 셋째는 성령으로, 모든 참된 인간 인격에게 나타나는 최초의 초마음 부여입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>계시가 그 시대의 사상에서 너무 멀리 벗어날 수 없는 까닭은 무엇입니까?</span></button><div class="answer">계시의 목적이 진화 종교를 고양하고 향상시키는 데 있기 때문입니다. 받아들이는 사람들이 이해할 수 없는 가르침은 진화 종교와 접촉하지 못하고 효과를 잃습니다. 그래서 본문은 계시가 언제나 진화와의 접촉을 유지해야 하며, 계시에 의한 종교는 항상 인간의 수용 능력에 제한된다고 말합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>92편은 다른 종교를 어떤 태도로 대하라고 권합니까?</span></button><div class="answer">모든 종교는 사람을 하나님께로 인도하고 아버지를 깨닫게 하는 한 선하다고 봅니다. 자기 신조만을 진리라고 여기는 것은 신앙의 확신이 아니라 신학적 오만이라고 지적합니다. 그리고 이웃 종교의 미신과 낡은 의식을 비난하기보다 그들의 살아 있는 영적 신앙에서 최선을 빌려 오라고 권합니다.</div></div></div>
+  <div class="panel" id="s2-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">92:0.1</div><div class="qtext">인간은 유란시아에서 체계적 계시가 있기 훨씬 이전에, 진화 체험의 일부로서 자연 기원의 종교를 가지고 있었다. 이 자연 기원의 종교 자체는 인간의 초동물적 자질의 산물이었다. 진화 종교는 수천 년의 세월에 걸친 인류의 체험적 여정에서, 야만인, 미개인, 문명인의 내면에서 작동하고 외부에서 작용하여 영향을 미친 다음의 영향들의 사역을 통해 서서히 생겨났다.</div></div><div class="quote"><div class="ref">92:0.2</div><div class="qtext">1. 예배 보조 영—동물 의식 속에 실체 인식을 위한 초동물적 잠재력이 나타난 것이다. 이를 신에 대한 원초적 인간 본능이라 부를 수 있다.</div></div><div class="quote"><div class="ref">92:0.3</div><div class="qtext">2. 지혜 보조 영—예배하는 마음 안에서 그 흠모를 더 높은 표현 통로로 이끌고, 신 실체에 대한 늘 확장되는 개념을 향하도록 하는 경향의 발현이다.</div></div><div class="quote"><div class="ref">92:0.4</div><div class="qtext">3. 성령—최초의 초(超)마음 부여로서, 모든 참된 인간 인격에게 반드시 나타난다. 예배를 갈망하고 지혜를 바라는 마음에 대한 이 사역은, 인간 생존의 명제를 신학적 개념으로서도, 사실적 인격 체험으로서도 자기실현할 수 있는 능력을 창출한다.</div></div><div class="quote"><div class="ref">92:1.1</div><div class="qtext">종교의 진화는 초기의 두려움과 귀신들로부터 시작하여, 처음에는 영들을 강제하고 다음에는 달래려던 노력들을 포함하여 여러 연속적인 발달 단계를 거쳐 추적되어 왔다. 부족의 주물은 토템과 부족 신으로 발전했고, 마법의 주문은 현대의 기도로 변했다. 할례는 처음에는 희생이었으나, 이후에는 위생 절차가 되었다.</div></div><div class="quote"><div class="ref">92:3.1</div><div class="qtext">인간 종교의 연구는 과거 시대들의 화석을 품은 사회적 지층을 조사하는 것이다. 신인 동형적 신들의 도덕률은 그러한 신들을 처음으로 구상한 인간의 도덕성을 진실하게 반영한다. 고대 종교와 신화는 오래전에 어둠 속으로 사라진 민족들의 신념과 전통을 충실히 묘사한다. 이 옛 제의 관행들은 새로운 경제적 관습과 사회적 진화와 함께 지속되어 왔으며, 물론 매우 모순적으로 보인다. 제의의 잔재들은 과거 인종 종교들의 진정한 모습을 보여준다. 항상 기억하라. 제의는 진리를 발견하기 위해 만들어진 것이 아니라, 자신들의 신조를 퍼뜨리기 위해 생겨난 것이다.</div></div><div class="quote"><div class="ref">92:4.1</div><div class="qtext">계시는 진화적이지만 언제나 진보적이다. 어떤 세계의 역사 속에서 종교적 계시는 계속해서 확장되고 잇달아 더 큰 빛을 준다. 계시의 사명은 연속적인 진화 종교들을 분류하고 검열하는 것이다. 그러나 계시가 진화 종교를 고양하고 향상시키기 위해서는, 그러한 신성한 방문들은 그것이 제시되는 시대의 사상과 반응에서 너무 멀리 벗어나지 않은 가르침을 그려내야 한다. 따라서 계시는 언제나 진화와의 접촉을 유지해야 하며 실제로 그렇게 한다. 계시에 의한 종교는 항상 인간의 수용 능력에 의해 제한될 수밖에 없다.</div></div><div class="quote"><div class="ref">92:5.1</div><div class="qtext">진화 종교에서는 신들이 인간 형상의 모습으로 존재한다고 여겨지지만, 계시된 종교에서는 인간은 자신들이 하나님의 아들들이며, 심지어 신성의 유한한 형상으로 지어졌다고 배운다. 계시의 가르침과 진화의 산물에서 종합된 신 개념은 다음과 같은 요소의 혼합으로 이루어졌다.</div></div><div class="quote"><div class="ref">92:6.1</div><div class="qtext">20세기 유란시아의 종교는 인간의 예배 충동이 사회적으로 어떻게 진화했는지를 보여주는 흥미로운 연구 대상이다. 많은 신앙들은 귀신 제의 시대 이후 거의 진보하지 못했다. 아프리카의 피그미들은 집단으로서 종교적 반응을 거의 보이지 않으며, 그들 중 일부는 영 환경을 어렴풋이 믿는 정도에 불과하다. 이들은 종교 진화가 시작되던 시기의 원시 인간 수준에 여전히 머물러 있다.</div></div><div class="quote"><div class="ref">92:7.1</div><div class="qtext">종교는 결코 과학적 사실이 될 수 없다. 철학은 과학적 기초 위에 세워질 수 있지만, 종교는 언제나 진화적이거나 계시적일 것이며, 혹은 오늘날 세상에서처럼 그 둘의 결합일 수 있다.</div></div><div class="quote"><div class="ref">92:7.3</div><div class="qtext">유란시아의 모든 종교는 인간을 하나님께로 인도하고, 아버지를 인간에게 깨닫게 하는 한 선하다. 어떤 종교 단체도 자신들의 신조를 그 진리라고 여기는 것은 오류이며, 그러한 태도는 신앙의 확신보다는 신학적 오만을 드러낸다. 다른 모든 신앙에 담긴 최고의 진리를 유익하게 연구하고 흡수할 수 없는 유란시아 종교는 하나도 없다. 모든 종교에 진리가 담겨 있기 때문이다. 종교인들은 이웃이 가진 살아 있는 영적 신앙에서 최선을 빌려오는 것이, 그들의 남아 있는 미신과 낡아 빠진 의식에서 최악을 비난하는 것보다 훨씬 더 낫다.</div></div></div></div>
+</section>
+<section class="part" id="s3" style="--c:var(--plum)">
+  <div class="head"><span class="num">3</span>
+    <div><h2>인간 체험 속의 종교</h2><p class="sub">종교는 삶의 기능이 아니라 삶의 방식</p></div></div>
+  <p class="summary">100편은 종교를 살아 있는 체험으로 그린다. 역동적인 종교 생활은 평범한 사람을 이상주의적 권능의 인격으로 바꾼다. 영적 성장은 참된 영적 세력과의 연결을 지키고, 받은 것을 동료에게 나누는 데 달려 있다. 종교는 마음의 평화를 얻는 기법이 아니라 혼을 봉사로 이끄는 내적 충동이며, 삶의 특정한 기능이 아니라 삶의 한 방식이다. 본문은 이런 삶의 본보기로 예수의 인격을 들며, 그 독특함이 완전성보다 균형 잡힌 대칭성에 있었다고 말한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-quo">유란시아서 인용 10개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s3-more"><p>100편은 성장의 관점에서 종교를 본다. 아이는 즐거움으로 체험을 평가하지만, 성숙한 사람은 개인적 쾌락을 더 높은 의미로 바꾸어 간다. 새로운 종교적 통찰은 갈등 속에서 생긴다. 오래되고 낮은 반응 대신 새롭고 나은 반응을 골라야 하는 순간에 새로운 의미가 나타나고, 더 높은 가치를 거부할 때만 갈등이 이어진다. 그래서 종교적인 생활은 헌신적이고 창의적이며 자발적인 생활이다. 본문은 세상이 잃어버린 혼들로 가득하다고 말하는데, 이것은 신학적 의미가 아니라 방향을 잃었다는 뜻이다. 많은 사람이 여러 주의와 제의 사이를 헤매며, 종교적 권위 대신 스스로 삶의 철학을 세우는 법을 배운 사람은 드물다. 그러면서도 본문은 사회화된 종교의 상징을 멸시하지 말라고 덧붙인다. 강바닥이 강은 아니지만 강이 흐르는 통로이기 때문이다. 종교의 가장 놀라운 특징 가운데 하나는 모든 이해를 초월하는 평화이다. 이 평화는 어떤 실망에도 흔들리지 않는 영적 안정이다. 마지막 장은 예수의 인격을 자세히 그린다. 그는 한결같이 친절했고 굳건했으며, 솔직했지만 언제나 친절했고, 용기는 위대했으나 무모하지 않았다. 본문은 예수를 가장 잘 소개하는 방법이 논증이 아니라 그를 가리키며 보라고 말하는 것이라고 한다.</p></div>
+  <div class="panel" id="s3-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>100편은 종교가 마음의 평화를 얻는 기법이 아니라고 말합니다. 그렇다면 종교는 무엇입니까?</span></button><div class="answer">혼을 조직하여 활동적인 봉사를 하게 하는 내적 충동입니다. 하나님을 사랑하고 사람을 섬기는 충성스러운 봉사에 자신 전체를 바치는 일이며, 최상 목표를 위해 어떤 대가라도 기꺼이 치르는 태도입니다. 평화는 그 결과로 따라오지만 목적 자체는 아닙니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>새로운 종교적 의미는 어떤 상황에서 나타납니까?</span></button><div class="answer">갈등 속에서 나타납니다. 오래되고 열등한 반응 대신 새롭고 더 나은 반응 습관을 선택해야 할 때 새로운 통찰이 생깁니다. 갈등이 오래 이어지는 것은 더 우월한 의미가 함축하는 더 높은 가치를 받아들이기를 거부할 때뿐이라고 본문은 설명합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>예수 인격의 독특한 점을 본문은 무엇이라고 합니까?</span></button><div class="answer">완전성이라기보다 대칭성, 곧 절묘하고 균형 잡힌 통일성이라고 합니다. 보통 사람은 예수의 완전성에 이를 수 없지만, 그의 노선을 따라 강하고 통합된 인격을 기르는 것은 충분히 가능하다고 말합니다. 그는 오늘도 사람의 체험을 통합하고 삶을 통일하며 체험을 단순하게 만듭니다.</div></div></div>
+  <div class="panel" id="s3-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">100:0.1</div><div class="qtext">역동적인 종교 생활의 체험은 평범한 개인을 이상주의적인 권능의 인격으로 변모시킨다. 종교는 각 개인의 진보를 육성함으로써 모두의 진보에 사역하며, 각 사람의 진보는 모두의 성취를 통해 증대된다.</div></div><div class="quote"><div class="ref">100:1.1</div><div class="qtext">종교가 의미의 성장과 가치의 향상을 낳는 반면, 악은 순전히 개인적인 평가가 절대적 수준으로 높아질 때 항상 생긴다. 아이는 즐거움의 내용에 따라 체험을 평가한다. 성숙은 개인적 쾌락을 더 높은 의미로 대체하는 정도, 즉 다양한 삶의 상황과 우주적 관계에서 최고의 개념에 충성하는 정도에 비례한다.</div></div><div class="quote"><div class="ref">100:2.1</div><div class="qtext">영적 발달은 첫째, 참된 영적 세력과의 살아 있는 연결을 유지하는 것, 둘째, 영적 열매를 지속적으로 맺는 것에 달려 있다. 즉, 영적 은인으로부터 받은 것을 동료에게 나누는 것이다. 영적 진보는 영적 빈곤에 대한 지적 자각, 완전에 대한 갈망의 자의식, 하나님을 알고 그분을 닮고자 하는 열망, 하늘에 계신 아버지의 뜻을 이루려는 전심의 목적 위에 세워진다.</div></div><div class="quote"><div class="ref">100:3.1</div><div class="qtext">종교는 고요하고 안락한 마음의 평화를 얻기 위한 기법이 아니라, 혼을 조직하여 활동적인 봉사를 수행하게 하는 내적 충동이다. 그것은 하나님을 사랑하고 인간을 섬기는 충성스러운 봉사 속에 자신 전체를 바치는 일이다. 종교는 최상 목표인 영원한 상을 얻기 위해 필요한 어떤 대가라도 기꺼이 지불한다. 종교적 충성에는 성별된 완전함이 있으며 이는 더없이 숭고하다. 그리고 이러한 충성심은 사회적으로 효과적이고 영적으로 진보적이다.</div></div><div class="quote"><div class="ref">100:4.1</div><div class="qtext">종교적인 생활은 헌신적인 생활이고, 헌신적인 생활은 창의적인 생활이며, 독창적이고 자발적인 생활이다. 새로운 종교적 통찰은 오래되고 열등한 반응 형태 대신 새롭고 더 나은 반응 습관을 선택하게 하는 갈등 속에서 생긴다. 새로운 의미는 오직 갈등 속에서만 나타나며, 갈등은 더 우월한 의미가 함축하는 더 높은 가치를 받아들이기를 거부할 때만 지속된다.</div></div><div class="quote"><div class="ref">100:5.1</div><div class="qtext">세상은 잃어버린 혼들로 가득 차 있으며, 신학적인 의미가 아니라 방향을 잃은 의미에서 그렇다. 그들은 좌절된 철학의 시대에 온갖 주의(主義)들과 제의들 사이에서 혼란스럽게 방황하고 있다. 종교적 권위 대신 삶의 철학을 세우는 법을 배운 사람은 극히 드물다. (사회화된 종교의 상징은 성장의 통로로서 멸시되어서는 안 된다. 비록 강바닥이 강은 아니지만 말이다.)</div></div><div class="quote"><div class="ref">100:6.1</div><div class="qtext">진화 종교와 계시 종교는 방법에서는 크게 다를 수 있지만, 동기에서는 매우 유사하다. 종교는 삶의 특정한 기능이 아니라 삶의 한 방식이다. 진정한 종교란 종교인이 자신과 인류 모두에게 최상 가치라고 여기는 실체에 대한 전심의 헌신이다. 그리고 모든 종교의 가장 두드러진 특징은 의심 없는 충성심과 최상 가치에 대한 전심의 헌신이다. 이러한 최상 가치에 대한 종교적 헌신은 이른바 종교적이지 않다는 어머니가 자기 아이에게 갖는 관계나, 비종교인들이 자신이 헌신한 대의에 보이는 뜨거운 충성에서도 드러난다.</div></div><div class="quote"><div class="ref">100:6.6</div><div class="qtext">종교적 삶의 가장 놀라운 특징 중 하나는 역동적이고 숭고한 평화, 즉 인간의 모든 이해를 초월하는 평화, 모든 의심과 혼란이 사라진 우주적 평형 상태이다. 이러한 영적 안정의 단계는 어떤 실망에도 흔들리지 않는다. 이러한 종교인들은 사도 바울처럼 “죽음도, 삶도, 천사도, 정사도, 권세도, 현재의 일도, 장차 올 일도, 높음이나 깊음이나, 그 밖의 어떤 것이라도 우리를 하나님의 사랑에서 끊을 수 없으리라”고 말할 수 있는 자들이다.</div></div><div class="quote"><div class="ref">100:7.1</div><div class="qtext">비록 유란시아의 보통 인간이 나사렛 예수가 육신으로 머물던 동안 이룩한 성품의 높은 완전성에 도달할 수는 없지만, 모든 필사 신자는 예수 인격의 완전해진 노선을 따라 강하고 통합된 인격을 발달시키는 것이 충분히 가능하다. 주님의 인격의 독특한 점은 완전성이라기보다 대칭성, 즉 절묘하고 균형 잡힌 통일성에 있었다. 예수를 가장 효과적으로 제시하는 것은, 고발자들 앞에 선 주님을 손으로 가리키며 “보라, 이 사람이로다!”라고 말한 그 사람의 모범을 따르는 것이다.</div></div><div class="quote"><div class="ref">100:7.18</div><div class="qtext">예수는 완벽하게 통합된 인간 인격이었다. 그리고 오늘날도 갈릴리에서와 같이 그는 인간의 체험을 통합하고 인간의 노력을 조율한다. 그는 삶을 통일하고, 성품을 고양시키며, 체험을 단순하게 만든다. 그는 인간의 마음속으로 들어와 그 마음을 높이고 변화시키고 변모시킨다. 다음은 문자 그대로 사실이다. “누구든지 그리스도 예수를 자기 안에 모시고 있으면 그는 새로운 창조체이니, 옛것은 지나가고 있으며, 보라, 모든 것이 새로워지고 있다.”</div></div></div></div>
+</section>
+<section class="part" id="s4" style="--c:var(--gold)">
+  <div class="head"><span class="num">4</span>
+    <div><h2>종교의 진정한 본성</h2><p class="sub">신앙의 열두 특징, 칠중 구원, 믿음과 신앙</p></div></div>
+  <p class="summary">101편은 종교를 신앙이며 신뢰이고 확신이라고 정의한다. 이성은 과학의 방법이고, 신앙은 종교의 방법이며, 논리는 철학의 기법이다. 진정한 영적 신앙은 실망과 고통, 부당함과 의심 속에서도 하나님을 신뢰하는 열두 가지 모습으로 드러난다. 예수의 가르침은 지식과 지혜와 신앙과 진리와 사랑을 온전히 조율한 첫 종교였고, 물질에서 유한에 이르는 일곱 겹의 구원을 내다보았다. 본문은 가르침을 받아들이는 믿음과 삶을 지배하는 신앙을 분명히 구별한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-quo">유란시아서 인용 14개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s4-more"><p>101편은 종교의 생명력을 강조한다. 종교는 학문이 없어도, 잘못된 우주론과 오류가 있는 철학에 오염되어도 살아남는다. 본문은 신성한 영이 감정이 아니라 가장 높은 사고의 영역에서 사람과 접촉한다고 말하며, 사람을 하나님께 이끄는 것은 느낌이 아니라 생각이라고 한다. 이 편에서 특히 눈여겨볼 대목은 계시와 우주론의 관계이다. 본문은 계시된 종교의 일부로 제시된 우주론은 곧 시대에 뒤떨어지게 되어 있다고 스스로 밝힌다. 계시는 아직 얻지 않은 지식을 미리 줄 수 없기 때문이다. 그래서 훗날 그 우주론의 오류를 발견한 사람이 그 안의 참된 종교적 진리마저 버리지 않도록 조심해야 한다. 열두 가지 신앙의 특징은 모두 어떤 불리한 조건에도 불구하고 신앙이 해내는 일로 서술된다. 마지막 항목은 어떤 상황에서도 하나님을 예배하며 그분이 나를 치신다 해도 섬기겠다고 선언하는 것이다. 예수의 신앙이 제공한 칠중 구원은 물질, 지적 속박, 영적 맹목, 자기 불완전성, 자아, 시간, 유한으로부터의 해방이다. 구원을 한 번의 사건이 아니라 점점 넓어지는 해방으로 본다는 점이 특징이다. 끝으로 본문은 믿음과 신앙을 구별한다. 믿음은 고정시키고 신앙은 해방시킨다. 믿음은 집단의 것이 될 수 있지만 신앙은 개인의 마음에서만 자란다. 신앙은 하나님을 알고 사람을 섬기는 삶이다.</p></div>
+  <div class="panel" id="s4-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>101편은 과학, 철학, 종교의 방법을 어떻게 구별합니까?</span></button><div class="answer">이성은 과학의 방법이고, 신앙은 종교의 방법이며, 논리는 철학의 시도된 기법이라고 구별합니다. 과학은 이성으로 입증되어 지식을 낳고, 종교는 신앙으로 입증되어 행복을 낳으며, 철학은 논리로 입증되어 통일성을 낳습니다. 계시는 오직 사람의 체험으로만 검증되며, 이 세 접근의 조화를 확증합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>계시된 종교 안의 우주론에 대해 본문은 무엇을 경고합니까?</span></button><div class="answer">계시는 아직 얻지 않은 지식을 미리 제공할 수 없기 때문에, 계시된 종교의 일부로 제시된 우주론은 곧 시대에 뒤떨어지게 된다고 말합니다. 그러므로 훗날 그 우주론의 표면적 오류를 발견하더라도 계시 속에 담긴 참된 종교적 진리까지 버려서는 안 된다고 경고합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>믿음과 신앙은 어떻게 다릅니까?</span></button><div class="answer">가르침을 진리로 받아들이는 것은 믿음이며, 확신이나 신념도 아직 신앙은 아닙니다. 믿음이 삶을 실제로 동기부여하고 삶의 방식을 지배할 때 신앙이 됩니다. 믿음은 한정적이고 구속적이며 집단의 소유물이 될 수 있지만, 신앙은 확장적이고 해방적이며 오직 개인의 마음에서만 자랍니다.</div></div></div>
+  <div class="panel" id="s4-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">101:0.1</div><div class="qtext">종교는 인간의 체험으로서, 진화하는 야만인의 원시적인 두려움의 속박에서부터 영원한 하나님과의 아들됨을 훌륭하게 자각하는 문명화된 필사자의 숭고하고 위대한 신앙의 자유에 이르기까지 범위가 넓다.</div></div><div class="quote"><div class="ref">101:0.3</div><div class="qtext">종교, 즉 인격의 신념-신앙은 믿음이 없는 물질적 마음에서 생겨나는 절망의 표면적인 모순 논리를 언제나 이길 수 있다. 참된 내적 음성이 실제로 존재하며, 그것은 “세상에 오는 모든 사람에게 빛을 비추는 참된 빛”이다. 이 영적 인도는 인간 양심의 윤리적 자극과는 구별된다. 종교적 확신의 느낌은 단순한 감정 이상의 것이다. 종교의 확신은 마음의 이성, 심지어 철학의 논리를 초월한다. 종교는 신앙이며, 신뢰이고, 확신이다.</div></div><div class="quote"><div class="ref">101:1.3</div><div class="qtext">신성한 영은 감정이나 느낌이 아니라, 가장 높고 가장 영성화된 사고의 영역에서 필사자와 접촉한다. 너희를 하나님께로 이끄는 것은 너희의 느낌이 아니라 너희의 생각이다. 신성한 본성은 마음의 눈으로만 지각될 수 있다. 그러나 참으로 하나님을 식별하고 내주하는 조절자의 음성을 듣는 마음은 순수한 마음이다. “거룩함이 없이는 아무도 주를 볼 수 없다.” 이러한 모든 내적이고 영적인 교통을 영적 통찰이라 부른다. 이런 종교적 체험은, 조절자와 진리의 영이 진화하는 하나님의 아들들의 관념·이상·통찰·영적 분투 가운데서 그리고 그것들을 통하여 기능하면서, 인간의 마음에 가하는 인상으로부터 생겨난다.</div></div><div class="quote"><div class="ref">101:2.2</div><div class="qtext">이성은 과학의 방법이고, 신앙은 종교의 방법이며, 논리는 철학의 시도된 기법이다. 계시는 모론시아 관점의 부재를 보완하며, 마음을 매개로 물질과 영의 실체 및 관계를 이해하는 데서 통일을 이루는 기법을 제공한다. 진정한 계시는 결코 과학을 부자연스럽게 만들지 않고, 종교를 비합리적으로 만들지 않으며, 철학을 비논리적으로 만들지 않는다.</div></div><div class="quote"><div class="ref">101:2.8</div><div class="qtext">과학은 이성으로 입증되고, 종교는 신앙으로, 철학은 논리로 입증된다. 그러나 계시는 오직 인간의 체험에 의해서만 검증된다. 과학은 지식을 낳고, 종교는 행복을 낳으며, 철학은 통일성을 낳는다. 계시는 보편적 실체를 향한 이 삼자일체 접근의 체험적 조화를 확증한다.</div></div><div class="quote"><div class="ref">101:3.1</div><div class="qtext">종교는 학문이 부재한 상황에서도 지속될 만큼 생명력이 강하다. 잘못된 우주론과 오류가 있는 철학으로 오염되었음에도 살아남으며, 형이상학적 혼란 속에서도 존속한다. 종교의 역사적 변천 속에서도 인간의 진보와 생존에 필수적인 윤리적 양심과 도덕적 의식은 변함없이 지속된다.</div></div><div class="quote"><div class="ref">101:3.4</div><div class="qtext">종교적 신앙을 통해 인간의 혼은 자신을 드러내며, 새롭게 태어나는 본성의 잠재적 신성을 보여준다. 이는 필사 인격이 어려운 지적 상황과 도전적인 사회적 상황에 반응하는 독특한 방식으로 드러난다. 진정한 영적 신앙, 즉 참된 도덕 의식은 다음과 같은 특징으로 드러난다.</div></div><div class="quote"><div class="ref">101:3.16</div><div class="qtext">12. 어떤 상황에서도 하나님을 예배하며, “그분께서 나를 치신다 해도 나는 그분을 섬길 것이다”라고 당당히 선언한다.</div></div><div class="quote"><div class="ref">101:4.1</div><div class="qtext">너희 세계는 기원에 대한 무지, 심지어 물리적 기원에 대한 무지가 일반적이기 때문에, 때때로 우주론에 대한 지식을 제공하는 것이 현명하다고 여겨지곤 했다. 그러나 이런 시도는 언제나 미래에 문제를 일으킨다. 계시의 법칙은 우리가 아직 얻지 않은 지식이나 시기상조의 지식을 제공하는 것을 금함으로써 큰 제약을 준다. 계시된 종교의 일부로 제시된 어떤 우주론도 곧 시대에 뒤떨어지게 될 운명에 처한다. 따라서 그 계시를 장래에 연구하는 이들은, 그 안에 제시된 관련 우주론의 표면적 오류를 발견하게 되면, 그 계시 속에 담긴 진정한 종교적 진리의 요소마저 버리려는 유혹을 받는다.</div></div><div class="quote"><div class="ref">101:5.2</div><div class="qtext">과학은 사실을 다루고, 종교는 오직 가치에 관여한다. 개화된 철학을 통해 마음은 사실과 가치의 의미를 통합하려고 애쓰며, 이렇게 하여 완전한 실체의 개념에 도달한다. 과학은 지식의 영역이고, 철학은 지혜의 영역이며, 종교는 신앙 체험의 영역임을 기억하라. 그럼에도 종교는 현시의 두 국면을 드러낸다.</div></div><div class="quote"><div class="ref">101:6.8</div><div class="qtext">예수의 가르침은 지식·지혜·신앙·진리·사랑의 조화로운 조율을 그토록 온전히 품어, 일시적 평온, 지적 확신, 도덕적 계몽, 철학적 안정성, 윤리적 민감성, 하나님 의식, 그리고 인격적 생존의 확실한 확신을 완전하고도 동시에 제공한 최초의 유란시아 종교를 이루었다. 예수의 신앙은 인간 구원의 완성, 필사자의 우주 성취의 궁극에 이르는 길을 가리켰으며, 그것이 제공한 것은 다음과 같다.</div></div><div class="quote"><div class="ref">101:7.4</div><div class="qtext">종교적 생활 철학과 비종교적 생활 철학의 큰 차이는 인식된 가치의 본질과 수준, 그리고 충성의 대상에 있다. 종교 철학의 진화에는 네 단계가 있다. 첫째는 전통과 권위에 순응하는 단계로, 단순히 복종에 머물 수 있다. 둘째는 일상생활의 안정화를 위해 약간의 성취에 만족하며 그런 우연한 수준에서 일찍 멈추는 경우다. 이런 필사자들은 현상 유지를 고집한다. 셋째는 논리적 지성의 수준까지 진보하지만, 문화적 속박의 잔혹한 굴레에 묶여 정체된다. 거대한 지성이 이러한 굴레에 단단히 묶여 있는 모습을 보는 것은 참으로 안타깝다. 또한, 이러한 문화적 속박을 거짓된 과학이라는 이름의 물질적 굴레로 바꾸는 자들을 보는 것도 슬프다. 넷째 철학적 수준은 모든 관습적이고 전통적인 장애물로부터 자유로워지고, 정직하고 충성스럽게, 두려움 없이, 진실하게 생각하고 행동하며 살아간다.</div></div><div class="quote"><div class="ref">101:8.1</div><div class="qtext">믿음이 인생을 동기부여하고 삶의 방식을 형성할 때, 그것은 신앙의 수준에 이른다. 가르침을 진리로 받아들이는 것은 신앙이 아니라 단순한 믿음일 뿐이다. 확신이나 신념 또한 신앙이 아니다. 마음의 상태가 신앙의 수준에 도달하는 것은 그 마음이 실제로 삶의 방식을 지배할 때뿐이다. 신앙은 진정한 개인적 종교 체험의 살아 있는 속성이다. 진리를 믿고, 아름다움을 찬미하며, 선함을 경외하지만, 그것들을 예배하지는 않는다. 그러한 구원의 신앙의 태도는 오직 하나님 한 분만을 중심으로 하며, 하나님은 이 모든 것을 인격화하고 그 이상으로 무한한 분이다.</div></div><div class="quote"><div class="ref">101:8.2</div><div class="qtext">믿음은 언제나 한정적이고 구속적이지만, 신앙은 확장적이며 해방적이다. 믿음은 고정시키고, 신앙은 해방시킨다. 그러나 살아 있는 종교적 신앙은 고상한 믿음의 집합체 이상이다. 그것은 숭고한 철학 체계 이상의 것이며, 영적 의미, 신성한 이상, 최상 가치를 다루는 살아 있는 체험이다. 신앙은 하나님을 알고, 인간을 섬기는 삶이다. 믿음은 집단의 소유물이 될 수 있지만, 신앙은 개인적이어야 한다. 신학적 믿음은 집단에 제시될 수 있지만, 신앙은 오직 개인 종교인의 마음속에서만 자라난다.</div></div></div></div>
+</section>
+<section class="part" id="s5" style="--c:var(--coral)">
+  <div class="head"><span class="num">5</span>
+    <div><h2>종교적 신앙의 기초</h2><p class="sub">가능성의 하나님에서 확실성의 하나님으로</p></div></div>
+  <p class="summary">102편은 유물론자의 절망을 먼저 보여 준다. 사람은 우연의 산물이고, 모든 수고는 결국 망각 속에 사라진다는 생각이다. 본문은 이에 맞서 신앙의 기초를 체험에서 찾는다. 하나님은 과학에게는 가능성, 철학에게는 개연성이지만, 종교에게는 확실성이다. 신성한 것은 알기 위해 사랑해야 하며, 정직한 의심은 죄가 아니다. 종교는 역동적이며, 종교 개념이 지적으로 굳으면 영적 죽음이 된다. 종교의 가장 높은 증거는 사람의 체험 그 자체이다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-quo">유란시아서 인용 15개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s5-more"><p>102편의 3장은 과학, 종교, 철학, 계시를 여러 기준으로 나란히 비교한다. 과학은 사실 의식으로, 종교는 가치 의식으로, 철학은 조율 의식으로 이끌고, 계시는 진정한 실체에 대한 의식으로 이끈다. 지식은 사람들을 나누어 계층을 만들지만, 종교는 사람들을 섬기게 한다. 과학은 문화의 형제단을 헛되이 시도하고, 종교는 영의 형제단을 낳는다. 본문은 진화와 계시의 방향을 이렇게 요약한다. 진화는 하나님을 사람처럼 만들려 하고, 계시는 사람을 하나님처럼 만들려 한다. 이 편은 기도와 예배도 구별한다. 기도는 분명히 종교적 체험의 일부이지만, 현대 종교가 기도를 지나치게 강조하여 더 본질적인 예배의 교통이 소홀해졌다고 지적한다. 기도는 삶을 풍요롭게 하고, 예배는 운명을 비춘다. 철학적으로 성숙한 종교인은 사랑의 하나님에 대한 신앙을 가진다. 사랑은 종교의 본질이며 고등 문명의 원천이다. 종교의 사회적 모습에 대해서는 냉정하다. 개인의 종교는 도덕의 진화를 앞서지만, 제도화된 종교는 언제나 뒤따라왔다. 예언자는 사람들을 이끌었고 신학자는 대개 붙들었다. 또 기적에 호소하는 것은 마법의 원시 종교로 되돌아가는 일이다. 본문은 가장 높은 종교가 하나님을 찾아 발견한 예수의 생애라는 개인적 체험이라고 결론짓는다.</p></div>
+  <div class="panel" id="s5-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>102편에서 하나님은 과학, 심리학, 철학, 종교에게 각각 무엇입니까?</span></button><div class="answer">과학에게 하나님은 가능성이고, 심리학에게는 바람직한 대상이며, 철학에게는 개연성이고, 종교에게는 확실성이자 종교적 체험의 실제성입니다. 본문은 이성이 이 종교적 신앙을 존중해야 한다고 요구합니다. 철학은 개연성의 하나님도 찾지 못할 수 있지만, 종교적 신앙은 확실성의 하나님을 실제로 찾기 때문입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>정직한 의심에 대해 본문은 무엇이라고 말합니까?</span></button><div class="answer">정직한 의심과 진지한 질문은 죄가 아니라고 말합니다. 그런 태도는 완전함을 향한 여정에서 잠시 지연되는 것을 뜻할 뿐입니다. 어린아이 같은 신뢰는 하늘 상승의 왕국에 들어가게 하지만, 그 안에서의 진보는 다 자란 사람의 강건하고 자신감 있는 신앙에 달려 있다고 덧붙입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 왜 기적에 호소하는 것을 경계합니까?</span></button><div class="answer">기적을 추구하는 것은 마법의 원시 종교로 되돌아가는 일이기 때문입니다. 참된 종교는 주장되는 기적들과 무관하며, 계시된 종교는 권위를 증명하려고 기적을 내세우지 않습니다. 종교는 언제나 개인의 체험에 뿌리를 두고, 그 가장 높은 본보기는 예수의 지상 생애입니다.</div></div></div>
+  <div class="panel" id="s5-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">102:0.1</div><div class="qtext">불신하는 유물론자에게 인간은 단지 진화의 우연한 산물에 지나지 않는다. 그의 생존에 대한 희망은 필사자의 상상력에서 생긴 환상에 불과하며, 그의 두려움과 사랑, 갈망, 믿음은 생명이 없는 물질 원자들이 우연히 결합한 결과로 생겨난 반응일 뿐이다.</div></div><div class="quote"><div class="ref">102:1.1</div><div class="qtext">생각 조절자의 작업은 인간의 원시적이고 진화적인 의무감이 계시의 영원한 실체들에 대한 더 높고 더 확실한 신앙으로 전환되는 것에 대한 설명이 된다. 인간의 마음속에는 최상 성취에 이르는 신앙의 길들을 이해할 수 있는 능력을 보장하기 위해 완전함에 대한 갈망이 있어야 한다. 누군가가 신성한 뜻을 행하려고 선택한다면, 그는 진리의 길을 알게 될 것이다. “인간적인 것은 사랑하기 위해 알아야 하지만, 신성한 것은 알기 위해 사랑해야 한다”는 말은 문자 그대로 진실이다. 그러나 정직한 의심과 진지한 질문은 죄가 아니다. 이러한 태도는 단지 완전함을 향한 진보적 여정에서의 지연을 의미할 뿐이다. 어린아이 같은 신뢰는 인간이 하늘 상승의 왕국에 들어가는 것을 보장하지만, 진보는 전적으로 다 자란 인간의 강건하고 자신감 있는 신앙의 힘찬 실행에 달려 있다.</div></div><div class="quote"><div class="ref">102:2.7</div><div class="qtext">진화하는 인간은 본래 힘든 일을 즐기지 않는다. 성장하는 종교적 체험의 추진하는 요구와 강제하는 충동에 자신의 삶의 체험이 보조를 맞추려면, 끊임없는 영적 성장, 지적 확장, 사실적 확대, 사회봉사가 필요하다. 매우 활동적인 인격을 떠나서는 참된 종교가 없다. 그러므로 더 게으른 사람들은 종종 정형화된 종교적 교리와 교의라는 거짓 피난처로의 후퇴라는 일종의 교묘한 자기기만을 통해 진정한 종교 활동의 엄격함을 피하려 한다. 그러나 진정한 종교는 살아 있다. 종교 개념의 지적 결정화는 영적 죽음과 같다. 너희는 관념 없이 종교를 생각할 수 없지만, 종교가 단지 하나의 관념으로 축소될 때 그것은 더 이상 종교가 아니라 인간 철학의 한 형태일 뿐이다.</div></div><div class="quote"><div class="ref">102:2.9</div><div class="qtext">우리는 종교가 종종 현명하지 않게, 심지어 비종교적으로 행동한다는 사실을 안다. 그러나 종교는 항상 행동한다. 종교적 확신의 일탈은 유혈 박해로 이어졌다. 그러나 종교는 언제나 그리고 늘 무언가를 한다. 종교는 역동적이다!</div></div><div class="quote"><div class="ref">102:3.4</div><div class="qtext">종교적 열망은 신성한 실체를 추구하는 갈망이다. 종교적 체험은 하나님을 발견했다는 의식의 실현이다. 인간이 하나님을 발견할 때, 그 존재의 혼 속에서 발견의 승리에서 오는 형언할 수 없는 들뜸이 일어나며, 그는 자신이 하나님을 발견했다고 드러내기 위해서가 아니라, 자신의 혼 속에서 샘솟는 영원한 선함의 넘침이 동료들을 새롭게 하고 고양시키도록, 덜 깨우친 동료들과 사랑의 봉사-접촉을 추구하도록 이끌린다. 진정한 종교는 증가된 사회봉사로 이어진다.</div></div><div class="quote"><div class="ref">102:3.5</div><div class="qtext">과학, 곧 지식은 사실 의식으로 이끌고, 종교, 곧 체험은 가치 의식으로 이끌며, 철학, 곧 지혜는 조율 의식으로 이끈다. 계시(모론시아 모타의 대체물)는 진정한 실체에 대한 의식으로 이끈다. 그리고 사실, 가치, 진정한 실체에 대한 의식의 조율은, 바로 그 인격의 생존 가능성에 대한 믿음과 함께, 인격 실체, 곧 존재의 최대에 대한 자각을 구성한다.</div></div><div class="quote"><div class="ref">102:3.6</div><div class="qtext">지식은 사람들을 배치하고 사회 계층과 카스트를 창출한다. 종교는 사람들을 섬기게 하며, 윤리와 이타주의를 창출한다. 지혜는 관념과 동료들 간의 더 높고 더 나은 교제를 이끈다. 계시는 사람들을 해방시키고 그들을 영원한 모험으로 이끈다.</div></div><div class="quote"><div class="ref">102:3.14</div><div class="qtext">진화에서는 종교가 종종 인간이 하나님의 개념을 창조하게 한다. 계시는 하나님이 인간 자신을 진화시키는 현상을 보여주며, 그리스도 미가엘의 지상 생애에서 우리는 하나님이 자신을 인간에게 드러내는 현상을 목도한다. 진화는 하나님을 인간처럼 만들려는 경향이 있고, 계시는 인간을 하나님처럼 만들려는 경향이 있다.</div></div><div class="quote"><div class="ref">102:4.5</div><div class="qtext">기도는 분명히 종교적 체험의 일부이지만, 현대 종교들에 의해 잘못 강조되어, 더 본질적인 예배의 교통이 크게 소홀히 되었다. 예배는 마음의 반영적 능력을 깊게 하고 확장시킨다. 기도는 삶을 풍요롭게 하지만, 예배는 운명을 비춘다.</div></div><div class="quote"><div class="ref">102:6.3</div><div class="qtext">철학적으로 성숙한 종교인은 인격적 구원의 인격적 하나님에 대한 신앙을 가지고 있으며, 이는 단순한 실체나 가치, 성취의 수준, 고양된 과정, 변형, 시공간의 궁극적 존재, 이상화, 에너지의 인격화, 중력의 실체, 인간의 투사, 자기 이상화, 자연의 상승, 선함에 대한 성향, 진화의 진보적 충동, 또는 숭고한 가설 그 이상이다. 종교인은 사랑의 하나님에 대한 신앙을 가지고 있다. 사랑은 종교의 본질이며, 고등 문명의 원천이다.</div></div><div class="quote"><div class="ref">102:6.8</div><div class="qtext">과학에 있어서 하나님은 가능성이고, 심리학에 있어서는 바람직한 대상이며, 철학에 있어서는 개연성이며, 종교에 있어서는 확실성이고, 종교적 체험의 실제성이다. 이성은, 개연성의 하나님을 발견할 수 없는 철학이라면 확실성의 하나님을 찾을 수 있고 실제로 찾는 그 종교적 신앙을 매우 존중해야 한다고 요구한다.</div></div><div class="quote"><div class="ref">102:7.5</div><div class="qtext">종교의 지적 특징은 확실성이다. 철학적 특성은 일관성이다. 사회적 열매는 사랑과 봉사이다.</div></div><div class="quote"><div class="ref">102:8.1</div><div class="qtext">종교의 실체와 효력을 입증하는 가장 높은 증거는 인간의 체험 그 자체에 있다. 다시 말해, 본래 두려움과 의심이 많고, 자아 보존의 강한 본능과 죽음 이후의 생존을 갈망하는 인간이, 자신의 현재와 미래의 가장 깊은 관심사를 자신의 신앙이 하나님이라 지칭하는 그 권능과 인격의 보호와 지도에 기꺼이 온전히 맡긴다는 사실이다. 이것이 모든 종교의 단 하나의 중심 진리이다. 그러나 이러한 보살핌과 구원에 대한 대가로 그 권능이나 인격이 인간에게 무엇을 요구하는가에 대해서는 어떤 두 종교도 일치하지 않는다. 실상, 모두가 어느 정도 의견을 달리한다.</div></div><div class="quote"><div class="ref">102:8.6</div><div class="qtext">개인의 종교는 인간 도덕의 진화를 앞서지만, 제도화된 종교는 언제나 인류의 느리게 변하는 도덕률을 뒤따라왔다는 사실은 유감스럽다. 조직된 종교는 보수적으로 더디다는 것이 드러났다. 예언자들은 대개 종교 발달에서 사람들을 이끌었고, 신학자들은 대개 그들을 뒤로 붙들었다. 종교는 내적이고 개인적인 체험의 문제이므로, 결코 인류의 지적 진화보다 훨씬 앞서 발달할 수는 없다.</div></div><div class="quote"><div class="ref">102:8.7</div><div class="qtext">그러나 종교는 이른바 기적적인 것에 호소함으로써 결코 향상되지 않는다. 기적을 추구하는 것은 마법의 원시 종교들로 되돌아가는 것이다. 참된 종교는 주장되는 기적들과 무관하며, 계시된 종교는 권위를 증명하기 위해 결코 기적을 내세우지 않는다. 종교는 언제나 개인의 체험에 뿌리를 두고 그 위에 세워진다. 그리고 너희의 가장 높은 종교, 예수의 생애는 바로 그런 개인적 체험이었다. 육신으로 사는 짧은 생애 동안 하나님을 찾아 충만하게 발견한 인간, 필사 인간이었으며, 동시에 그 동일한 인간 체험 안에서 무한한 최상위성의 완전한 혼이 충분히 만족하도록 인간을 발견하시는 하나님이 나타났다. 이것이 곧 종교이며, 네바돈 우주에서 지금까지 계시된 가장 높은 종교, 곧 나사렛 예수의 지상 생애이다.</div></div></div></div>
+</section>
+<section class="part" id="s6" style="--c:var(--green)">
+  <div class="head"><span class="num">6</span>
+    <div><h2>종교적 체험의 실체</h2><p class="sub">영적 출생, 비이기적 선택, 이성과 지혜와 신앙</p></div></div>
+  <p class="summary">103편은 오늘날 유란시아에 자연적 종교, 계시적 종교, 둘이 섞인 실용적 종교, 이성으로 만든 철학적 종교가 있다고 분류한다. 종교는 가치 추구에서 시작되고, 해석적 믿음은 그다음에 생긴다. 신학이 종교를 낳는 것이 아니라 종교가 신학을 낳는다. 종교 체험의 원초적 형태는 이기적 충동에 맞선 비이기적 선택이다. 사람은 자기 영원한 운명의 건축자이다. 신앙은 이성과 지혜가 갈 수 있는 데까지 동행한 뒤, 진리만을 동반하여 끝없는 우주 여정을 시작한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-quo">유란시아서 인용 16개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s6-more"><p>103편은 종교의 출생을 아기의 출생에 견준다. 종교는 의식에 나타나기 전부터 체험으로 실현되며, 갑작스럽지 않고 점진적이지만 그래도 출생일이 있다. 어떤 영적 탄생은 고통과 혼란을 동반하고, 어떤 것은 자연스러운 성장으로 이루어진다. 그러나 어느 경우든 의식적인 노력과 개인적 결단 없이 종교적 발달은 일어나지 않는다. 종교는 결코 수동적 체험이 아니다. 본문은 도덕적 존재가 이기적 충동에 맞서 비이기적 선택을 할 때 그것이 종교 체험의 원초적 형태라고 말한다. 어떤 동물도 이런 선택을 할 수 없으며, 이 결정은 하나님 의식과 사회봉사의 충동을 함께 담는다. 이 편은 예수가 모든 희생과 속죄 의식을 없앴다고도 말한다. 사람이 하나님의 자녀라는 선언으로 허구적 죄책감과 우주적 고립감이 사라지고, 창조체와 창조주의 관계는 자녀와 부모의 관계가 되었다. 과학과 종교의 관계에 대해서는 모론시아 세계라는 중간 영역을 소개한다. 모타는 그 수준의 인식 기법이며, 사람의 형이상학은 모타가 없는 것을 보상하려는 진지하지만 실패한 시도라고 한다. 과학이 물질, 운동, 생명의 실체를 가정하고 출발하듯, 종교는 마음, 영, 최상 존재의 타당성을 가정하고 출발한다. 끝으로 본문은 신학이 종교를 지배하면 종교는 죽고, 삶이 아니라 교리가 된다고 경고한다.</p></div>
+  <div class="panel" id="s6-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>103편은 오늘날의 종교를 어떤 네 가지로 나눕니까?</span></button><div class="answer">자연적 또는 진화 종교, 초자연적 또는 계시적 종교, 이 둘이 다양한 정도로 섞인 실용적 또는 현재의 종교, 그리고 이성적 사고와 철학적 사유로 구성한 철학적 종교입니다. 대부분의 사람이 실제로 살아가는 종교는 셋째인 혼합된 형태입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>본문은 종교 체험의 원초적 형태를 무엇이라고 합니까?</span></button><div class="answer">도덕적 존재가 이기적 충동에 맞서 비이기적 선택을 하는 것입니다. 어떤 동물도 이런 선택을 할 수 없으며, 그 결정은 인간적이면서 동시에 종교적입니다. 이 선택은 하나님 의식의 사실을 포함하고, 사람의 형제단의 기초인 사회봉사의 충동을 드러냅니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>신학과 종교의 관계에 대해 103편은 무엇을 말합니까?</span></button><div class="answer">신학이 종교를 산출하는 것이 아니라 종교가 신학 철학을 낳는다고 말합니다. 종교는 가치 추구에서 시작되고 해석적 믿음 체계는 그다음에 형성되므로, 사람들은 신조에서는 갈라져도 가치와 목표에서는 쉽게 합의합니다. 신학이 종교를 지배하면 종교는 삶이 아니라 교리가 되어 죽는다고 경고합니다.</div></div></div>
+  <div class="panel" id="s6-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">103:0.1</div><div class="qtext">인간의 모든 진정한 종교적 반응은 예배 보조 영의 초기 사역에 의해 후원되고, 지혜 보조 영에 의해 검열된다. 인간의 첫 초(超)마음 부여물은 우주 창조 영의 성령 안에서 인격이 회로화되는 것이다.</div></div><div class="quote"><div class="ref">103:0.3</div><div class="qtext">오늘날 유란시아에는 네 가지 유형의 종교가 존재한다.</div></div><div class="quote"><div class="ref">103:0.4</div><div class="qtext">1. 자연적 또는 진화 종교.</div></div><div class="quote"><div class="ref">103:0.5</div><div class="qtext">2. 초자연적 또는 계시적 종교.</div></div><div class="quote"><div class="ref">103:0.6</div><div class="qtext">3. 실용적 또는 현재의 종교, 곧 자연적 종교와 초자연적 종교가 다양한 정도로 혼합된 형태.</div></div><div class="quote"><div class="ref">103:0.7</div><div class="qtext">4. 철학적 종교, 곧 인간이 이성적 사고와 철학적 사유를 통해 구성한 신학적 교리와 이성이 만들어 낸 종교.</div></div><div class="quote"><div class="ref">103:1.4</div><div class="qtext">합리주의는 종교가 처음에 무언가에 대한 원시적인 믿음에서 시작되어 그다음 가치 추구로 이어진다고 가정할 때 잘못된다. 종교는 본래 가치 추구에서 시작되며, 그다음 해석적인 믿음 체계가 형성된다. 사람들은 믿음, 곧 해석보다 종교적 가치, 곧 목표에 대해 훨씬 더 쉽게 합의한다. 이는 종교가 가치와 목표에서 합의하면서도 수백 가지의 상충되는 믿음, 곧 신조를 유지하는 혼란스러운 현상을 보여주는 이유를 설명한다. 또한, 특정 개인이 많은 종교적 믿음을 포기하거나 변화시키면서도 여전히 자신의 종교적 체험을 유지할 수 있는 이유를 설명한다. 종교는 종교적 믿음에 대한 혁명적 변화에도 불구하고 지속된다. 신학이 종교를 산출하는 것이 아니라, 종교가 신학 철학을 낳는 것이다.</div></div><div class="quote"><div class="ref">103:2.1</div><div class="qtext">종교는 인간의 마음속에서 기능하며, 인간 의식에 나타나기 전부터 체험으로 실현된다. 마치 아기가 약 아홉 달 동안 존재하다가 출생을 체험하는 것과 같다. 그러나 종교의 “출생”은 갑작스럽게 이루어지지 않고, 점진적으로 나타난다. 그럼에도 불구하고 “출생일”이 존재한다.</div></div><div class="quote"><div class="ref">103:2.8</div><div class="qtext">도덕적 존재가 이기적 충동에 맞서 비이기적 선택을 할 때, 그것이 종교 체험의 원초적 형태이다. 어떤 동물도 이러한 선택을 할 수 없다. 그러한 결정은 인간적이면서도 종교적인 것이다. 이는 하나님 의식의 사실을 포함하며, 사람의 형제단의 기초인 사회봉사의 충동을 나타낸다. 마음이 자유 의지로 올바른 도덕적 판단을 선택할 때, 그러한 결정은 종교적 체험을 구성한다.</div></div><div class="quote"><div class="ref">103:4.4</div><div class="qtext">예수는 모든 희생과 속죄 의식을 제거했다. 그는 인간이 하나님의 자녀라는 선언을 통해 이 모든 허구적 죄책감과 우주에서의 고립감을 제거했다. 창조체와 창조주의 관계는 자녀와 부모의 관계로 자리 잡았다. 하나님은 그의 필사 아들딸들에게 사랑하는 아버지가 되신다. 이러한 친밀한 가족 관계의 본질에 속하지 않는 모든 의식은 영원히 폐지되었다.</div></div><div class="quote"><div class="ref">103:5.10</div><div class="qtext">인간은 그의 영적 영역에서 자유 의지를 가지고 있다. 필사 인간은 전능하신 하나님의 굽힐 수 없는 주권의 무력한 노예도 아니고, 기계론적 우주 결정론의 절망적 숙명의 희생물도 아니다. 인간은 자신의 영원한 운명을 스스로 설계하는 가장 진실한 건축자이다.</div></div><div class="quote"><div class="ref">103:5.12</div><div class="qtext">사회적 종교 단체의 구성원이 그러한 단체의 요구 사항을 준수했을 때, 그는 종교적 믿음의 진리와 종교적 체험의 사실에 대한 자신의 개인적 해석을 충분히 표현할 수 있는 종교적 자유를 누릴 수 있어야 한다. 종교 단체의 안전은 신학적 획일성이 아니라 영적 통일에 달려 있다. 종교 단체는 “자유사상가”가 되지 않고도 자유롭게 사고할 자유를 누릴 수 있어야 한다. 살아 계신 하나님을 예배하고, 사람의 형제단을 확증하며, 구성원들에게서 모든 신조의 압박을 감히 제거하는 교회라면, 어떤 교회에든 큰 희망이 있다.</div></div><div class="quote"><div class="ref">103:6.7</div><div class="qtext">너희가 과학과 종교 사이의 더 조화로운 조율에 이르기 어려운 것은, 너희가 모론시아 세계의 사물과 존재들이라는 중간 영역을 전혀 모르기 때문이다. 지역 우주는 실체 현시의 세 정도, 곧 단계로 구성된다. 물질, 모론시아, 그리고 영이다. 모론시아의 관점은 물리 과학의 발견과 종교적 영의 기능 사이의 모든 차이를 없앤다. 이성은 과학의 이해 기법이며, 신앙은 종교의 통찰 기법이다.</div></div><div class="quote"><div class="ref">103:7.11</div><div class="qtext">인간 사고의 모든 부문은 인간의 마음 부여물이 지닌 구성적 실체 감수성에 의해 증명 없이 받아들여지는 특정 가정들에 기초하고 있다. 과학은 세 가지, 곧 물질, 운동, 생명의 실체성을 가정하고 그 자랑스러운 추론의 여정을 시작한다. 종교는 세 가지, 곧 마음, 영, 그리고 우주, 곧 최상 존재의 타당성을 가정하고 출발한다.</div></div><div class="quote"><div class="ref">103:9.6</div><div class="qtext">신학이 종교를 지배하면, 종교는 죽는다. 종교가 삶이 아니라 교리가 되어 버린다. 신학의 임무는 단지 개인적 영적 체험의 자의식을 촉진하는 것이다. 신학은 종교의 체험적 주장들을 정의하고, 명료히 하며, 해설하고, 정당화하려는 종교적 노력을 포함한다. 그러나 궁극적으로 이러한 주장들은 살아 있는 신앙에 의해서만 유효화될 수 있다. 우주의 고등 철학에서 지혜는 이성과 마찬가지로 신앙과 결합된다. 이성, 지혜, 신앙은 인간이 도달할 수 있는 가장 높은 세 가지 성취이다. 이성은 인간을 사실과 사물의 세계로 안내하고, 지혜는 인간을 진리와 관계의 세계로 안내하며, 신앙은 인간을 신성의 세계로, 즉 영적 체험의 세계로 이끈다.</div></div><div class="quote"><div class="ref">103:9.7</div><div class="qtext">신앙은 이성이 갈 수 있는 한 이성을 기꺼이 동반하고, 그다음 지혜와 더불어 철학적 한계에 이를 때까지 나아간다. 그러고 나서 진리만을 동반하여 한계 없고 끝없는 우주 여정을 담대히 시작한다.</div></div></div></div>
+</section>
+<section class="part" id="s7" style="--c:var(--sky)">
+  <div class="head"><span class="num">7</span>
+    <div><h2>종교의 사회적 문제</h2><p class="sub">개인의 영적 체험에서 사회의 재건으로</p></div></div>
+  <p class="summary">99편은 종교가 변하는 사회 속에서 어떤 자리에 서야 하는지를 묻는다. 종교는 세속 제도와의 연관이 가장 적을 때 가장 높은 사회적 봉사를 이룬다. 제도화된 종교는 재건될 사회 질서의 일부가 되었기에 지도력을 줄 수 없고, 개인적 영적 체험의 종교만이 창조적으로 일할 수 있다. 하나님을 아버지로 아는 체험은 사람을 형제로 보게 하고, 그로부터 종교 집단이 생긴다. 교파주의는 제도 종교의 병이며, 교회 없는 종교가 종교 없는 교회보다 훨씬 낫다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s7-more"><p>99편은 기계의 발명과 지식의 보급이 문명을 바꾸고 있으며, 새 사회 질서도 천 년 동안 머물지 않을 것이라고 내다본다. 사람은 끊임없는 변화와 조정에 적응해야 하고, 종교는 그 속에서 도덕적 안정과 영적 진보를 지키는 역동적 역할을 해야 한다. 본문은 하늘 왕국이 사회 질서나 경제 질서가 아니라 하나님을 아는 개인들의 영적 형제단이라고 분명히 한다. 초기 그리스도교는 모든 시민적, 경제적 얽힘에서 독립되어 있었으나, 후대의 제도화된 그리스도교는 서방 문명의 구조 일부가 되었다. 흥미롭게도 본문은 제도 종교를 거부하는 많은 사회 개혁가들이 자기 개혁을 퍼뜨리는 데에는 매우 종교적이라고 관찰한다. 99편은 종교 집단 활동의 좋은 목적들을 길게 나열한 뒤, 형식화된 종교의 위험도 하나하나 적는다. 믿음의 고착, 진리를 화석화하려는 경향, 하나님에 대한 봉사가 교회에 대한 봉사로 바뀌는 것, 지도자가 사역자가 아니라 행정가가 되는 것, 젊은이들의 관심을 붙잡지 못하는 것 등이다. 또한 예수가 제자들에게 신조를 함께 암송하라고 하지 않고 함께 모여 기념 만찬에 참여하라고 했다는 점을 상기시킨다. 103편은 이 문제에 하나의 기준을 보탠다. 종교 단체의 안전은 신학적 획일성이 아니라 영적 통일에 달려 있다.</p></div>
+  <div class="panel" id="s7-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>본문은 왜 제도화된 종교가 다가오는 사회 재건을 이끌 수 없다고 봅니까?</span></button><div class="answer">제도화된 종교가 재건이 예정된 사회 질서와 경제 체계의 유기적 일부가 되어 버렸기 때문입니다. 스스로 바뀌어야 할 구조의 일부가 그 변화를 이끌 수는 없습니다. 그래서 본문은 오직 개인적 영적 체험의 참된 종교만이 현재 문명의 위기 속에서 창조적으로 작용할 수 있다고 말합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>개인의 종교 체험은 어떻게 사회적 측면을 갖게 됩니까?</span></button><div class="answer">종교는 하나님을 아버지로 아는 개인적 체험이지만, 그 필연적 결과로 사람을 형제로 인식하게 됩니다. 이것이 다른 사람들과 자신을 조화시키는 조정을 요구하므로, 종교는 내적 조정에서 시작해 사회적 봉사로 발전합니다. 사람이 무리 짓기를 좋아한다는 사실도 종교 집단이 생기게 합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>교회 없는 종교가 종교 없는 교회보다 낫다는 말은 무엇을 뜻합니까?</span></button><div class="answer">종교의 본질은 제도가 아니라 개인의 살아 있는 영적 체험에 있다는 뜻입니다. 본문은 교파주의를 제도 종교의 병으로, 교의주의를 영적 본성의 속박으로 진단합니다. 그러면서도 교회 자체를 버리라는 것이 아니라, 신조의 압박을 제거하고 영적 통일을 추구하는 교회에는 큰 희망이 있다고 말합니다.</div></div></div>
+  <div class="panel" id="s7-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">99:0.1</div><div class="qtext">종교는 세속 사회 제도들과의 연관이 가장 적을 때 가장 높은 사회적 봉사를 이룬다. 과거 시대에는 사회 개혁이 주로 도덕의 영역에 국한되었기 때문에, 종교는 경제적·정치적 체계의 광범위한 변화에 태도를 조정할 필요가 없었다.</div></div><div class="quote"><div class="ref">99:1.1</div><div class="qtext">기계적 발명과 지식의 보급이 문명을 변화시키고 있으며, 문화적 재난을 피하려면 필수적인 경제적 조정과 사회적 변화가 불가피하다. 새롭게 다가오는 이 사회 질서는 천 년 동안 안주하지 않을 것이다. 인류는 변화, 조정, 재조정의 연속에 적응해야 한다. 인류는 새롭고 아직 계시되지 않은 행성 운명을 향해 행진하고 있다.</div></div><div class="quote"><div class="ref">99:1.2</div><div class="qtext">종교는 이러한 끊임없이 변화하는 상황과 끝없는 경제적 조정 속에서 도덕적 안정과 영적 진보를 위한 강력한 영향을 미치는 역동적인 역할을 해야 한다.</div></div><div class="quote"><div class="ref">99:2.1</div><div class="qtext">제도화된 종교는 다가오는 전 세계적 사회 재건과 경제 재조정의 시대에 영감을 불어넣고 지도력을 제공할 수 없다. 그것은 불행히도 재건이 예정된 사회 질서와 경제 체계의 유기적 일부가 되어버렸기 때문이다. 오직 개인적 영적 체험의 참된 종교만이 현재 문명의 위기 속에서 유익하고 창조적으로 작용할 수 있다.</div></div><div class="quote"><div class="ref">99:3.1</div><div class="qtext">초기 그리스도교는 모든 시민적 얽힘, 사회적 약속, 경제적 연대에서 완전히 독립되어 있었다. 오직 후대의 제도화된 그리스도교만이 서방 문명의 정치적, 사회적 구조의 유기적 일부가 되었다.</div></div><div class="quote"><div class="ref">99:3.2</div><div class="qtext">하늘 왕국은 사회적이거나 경제적 질서가 아니다. 그것은 하나님을 아는 개인들로 이루어진 오로지 영적인 형제단이다. 물론 이러한 형제단은 그 자체로 새롭고 놀라운 사회적 현상이며, 경탄할 만한 정치적·경제적 반향을 동반한다.</div></div><div class="quote"><div class="ref">99:4.1</div><div class="qtext">진정한 종교는 종교인을 사회 속에서 향기롭게 만들며, 인간의 교제를 통찰하게 한다. 그러나 종교 집단의 형식화는 그 집단이 증진하려고 조직된 바로 그 가치들을 여러 번 파괴한다. 인간의 우정과 신성한 종교는 서로를 돕고, 두 영역이 균형 있고 조화롭게 성장할 때 깊은 빛을 발한다. 종교는 가족, 학교, 클럽 등 모든 집단적 관계에 새로운 의미를 부여하고, 놀이에 새로운 가치를 더하며, 모든 참된 유머를 고양시킨다.</div></div><div class="quote"><div class="ref">99:5.1</div><div class="qtext">종교는 오로지 하나님을 아버지로 아는 개인적이고 영적인 체험이지만, 이러한 체험의 필연적 결과로 인간을 형제로 인식하게 된다. 이는 자기 자신을 다른 사람들과 조화시키는 조정을 요구하며, 그로 인해 종교적 삶의 사회적 또는 집단적 측면이 수반된다. 종교는 먼저 내적이거나 개인적인 조정으로 시작되고, 그다음 사회적 봉사나 집단적 조정으로 발전한다. 인간이 무리 짓기를 좋아한다는 사실은 종교적 집단이 생겨날 것을 필연적으로 결정한다.</div></div><div class="quote"><div class="ref">99:5.10</div><div class="qtext">예수는 그의 추종자들에게 정기적으로 모여 공통된 믿음을 드러내는 정형화된 문구를 암송하라고 요구하지 않았다. 그는 그들이 함께 모여 실제로 무언가를 행하도록 명했으니, 곧 유란시아에서의 그의 증여 생애를 기념하는 공동 만찬에 참여하는 것이었다.</div></div><div class="quote"><div class="ref">99:6.1</div><div class="qtext">교파주의는 제도화된 종교의 병이며, 교의주의는 영적 본성의 속박이다. 교회 없는 종교가, 종교 없는 교회보다 훨씬 낫다. 20세기의 종교적 혼란은 그 자체로 영적 쇠퇴를 의미하지 않는다. 혼란은 성장의 전조이기도 하고, 때로는 파괴의 전조이기도 하다.</div></div><div class="quote"><div class="ref">99:6.3</div><div class="qtext">그러나 종교가 제도화될수록 선을 행할 힘은 약화되고, 악으로 변질될 가능성은 크게 증가한다.</div></div><div class="quote"><div class="ref">99:7.1</div><div class="qtext">교회와 모든 다른 종교 집단은 비록 세속 활동에 초연해야 하지만, 동시에 종교는 인간 제도의 사회적 조율을 방해하거나 지연시켜서는 안 된다. 삶은 계속해서 의미를 더해 가야 하며, 인간은 자신의 철학을 개혁하고 종교를 명료화하는 일을 멈추지 말아야 한다.</div></div></div></div>
+</section></div></main>
+
+<footer>한국 유란시아서 독자 모임 · 인용문은 유란시아서 본문(4차 교정판) 그대로이며 절 번호를 함께 표기했습니다.</footer>
+
+<div class="printbar"><button type="button" id="printBtn">PDF로 출력하기</button></div>
+
+<script>
+(function(){
+  function closestEl(el, sel){
+    while(el && el.nodeType === 1){
+      if(el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var tab = closestEl(e.target, "button.tab");
+    if(tab){
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var open = panel.className.indexOf("open") === -1;
+      panel.className = open ? panel.className + " open" : panel.className.replace(/\s*open/, "");
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      var chev = tab.getElementsByClassName("chev")[0];
+      if(chev) chev.innerHTML = open ? "\u25B4" : "\u25BE";
+      return;
+    }
+    var qbtn = closestEl(e.target, ".qa-toggle");
+    if(qbtn){
+      var ans = qbtn.nextElementSibling;
+      var o = ans.className.indexOf("open") === -1;
+      ans.className = o ? ans.className + " open" : ans.className.replace(/\s*open/, "");
+      qbtn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+  });
+  var pb = document.getElementById("printBtn");
+  if(pb) pb.addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
