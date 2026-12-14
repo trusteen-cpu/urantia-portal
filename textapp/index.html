@@ -366,4 +366,46 @@ function UB_BOOK(d){
     $('#wrap').innerHTML='<div class="note">본문을 불러오지 못했습니다. 인터넷 연결을 확인하신 뒤 이 쪽을 다시 열어 주세요.</div>';
   }
 })();
-</script></body></html>
+</script><script>
+/* 본문을 복사하면 끝에 출처(유란시아서 편:장.절)를 자동으로 붙인다 */
+(function () {
+  var BODY = "#body", VERSE = ".pa", REF = ".c", TEXT = ".t", BOOK = "유란시아서";
+  function versesIn(sel) {
+    var body = document.querySelector(BODY);
+    if (!body || !sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var r = sel.getRangeAt(0);
+    if (!body.contains(r.commonAncestorContainer)) return null;
+    var refs = [], parts = [];
+    body.querySelectorAll(VERSE).forEach(function (v) {
+      if (!sel.containsNode(v, true)) return;
+      var vt = v.querySelector(TEXT);
+      if (!vt) return;
+      var x = document.createRange(); x.selectNodeContents(vt);
+      if (r.compareBoundaryPoints(Range.START_TO_START, x) > 0) x.setStart(r.startContainer, r.startOffset);
+      if (r.compareBoundaryPoints(Range.END_TO_END, x) < 0) x.setEnd(r.endContainer, r.endOffset);
+      var txt = x.toString().replace(/\s+/g, " ").trim();
+      if (!txt) return;
+      var e = v.querySelector(REF);
+      var t = e && e.textContent.trim();
+      if (t && refs.indexOf(t) < 0) refs.push(t);
+      parts.push(txt);
+    });
+    refs.text = parts.join("\n");
+    return refs;
+  }
+  function label(refs) {
+    if (!refs || !refs.length) return "";
+    if (refs.length === 1) return refs[0];
+    var a = refs[0], b = refs[refs.length - 1];
+    return a + "~" + (a.split(":")[0] === b.split(":")[0] ? b.split(":")[1] : b);
+  }
+  document.addEventListener("copy", function (e) {
+    var sel = window.getSelection();
+    var refs = versesIn(sel);
+    if (!refs || !refs.length || !refs.text || !e.clipboardData) return;
+    e.clipboardData.setData("text/plain", refs.text + "\n(" + BOOK + " " + label(refs) + ")");
+    e.preventDefault();
+  });
+})();
+</script>
+</body></html>
