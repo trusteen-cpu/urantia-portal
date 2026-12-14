@@ -585,8 +585,8 @@ mark.hl-note{background:#cfe3ff;color:inherit;border-bottom:2px solid #3b6fb0;
 #se-selpop .se-selpop-q{width:100%;font-size:11px;color:var(--text-muted);
   text-align:center;padding:1px 4px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* 모바일: 길게 눌렀을 때 뜨는 시스템 콜아웃 억제 (선택 자체는 계속 가능) */
-#content-body{-webkit-touch-callout:none;-webkit-user-select:text;user-select:text}
+/* 본문은 마우스 끌기·길게 누르기로 선택·복사할 수 있어야 한다 */
+#content-body{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
 #content-body .verse-ref{-webkit-user-select:none;user-select:none}
 
 @media(max-width:680px){
@@ -2087,6 +2087,7 @@ loadData();
     const pop = document.createElement("div"); pop.id = "se-selpop";
     pop.innerHTML = `
       <div class="se-selpop-q"></div>
+      <button data-a="copy">복사</button>
       <button data-a="parallel">한영 병렬</button>
       <button data-a="bookmark">보관함</button>
       <button data-a="difficult">난해 구절</button>
@@ -2094,7 +2095,23 @@ loadData();
     document.body.appendChild(pop);
     let currentSel = null;
 
-    let selBusy = false, selTimer = null;
+    let selBusy = false, selTimer = null, lastPointer = "mouse";
+
+    function copyText(t) {
+      const done = () => alert("복사했습니다.");
+      const fallback = () => {
+        const ta = document.createElement("textarea");
+        ta.value = t; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+        ta.remove();
+        if (ok) done(); else prompt("아래 글을 복사하세요", t);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(t).then(done, fallback);
+      } else fallback();
+    }
 
     function hidePop() { pop.style.display = "none"; currentSel = null; }
 
@@ -2105,6 +2122,7 @@ loadData();
       const vw = window.innerWidth, vh = window.innerHeight;
       let x = rect ? (rect.left + rect.width / 2 - pw / 2) : (vw / 2 - pw / 2);
       let y = rect ? (rect.top - ph - 10) : (vh / 2);
+      if (rect && lastPointer === "touch") y = rect.bottom + 28; // 터치: 시스템 복사 메뉴는 위에 뜨므로 아래에
       if (y < 8) y = rect ? (rect.bottom + 10) : 8;          // 위 공간 없으면 아래로
       if (y + ph > vh - 8) y = Math.max(8, vh - ph - 8);
       if (x < 8) x = 8;
@@ -2150,12 +2168,9 @@ loadData();
         q.textContent = (ref ? ref + " · " : "") + (t.length > 34 ? t.slice(0, 34) + "…" : t);
       }
 
-      // 모바일: 네이티브 선택을 해제해 시스템 복사 메뉴를 없앤다
-      // (본문과 참조는 이미 currentSel에 담아 두었으므로 기능에 지장 없음)
-      selBusy = true;
-      try { window.getSelection().removeAllRanges(); } catch (err) {}
+      // 선택은 그대로 둔다 — 지우면 복사(Ctrl+C·길게 누르기 메뉴)와
+      // 모바일 선택 핸들 조정이 안 된다
       placePop(rect);
-      setTimeout(() => { selBusy = false; }, 80);
     }
 
     // firm=true(마우스 뗌·손가락 뗌)는 확정 예약 — 뒤늦게 도착하는
@@ -2168,8 +2183,15 @@ loadData();
       selTimer = setTimeout(() => { firmPending = false; onSelectionSettled(); }, delay);
     }
 
+    let mouseDown = false;
+    document.addEventListener("mousedown", (e) => {
+      if (e.button === 0 && !pop.contains(e.target)) mouseDown = true;
+    }, true);
+    document.addEventListener("pointerdown", (e) => { lastPointer = e.pointerType || "mouse"; }, true);
     document.addEventListener("mouseup", (e) => {
+      mouseDown = false;
       if (pop.contains(e.target)) return;
+      if (lastPointer === "touch") return; // 터치 뒤 따라오는 가짜 mouseup은 무시
       scheduleSel(10, true);
     });
     document.addEventListener("touchend", (e) => {
@@ -2177,11 +2199,13 @@ loadData();
       scheduleSel(320, true);           // 선택 핸들 조정 시간을 준다
     });
     document.addEventListener("selectionchange", () => {
-      if (selBusy) return;
+      if (selBusy || mouseDown) return; // 마우스로 끄는 중에는 건드리지 않는다
       const sel = window.getSelection();
       if (!sel || sel.isCollapsed) return;
       scheduleSel(420, false);          // 모바일 선택 핸들 드래그 대응
     });
+    // 팝업 단추를 눌러도 본문 선택이 풀리지 않게
+    pop.addEventListener("mousedown", (e) => e.preventDefault());
 
     document.addEventListener("pointerdown", (e) => {
       if (pop.style.display === "none") return;
@@ -2193,16 +2217,12 @@ loadData();
     });
     window.addEventListener("resize", () => { if (pop.style.display !== "none") hidePop(); });
 
-    // 본문 영역의 기본 컨텍스트 메뉴 억제 (모바일 콜아웃 보조)
-    document.addEventListener("contextmenu", (e) => {
-      const body = document.getElementById("content-body");
-      if (body && body.contains(e.target)) e.preventDefault();
-    });
     pop.querySelectorAll("button").forEach((b) => {
       b.onclick = () => {
         if (!currentSel) { pop.style.display = "none"; return; }
         const { text, ref } = currentSel;
         pop.style.display = "none";
+        if (b.dataset.a === "copy") copyText(text);
         if (b.dataset.a === "parallel") openParallel(ref || "(참조 미상)", text);
         if (b.dataset.a === "bookmark") {
           const topic = prompt("주제 이름(생략하면 '미분류')", "");
