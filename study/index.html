@@ -2411,7 +2411,7 @@ loadData();
         rect = (rs && rs.length) ? rs[rs.length - 1] : sel.getRangeAt(0).getBoundingClientRect();
       } catch (err) { rect = null; }
 
-      currentSel = { text, ref };
+      currentSel = { text, ref, clip: window.urCopyText ? window.urCopyText(sel) : null };
       const q = pop.querySelector(".se-selpop-q");
       if (q) {
         const t = text.replace(/\s+/g, " ");
@@ -2472,7 +2472,7 @@ loadData();
         if (!currentSel) { pop.style.display = "none"; return; }
         const { text, ref } = currentSel;
         pop.style.display = "none";
-        if (b.dataset.a === "copy") copyText(text);
+        if (b.dataset.a === "copy") copyText(currentSel.clip || text);
         if (b.dataset.a === "parallel") openParallel(ref || "(참조 미상)", text);
         if (b.dataset.a === "bookmark") {
           const topic = prompt("주제 이름(생략하면 '미분류')", "");
@@ -2537,4 +2537,57 @@ loadData();
 </script>
 
 
+<script>
+/* 본문을 복사하면 끝에 출처(유란시아서 편:장.절)를 자동으로 붙인다 */
+(function () {
+  function versesIn(sel) {
+    var body = document.getElementById("content-body");
+    if (!body || !sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var r = sel.getRangeAt(0);
+    if (!body.contains(r.commonAncestorContainer)) return null;
+    var refs = [], parts = [];
+    body.querySelectorAll(".verse").forEach(function (v) {
+      if (!sel.containsNode(v, true)) return;
+      var vt = v.querySelector(".verse-text");
+      if (!vt) return;
+      // 선택 범위 가운데 이 절 본문(.verse-text)에 걸친 부분만 (ENG·나팔 단추 글자 제외)
+      var x = document.createRange(); x.selectNodeContents(vt);
+      if (r.compareBoundaryPoints(Range.START_TO_START, x) > 0) x.setStart(r.startContainer, r.startOffset);
+      if (r.compareBoundaryPoints(Range.END_TO_END, x) < 0) x.setEnd(r.endContainer, r.endOffset);
+      var txt = x.toString().replace(/\s+/g, " ").trim();
+      if (!txt) return;
+      var e = v.querySelector(".verse-ref");
+      var t = e && e.textContent.trim();
+      if (t && refs.indexOf(t) < 0) refs.push(t);
+      parts.push(txt);
+    });
+    refs.text = parts.join("\n");
+    return refs;
+  }
+  function label(refs) {
+    if (!refs || !refs.length) return "";
+    if (refs.length === 1) return refs[0];
+    var a = refs[0], b = refs[refs.length - 1];
+    var pa = a.split(":")[0], pb = b.split(":")[0];
+    return a + "~" + (pa === pb ? b.split(":")[1] : b);
+  }
+  window.urRefLabel = function (sel) { return label(versesIn(sel || window.getSelection())); };
+  window.urCopyText = function (sel) {
+    var refs = versesIn(sel || window.getSelection());
+    return refs && refs.text ? window.urWithRef(refs.text, label(refs)) : null;
+  };
+  window.urWithRef = function (text, lab) {
+    return lab ? text.replace(/\s+$/, "") + "\n(유란시아서 " + lab + ")" : text;
+  };
+  document.addEventListener("copy", function (e) {
+    var sel = window.getSelection();
+    var refs = versesIn(sel);
+    if (!refs || !refs.length || !e.clipboardData) return;
+    var text = refs.text;
+    if (!text) return;
+    e.clipboardData.setData("text/plain", window.urWithRef(text, label(refs)));
+    e.preventDefault();
+  });
+})();
+</script>
 </body></html>
