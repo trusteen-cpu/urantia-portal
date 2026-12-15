@@ -44,7 +44,7 @@ html[data-dark="1"] h3.st{color:#cfe0ff}
 .pa .t{flex:1;font-size:var(--fs);line-height:1.95;text-align:justify;word-break:keep-all}
 .pa.hl{background:#fff4c9;box-shadow:inset 4px 0 0 #d9a520;border-radius:6px}
 html[data-dark="1"] .pa.hl{background:#4a3f1c}
-.br{font-family:"맑은 고딕",sans-serif;font-size:.8em;color:var(--teal);white-space:normal}
+.br{font-family:"맑은 고딕",sans-serif;font-size:.84em;color:var(--teal);white-space:normal;background:rgba(15,107,102,.09);border-radius:6px;padding:1px 5px;margin-left:2px}
 .br a,.br span.x{color:var(--teal);text-decoration:none;border-bottom:1px dotted currentColor;white-space:nowrap;font-weight:600}
 .br a:hover{color:#c0392b;border-bottom-style:solid}
 .br span.x{color:var(--dim);border-bottom:0;font-weight:400}
@@ -67,7 +67,7 @@ body.nobr .br{display:none}
  <button class="btn" id="burger">☰ 목차</button>
  <h1>성경과 함께 읽기 <span style="opacity:.65;font-weight:400">— 유란시아서 본문 속 성경 구절</span></h1>
  <span class="sp"></span>
- <button class="btn on" id="tg" title="성경 구절 보이기/숨기기">성경 구절 보이기</button>
+ <button class="btn on" id="tg" title="누르면 성경 구절을 켜고 끕니다">성경 구절 ✓ 켜짐</button>
  <button class="btn" id="fs" title="글씨 크기">가</button>
  <button class="btn" id="dark" title="밝기">◐</button>
 </header>
@@ -106,7 +106,7 @@ function one(rs){
 }
 function UB_P(d){
   P=d;var h='<h2 class="pt">'+esc(d.title)+'</h2><div class="pn">'+(d.no===0?'머리말':'제 '+d.no+' 편')+'</div>';
-  h+='<div class="note">절 끝의 <b style="color:var(--teal)">(요 4:24)</b> 같은 표시는 이 절과 관련된 성경 구절입니다. 누르면 대한성서공회 온라인 성경(개역개정)의 그 장이 새 창에 열립니다. 표시 위에 마우스를 올리면 관계(같은 사건·인용·언급·견주어 볼 곳)와 주제어가 보입니다.<br><span style="color:var(--dim)">성경 구절 대조 자료: <i>The Paramony</i> (Duane L. Faw) — 유란시아서 펠로우십 제공</span></div>';
+  h+='<div class="note">'+(d.no===0?'<b>머리말</b>은 용어를 풀이하는 글이라 성경 구절이 드뭅니다(제2장 9절부터 나옵니다). 예수의 삶을 다룬 제4부(제120~196편)에 특히 많습니다.<br>':'')+'절 끝의 <b style="color:var(--teal)">(요 4:24)</b> 같은 표시는 이 절과 관련된 성경 구절입니다. 누르면 대한성서공회 온라인 성경(개역개정)의 그 장이 새 창에 열립니다. 표시 위에 마우스를 올리면 관계(같은 사건·인용·언급·견주어 볼 곳)와 주제어가 보입니다.<br><span style="color:var(--dim)">성경 구절 대조 자료: <i>The Paramony</i> (Duane L. Faw) — 유란시아서 펠로우십 제공</span></div>';
   d.secs.forEach(function(s,si){
     h+='<h3 class="st" id="s'+si+'">'+esc(s.title||(s.sec===0?'머리글':'제'+s.sec+'장'))+'</h3>';
     s.paras.forEach(function(q){
@@ -128,12 +128,12 @@ function openP(no,cit){
   WANT=cit||null;
   if(P&&P.no===no){UB_P(P);return}
   var s=document.createElement('script');s.src='data/p'+('00'+no).slice(-3)+'.js';document.head.appendChild(s);
-  save('ubb_p',no);if(window.innerWidth<=900)$('#side').classList.remove('open');
+  save('ubb_p2',no);if(window.innerWidth<=900)$('#side').classList.remove('open');
 }
 function route(){
   var m=/^#?(\d+)(?::(\d+)\.(\d+))?/.exec(decodeURIComponent(location.hash||''));
   if(m){openP(+m[1],m[2]?m[1]+':'+m[2]+'.'+m[3]:null);return}
-  var no=+load('ubb_p','-1'),f=TOC.find(function(x){return x.no===no&&x.on})||TOC.find(function(x){return x.on});
+  var no=+load('ubb_p2','-1'),f=TOC.find(function(x){return x.no===no&&x.on})||TOC.find(function(x){return x.no===1&&x.on})||TOC.find(function(x){return x.on});
   openP(f.no);
 }
 window.addEventListener('hashchange',route);
@@ -146,8 +146,8 @@ $('#wrap').addEventListener('click',function(e){
   var b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 $('#q').oninput=function(){renderTOC(this.value)};
 $('#burger').onclick=function(){$('#side').classList.toggle('open')};
-function applyB(){var on=load('ubb_br','1')==='1';document.body.classList.toggle('nobr',!on);$('#tg').classList.toggle('on',on);$('#tg').textContent=on?'성경 구절 보이기':'성경 구절 숨김'}
-$('#tg').onclick=function(){save('ubb_br',load('ubb_br','1')==='1'?'0':'1');applyB()};applyB();
+function applyB(){var on=load('ubb_br2','1')==='1';document.body.classList.toggle('nobr',!on);$('#tg').classList.toggle('on',on);$('#tg').textContent=on?'성경 구절 ✓ 켜짐':'성경 구절 ✕ 꺼짐'}
+$('#tg').onclick=function(){save('ubb_br2',load('ubb_br2','1')==='1'?'0':'1');applyB()};applyB();
 var FSZ=['16px','18px','20px','23px'],fi=+load('ub_fs','1');
 function applyF(){document.documentElement.style.setProperty('--fs',FSZ[fi]);save('ub_fs',fi)}
 $('#fs').onclick=function(){fi=(fi+1)%FSZ.length;applyF()};applyF();
