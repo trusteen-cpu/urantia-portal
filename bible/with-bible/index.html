@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성경과 함께 읽기 — 유란시아서</title>
+<style>
+:root{--navy:#0f2244;--gold:#c9a227;--teal:#0f6b66;--bg:#f7f5f0;--card:#fff;--ink:#20242c;--dim:#6b7280;--line:#e3ded3;--mw:1000px;--fs:18px}
+html[data-dark="1"]{--bg:#12141a;--card:#181b22;--ink:#dfe3ea;--dim:#98a0ae;--line:#2b3040;--teal:#5fc4bb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR","Nanum Myeongjo",Georgia,"맑은 고딕",serif}
+header{background:linear-gradient(180deg,#132a55,#0d1c3a);border-bottom:3px solid var(--gold);color:#fff;padding:9px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:30;font-family:"맑은 고딕",sans-serif}
+header h1{font-size:16px;margin:0;font-weight:600}
+header .sp{flex:1}
+.home{background:var(--gold);color:#1b1b1b;text-decoration:none;font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.home:hover{filter:brightness(1.08)}
+.btn{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn.on{background:var(--teal);border-color:var(--teal)}
+#burger{display:none}
+main{display:flex;align-items:flex-start}
+#side{width:300px;flex:0 0 300px;height:calc(100vh - 50px);position:sticky;top:50px;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:10px;font-family:"맑은 고딕",sans-serif}
+#q{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:13.5px}
+.p{display:flex;gap:8px;align-items:baseline;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13.5px}
+.p:hover{background:rgba(15,34,68,.06)}
+.p.on{background:rgba(201,162,39,.18)}
+.p.off{opacity:.38;cursor:default}
+.p b{color:var(--navy);font-size:12px;min-width:40px}
+html[data-dark="1"] .p b{color:var(--gold)}
+.p i{margin-left:auto;font-style:normal;font-size:11px;color:var(--teal);white-space:nowrap}
+.ch{list-style:none;margin:0 0 4px 48px;padding:0}
+.ch li{padding:4px 8px;font-size:12.5px;color:var(--dim);border-left:2px solid var(--line);cursor:pointer}
+.ch li:hover{color:var(--ink);border-left-color:var(--gold)}
+#body{flex:1;min-width:0;padding:24px 30px 90px}
+.wrap{max-width:var(--mw);margin:0 auto}
+h2.pt{font-size:27px;margin:0 0 4px;color:var(--navy)}
+html[data-dark="1"] h2.pt{color:#e9d99a}
+.pn{color:var(--gold);font-size:13px;letter-spacing:.14em;margin-bottom:16px;font-family:"맑은 고딕",sans-serif}
+.note{background:rgba(15,107,102,.08);border:1px solid rgba(15,107,102,.35);border-radius:10px;padding:10px 13px;font-size:13px;margin-bottom:18px;line-height:1.7;font-family:"맑은 고딕",sans-serif}
+h3.st{font-size:20px;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line);color:var(--navy);scroll-margin-top:70px}
+html[data-dark="1"] h3.st{color:#cfe0ff}
+.pa{display:flex;gap:12px;margin:0 0 15px;align-items:flex-start;scroll-margin-top:80px}
+.pa .c{flex:0 0 58px;color:var(--dim);font-size:12px;padding-top:6px;font-variant-numeric:tabular-nums;font-family:"맑은 고딕",sans-serif}
+.pa .t{flex:1;font-size:var(--fs);line-height:1.95;text-align:justify;word-break:keep-all}
+.pa.hl{background:#fff4c9;box-shadow:inset 4px 0 0 #d9a520;border-radius:6px}
+html[data-dark="1"] .pa.hl{background:#4a3f1c}
+.br{font-family:"맑은 고딕",sans-serif;font-size:.8em;color:var(--teal);white-space:normal}
+.br a,.br span.x{color:var(--teal);text-decoration:none;border-bottom:1px dotted currentColor;white-space:nowrap;font-weight:600}
+.br a:hover{color:#c0392b;border-bottom-style:solid}
+.br span.x{color:var(--dim);border-bottom:0;font-weight:400}
+body.nobr .br{display:none}
+.mb{all:unset;cursor:pointer;font-size:.92em;color:#fff;background:var(--teal);border-radius:999px;padding:0 8px;margin-left:2px;white-space:nowrap}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:46px;border-top:1px solid var(--line);padding-top:16px}
+.nav button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;font-family:inherit;font-size:14px}
+@media(max-width:900px){
+ #burger{display:inline-block}
+ #side{position:fixed;left:0;top:50px;z-index:25;transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.3)}
+ #side.open{transform:none}
+ #body{padding:16px 14px 90px}
+ .pa .c{flex-basis:44px}
+ header h1{font-size:14px}
+}
+</style>
+</head><body>
+<header>
+ <a class="home" href="/" title="홈페이지 첫 화면">⌂ 홈</a>
+ <button class="btn" id="burger">☰ 목차</button>
+ <h1>성경과 함께 읽기 <span style="opacity:.65;font-weight:400">— 유란시아서 본문 속 성경 구절</span></h1>
+ <span class="sp"></span>
+ <button class="btn on" id="tg" title="성경 구절 보이기/숨기기">성경 구절 보이기</button>
+ <button class="btn" id="fs" title="글씨 크기">가</button>
+ <button class="btn" id="dark" title="밝기">◐</button>
+</header>
+<main>
+ <aside id="side"><input id="q" placeholder="편 제목 찾기"><div id="toc"></div></aside>
+ <section id="body"><div class="wrap" id="wrap"><p style="color:var(--dim)">불러오는 중…</p></div></section>
+</main>
+<script>
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+var TOC=null,P=null,CUR=-1;
+var $=function(s){return document.querySelector(s)};
+function esc(t){return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function pname(no){return no===0?'머리말':'제'+no+'편'}
+function UB_TOC(t){TOC=t;renderTOC('');route()}
+function renderTOC(f){
+  f=(f||'').trim();var h='';
+  TOC.forEach(function(p){
+    if(f&&(pname(p.no)+' '+p.title).indexOf(f)<0)return;
+    h+='<div class="p'+(p.on?'':' off')+(p.no===CUR?' on':'')+'" data-p="'+p.no+'"'+(p.on?'':' title="시제품에는 아직 없습니다"')+'><b>'+pname(p.no)+'</b><span>'+esc(p.title)+'</span>'+(p.n?'<i>'+p.n+'</i>':'')+'</div>';
+    if(p.no===CUR&&p.on){h+='<ul class="ch">';p.secs.forEach(function(s,i){h+='<li data-s="'+i+'">'+esc(s||(i===0?'머리글':'제'+i+'장'))+'</li>'});h+='</ul>'}
+  });
+  $('#toc').innerHTML=h;
+}
+var SHOW=5;
+function brs(rs){
+  var a=rs.slice(0,SHOW),b=rs.slice(SHOW);
+  return ' <span class="br">('+one(a)+(b.length?'<span class="more" hidden>; '+one(b)+'</span> <button type="button" class="mb" data-n="'+b.length+'">+'+b.length+'곳 더</button>':'')+')</span>';
+}
+function one(rs){
+  return rs.map(function(r){
+    return r[1]?'<a href="'+r[1]+'" target="_blank" rel="noopener" title="'+esc(r[2])+'">'+esc(r[0])+'</a>'
+               :'<span class="x" title="'+esc(r[2])+' · 외경(개역성경에 없음)">'+esc(r[0])+'</span>';
+  }).join('; ');
+}
+function UB_P(d){
+  P=d;var h='<h2 class="pt">'+esc(d.title)+'</h2><div class="pn">'+(d.no===0?'머리말':'제 '+d.no+' 편')+'</div>';
+  h+='<div class="note">절 끝의 <b style="color:var(--teal)">(요 4:24)</b> 같은 표시는 이 절과 관련된 성경 구절입니다. 누르면 대한성서공회 온라인 성경(개역개정)의 그 장이 새 창에 열립니다. 표시 위에 마우스를 올리면 관계(같은 사건·인용·언급·견주어 볼 곳)와 주제어가 보입니다.<br><span style="color:var(--dim)">성경 구절 대조 자료: <i>The Paramony</i> (Duane L. Faw) — 유란시아서 펠로우십 제공</span></div>';
+  d.secs.forEach(function(s,si){
+    h+='<h3 class="st" id="s'+si+'">'+esc(s.title||(s.sec===0?'머리글':'제'+s.sec+'장'))+'</h3>';
+    s.paras.forEach(function(q){
+      h+='<div class="pa" id="v'+q[0].replace(/[:.]/g,'_')+'"><div class="c">'+q[0]+'</div><div class="t">'+esc(q[1])+(q[2]?brs(q[2]):'')+'</div></div>';
+    });
+  });
+  var i=TOC.findIndex(function(t){return t.no===d.no}),pv=null,nx=null;
+  for(var j=i-1;j>=0;j--)if(TOC[j].on){pv=TOC[j];break}
+  for(var j=i+1;j<TOC.length;j++)if(TOC[j].on){nx=TOC[j];break}
+  h+='<div class="nav">'+(pv?'<button data-go="'+pv.no+'">← '+pname(pv.no)+'</button>':'<span></span>')+(nx?'<button data-go="'+nx.no+'">'+pname(nx.no)+' →</button>':'')+'</div>';
+  $('#wrap').innerHTML=h;CUR=d.no;renderTOC($('#q').value);
+  if(WANT){var el=document.getElementById('v'+WANT.replace(/[:.]/g,'_'));WANT=null;
+    if(el){el.classList.add('hl');setTimeout(function(){el.scrollIntoView({block:'center'})},80);return}}
+  window.scrollTo(0,0);
+}
+var WANT=null;
+function openP(no,cit){
+  var t=TOC.find(function(x){return x.no===no});if(!t||!t.on)return;
+  WANT=cit||null;
+  if(P&&P.no===no){UB_P(P);return}
+  var s=document.createElement('script');s.src='data/p'+('00'+no).slice(-3)+'.js';document.head.appendChild(s);
+  save('ubb_p',no);if(window.innerWidth<=900)$('#side').classList.remove('open');
+}
+function route(){
+  var m=/^#?(\d+)(?::(\d+)\.(\d+))?/.exec(decodeURIComponent(location.hash||''));
+  if(m){openP(+m[1],m[2]?m[1]+':'+m[2]+'.'+m[3]:null);return}
+  var no=+load('ubb_p','-1'),f=TOC.find(function(x){return x.no===no&&x.on})||TOC.find(function(x){return x.on});
+  openP(f.no);
+}
+window.addEventListener('hashchange',route);
+$('#toc').addEventListener('click',function(e){
+  var li=e.target.closest('li[data-s]');if(li){var el=document.getElementById('s'+li.dataset.s);if(el)el.scrollIntoView({block:'start'});if(window.innerWidth<=900)$('#side').classList.remove('open');return}
+  var d=e.target.closest('.p[data-p]');if(d)location.hash=d.dataset.p;
+});
+$('#wrap').addEventListener('click',function(e){
+  var m=e.target.closest('.mb');if(m){var x=m.previousElementSibling,o=x.hidden;x.hidden=!o;m.textContent=o?'접기':'+'+m.dataset.n+'곳 더';return}
+  var b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
+$('#q').oninput=function(){renderTOC(this.value)};
+$('#burger').onclick=function(){$('#side').classList.toggle('open')};
+function applyB(){var on=load('ubb_br','1')==='1';document.body.classList.toggle('nobr',!on);$('#tg').classList.toggle('on',on);$('#tg').textContent=on?'성경 구절 보이기':'성경 구절 숨김'}
+$('#tg').onclick=function(){save('ubb_br',load('ubb_br','1')==='1'?'0':'1');applyB()};applyB();
+var FSZ=['16px','18px','20px','23px'],fi=+load('ub_fs','1');
+function applyF(){document.documentElement.style.setProperty('--fs',FSZ[fi]);save('ub_fs',fi)}
+$('#fs').onclick=function(){fi=(fi+1)%FSZ.length;applyF()};applyF();
+function applyD(){document.documentElement.setAttribute('data-dark',load('ub_dark','0'))}
+$('#dark').onclick=function(){save('ub_dark',load('ub_dark','0')==='1'?'0':'1');applyD()};applyD();
+</script>
+<script src="data/toc.js"></script>
+</body></html>

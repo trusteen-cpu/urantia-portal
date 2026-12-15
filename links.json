@@ -606,6 +606,10 @@
         {
           "name": "성경 vs 유란시아서",
           "url": "/bible/compare/index.html"
+        },
+        {
+          "name": "성경과 함께 읽기",
+          "url": "/bible/with-bible/index.html"
         }
       ]
     },
