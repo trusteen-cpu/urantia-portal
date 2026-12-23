@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제41강 예수의 소년, 청년기 · 유란시아서 핵심 52주 스터디</title>
+<style>
+:root{
+  --ink:#1B1B1F; --muted:#5F6270; --line:#DCDCE4; --bg:#FBFAF7; --card:#FFFFFF;
+  --indigo:#2B3A8C; --teal:#138A8A; --coral:#C0392B; --gold:#B98314; --plum:#6A3D9A; --green:#3E8E5A; --sky:#2F7FC1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+
+/* ── 머리 ── */
+header.hero{background:var(--indigo);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+  border:3px solid rgba(212,160,23,.55)}
+header.hero::before{content:"";position:absolute;right:20px;top:120px;width:96px;height:96px;border-radius:50%;background:rgba(212,160,23,.35)}
+.eyebrow{letter-spacing:.22em;font-size:12.5px;color:#C9D3F5;font-weight:700;margin:0 0 10px}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.papers{color:#A9BBF0;font-size:15px;margin:0 0 26px}
+.lead{background:rgba(255,255,255,.10);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:1.9;max-width:760px}
+
+/* ── 목차 ── */
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0}
+nav.toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus{border-color:var(--indigo);color:var(--indigo)}
+
+/* ── 절 ── */
+main{padding:34px 0 60px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 22px;
+  border-top:5px solid var(--c)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;font-size:15px;margin-right:12px;flex:none}
+.head{display:flex;align-items:flex-start}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:26px;margin:0;line-height:1.35;color:var(--c);font-weight:800}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.summary{margin:16px 0 18px;font-size:15.8px;line-height:1.95}
+
+/* ── 단추 ── */
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+button.tab{font:inherit;font-size:14px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);
+  border-radius:9px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button.tab:hover{background:var(--c);color:#fff}
+button.tab[aria-expanded="true"]{background:var(--c);color:#fff}
+button.tab .chev{font-size:11px;opacity:.8}
+.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:16px}
+.panel.open{display:block}
+
+.more p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+
+/* 질문 */
+.qa{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;background:#FCFCFE}
+.qa > .qa-toggle{width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;color:var(--ink);
+  background:none;border:0;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qa > .qa-toggle .qmark{color:var(--c);font-weight:800;flex:none}
+.qa .answer{display:none;padding:0 16px 15px 42px;font-size:15px;color:#33343C;line-height:1.9;border-top:1px solid #EFEFF4}
+.qa .answer.open{display:block;padding-top:13px}
+.qa .answer::before{content:"모범답안 ";font-weight:700;color:var(--c);font-size:13px;letter-spacing:.03em}
+
+/* 인용 */
+.quotes{counter-reset:q}
+.quote{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEEEF3;align-items:flex-start}
+.quote:last-child{border-bottom:0}
+.ref{flex:0 0 74px;width:74px;font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;padding-top:2px}
+.qtext{flex:1 1 auto}
+.qtext{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:15.3px;line-height:1.9}
+.qcount{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* 인쇄 단추 */
+.printbar{position:fixed;right:20px;bottom:20px;z-index:30}
+.printbar button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,140,.32)}
+.printbar button:hover{background:#222E70}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 40px}
+
+@media (max-width:560px){
+  .quote{display:block}
+  .ref{width:auto}
+  section.part{padding:20px 16px}
+  h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.printbar,.btns{display:none!important}
+  header.hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:3px solid var(--indigo)}
+  header.hero::after,header.hero::before{display:none}
+  .eyebrow{color:var(--indigo)}
+  .papers{color:#555}
+  .lead{background:#F4F5FA;color:#000;border-left:4px solid var(--gold)}
+  .panel{display:block!important;border-top:1px solid #ddd}
+  .qa .answer{display:block!important}
+  section.part{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .quote{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">유란시아서 핵심 52주 스터디 · 제41강</p>
+    <h1>예수의 소년, 청년기</h1>
+    <p class="papers">유란시아서 125편 예루살렘에 온 예수 · 126편 2년의 힘든 시기 · 127편 청소년기</p>
+    <div class="lead">유란시아서 125편, 126편, 127편은 예수가 열세 살이 되기 몇 달 전 처음 예루살렘에 올라간 때부터 스무 살에 이르기까지를 차례로 기록한다. 첫 예루살렘 방문에서 그는 어머니가 여성이라는 이유로 봉헌식에서 떨어져야 하는 차별, 이방인의 뜰의 상업, 사제들의 뜰의 피 흘리는 희생에 깊은 환멸을 느꼈고, 진노하지 않는 하늘 아버지와 피 없는 유월절에 대한 확신을 품었다. 사원 토론에서는 질문으로 가르쳤고, 부모에게는 아버지의 일을 해야 할 때가 되었다고 대답했다. 열네 살에 아버지 요셉이 사고로 죽자 그는 과부가 된 어머니와 형제자매를 돌보는 가장이 되었다. 열다섯 살에는 가족 기도를 만들고 사람의 아들이라는 칭호를 택했으며, 가난과 헤롯의 부당한 판결을 겪었다. 청년기에는 열심당의 압박과 레베카의 청혼을 가족에 대한 의무를 들어 거절했고, 스무 살에 베다니에서 어린 양 없는 유월절을 처음 지켰다. 본문은 이 시기를 그가 두 본성을 하나로 엮고 지상의 삶 속에서 하늘의 삶을 사는 법을 배운 시간으로 정리한다. 이 페이지는 일곱 마디로 그 과정을 따라간다.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례"><div class="wrap"><ol><li><a href="#s1">1. 첫 예루살렘 방문과 사원의 충격</a></li><li><a href="#s2">2. 사원 토론과 아버지의 일</a></li><li><a href="#s3">3. 열네 살의 시련과 요셉의 죽음</a></li><li><a href="#s4">4. 열다섯 살: 가족 기도와 사람의 아들</a></li><li><a href="#s5">5. 회당의 첫 예식과 가난의 시험</a></li><li><a href="#s6">6. 청년기의 압박과 가정의 지도</a></li><li><a href="#s7">7. 레베카, 어린 양 없는 유월절, 그리고 성인</a></li></ol></div></nav>
+
+<main><div class="wrap"><section class="part" id="s1" style="--c:var(--indigo)">
+  <div class="head"><span class="num">1</span>
+    <div><h2>첫 예루살렘 방문과 사원의 충격</h2><p class="sub">기대에 찬 순례가 환멸로 바뀐 날</p></div></div>
+  <p class="summary">125편은 예수의 지상 생애 전체에서 첫 예루살렘 방문보다 더 매혹적이고 인간적으로 감격스러운 사건은 없었다고 기술한다. 감람산에서 바라본 사원은 기대 이상이었지만, 정문 안에 들어서자 환멸이 시작되었다. 어머니가 여성 갤러리로 떨어져야 하는 차별에 그는 철저히 분개했고, 이방인의 뜰의 소음과 상거래, 사원 구역을 활보하는 기녀들에 충격을 받았다. 가장 큰 충격은 사제들의 뜰에서 짐승들이 도살되는 광경이었다. 이 체험은 진노하지 않는 하늘 아버지와 피 없는 유월절이라는 두 확신으로 이어졌다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-quo">유란시아서 인용 13개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s1-more"><p>예루살렘 유월절에 여성은 거의 참석하지 않았지만, 예수는 어머니가 함께 가지 않으면 가기를 사실상 거부했다. 그 결과 그해 나사렛 일행에는 어느 때보다 여성이 많았다. 사원에 들어선 첫날, 새로운 율법의 아들로 봉헌받으러 가는 길에 어머니가 여성 갤러리로 떨어져 나가자 그는 그 부당한 차별에 강하게 분개했지만 아버지에게 몇 마디 항의했을 뿐이었다. 봉헌 의식 자체도 형식적이고 판에 박힌 성격 때문에 실망스러웠다. 이방인의 뜰에서는 돈 바꾸는 사람들과 상인들, 양들의 울음소리가 뒤섞여 있었고, 셉포리스에서 보았던 것과 같은 분칠한 기녀들이 사원 구역을 활보했다. 사제들의 뜰에서 피로 얼룩진 포장 도로와 죽어가는 동물들의 소리를 접한 그는 아버지의 팔을 붙잡고 데려가 달라고 애원했다. 그날 밤 그는 살육의 꿈 때문에 거의 잠들지 못했다. 이 무렵 아버지 요셉이 정통 신앙을 인정하라고 권하자, 그는 하늘 아버지가 지상의 아버지보다 자녀를 덜 사랑하실 수 없다고 대답했고, 부모는 다시는 그의 생각을 바꾸려 하지 않았다. 그는 하늘 아버지가 희생 제물을 기뻐하지 않는다고 확신했고, 언젠가 피 없는 유월절을 확립하겠다고 점점 더 결심했다. 또 그는 백오십 명이 넘는 또래와 대화하며 여러 민족의 삶을 배웠고, 세계 곳곳을 여행하고 싶다는 열망을 품었다.</p></div>
+  <div class="panel" id="s1-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>사원에서 예수가 받은 충격은 어떤 세 가지 문제로 정리할 수 있습니까?</span></button><div class="answer">첫째는 어머니가 여성이라는 이유로 봉헌식에서 떨어져야 했던 차별입니다. 둘째는 이방인의 뜰에서 본 상거래와 소음, 그리고 사원 구역을 활보하는 기녀들로 대표되는 불경입니다. 셋째는 사제들의 뜰에서 본 동물 희생의 광경입니다. 이 세 문제는 며칠 뒤 그가 사원 교사들에게 던진 질문들에 그대로 다시 나타납니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수는 하나님의 진노를 전제한 설명을 왜 받아들이지 않았습니까?</span></button><div class="answer">그는 지상의 아버지조차 아들이 어리석은 짓을 해도 진노를 쏟아 붓지 않는다는 것을 알았습니다. 지상의 아버지가 신성의 인간적 반영을 지녔다면 하늘 아버지는 훨씬 더 선과 자비로 가득하실 것이며, 하늘 아버지가 지상 아버지보다 자녀를 덜 사랑하실 수 없다고 보았기 때문입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>피 없는 유월절에 대한 결심은 어떻게 생겨났습니까?</span></button><div class="answer">그는 베다니에서 유월절을 지키며 엄청난 수의 양이 도살되는 광경에 깊은 영향을 받았습니다. 그는 하늘 아버지가 희생 제물의 광경을 기뻐하지 않는다고 마음속으로 확신했고, 부모에게는 말하지 않았지만 세월이 흐르면서 언젠가 피 없는 유월절 기념을 확립하기로 점점 더 결심하게 되었습니다.</div></div></div>
+  <div class="panel" id="s1-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">125:0.1</div><div class="qtext">예수의 다사다난했던 지상 생애를 통틀어, 그가 처음으로 기억하는 이 예루살렘 방문보다 더 매혹적이고 인간적으로 감격스러운 사건은 없었다.</div></div><div class="quote"><div class="ref">125:0.3</div><div class="qtext">나사렛을 떠날 때부터 감람산 정상에 도착할 때까지, 예수는 기대에 찬 예상의 길게 이어지는 긴장을 겪었다. 즐거운 어린 시절 내내 예루살렘과 그 사원에 대해 경건하게 들었는데, 이제 곧 그것들을 실제로 보게 될 것이기 때문이었다. 감람산과 외부에서 자세히 살펴본 사원은 예수가 기대했던 것의 전부이자 그 이상이었지만, 그가 일단 그 성스러운 정문 안으로 들어서자 큰 환멸감이 시작되었다.</div></div><div class="quote"><div class="ref">125:0.4</div><div class="qtext">예수는 부모와 함께 이스라엘 시민으로 봉헌받으려는 새로운 율법의 아들 무리에 합류하기 위해 사원 경내를 지나가던 길이었다. 그는 사원 군중들의 대체적인 태도에 약간 실망했지만, 그날의 첫 큰 충격은 그의 어머니가 여성 갤러리로 가는 길에 그들과 헤어졌을 때 왔다. 예수는 어머니가 봉헌식에 동행하지 않아야 한다는 사실을 전혀 생각하지 못했고, 어머니가 그러한 부당한 차별을 당해야 한다는 사실에 철저히 분개했다. 그는 이에 강하게 분개했지만, 아버지에게 몇 마디 항의하는 말 외에는 아무 말도 하지 않았다. 그러나 일주일 뒤 서기관들과 교사들에게 던진 그의 질문이 드러냈듯이 그는 깊이 생각하고 또 생각했다.</div></div><div class="quote"><div class="ref">125:0.5</div><div class="qtext">그는 봉헌 의식을 거쳤지만, 그 의식들의 형식적이고 판에 박힌 성격에 실망했다. 그는 나사렛 회당 의식의 특징이었던 인격적인 관심이 그리웠다.</div></div><div class="quote"><div class="ref">125:0.6</div><div class="qtext">사원 의식의 많은 부분이 아름답고 상징적인 것에 대한 그의 감각을 매우 감동적으로 자극했지만, 그는 부모가 그의 많은 탐구적인 질문에 대한 대답으로 제공한 이러한 의식의 진정한 의미에 대한 설명에 항상 실망했다. 예수는 하나님의 진노나 전능하신 분의 분노에 대한 믿음을 포함하는 예배와 종교적 헌신에 관한 설명을 결코 받아들이지 않았다. 사원 방문이 끝난 후, 아버지가 정통 유대교 신앙을 인정해야 한다고 약간 고집을 부리자, 예수는 갑자기 부모에게 돌아서서 애원하는 눈빛으로 아버지의 눈을 바라보면서 이렇게 말했다. “아버지, 그럴 수 없습니다. 하늘에 계신 아버지는 이 땅에서 잘못을 저지르는 자녀들을 그렇게 여길 수 없습니다. 하늘에 계신 아버지께서는 아버지께서 저를 사랑하시는 것보다 그의 자녀들을 덜 사랑하실 수 없습니다. 그리고 제가 어떤 어리석은 짓을 하더라도 아버지께서는 결코 저에게 진노를 쏟아 붓거나 분노를 표출하지 않을 것임을 잘 알고 있습니다. 지상의 아버지이신 아버지께서 신성의 그러한 인간적 반영을 지니고 계시다면, 하늘 아버지께서는 얼마나 더 선으로 가득 차고 자비로 넘치시겠습니까. 저는 하늘에 계신 제 아버지께서 지상의 아버지보다 저를 덜 사랑하신다고 믿지 않겠습니다.”</div></div><div class="quote"><div class="ref">125:0.7</div><div class="qtext">요셉과 마리아는 맏아들의 이 말을 들었을 때, 아무 말도 하지 않았다. 그리고 그들은 다시는 하나님의 사랑과 하늘 아버지의 자비에 대한 그의 생각을 바꾸려고 하지 않았다.</div></div><div class="quote"><div class="ref">125:1.1</div><div class="qtext">예수는 사원 뜰 곳곳을 다니면서 그가 목격한 불경(不敬)의 영에 충격을 받고 속이 메스꺼웠다. 그는 사원 군중들의 행동이 “아버지의 집”에 있다는 것과 어울리지 않는다고 판단했다. 그러나 그는 아버지가 그를 이방인의 뜰로 안내하면서 시끄러운 언어와 큰 소리로 떠들고 저주하는 소리, 양들의 울음소리와 무차별하게 뒤섞여 돈 바꾸는 사람들과 희생 동물과 기타 여러 상업 물품을 파는 상인들이 있음을 드러내는 웅성거림이 뒤엉킨 그곳으로 안내했을 때 어린 생애 최대의 충격을 받았다.</div></div><div class="quote"><div class="ref">125:1.2</div><div class="qtext">그러나 무엇보다도, 이 사원 구역 안을 활보하는 경박한 기녀들, 곧 그가 최근 셉포리스를 방문했을 때 보았던 것과 똑같이 분칠한 여자들의 모습이 그의 예절 감각을 격분시켰다. 사원에 대한 이러한 모독은 그의 모든 젊은 분노를 완전히 불러일으켰고, 그는 주저하지 않고 요셉에게 거침없이 표현했다.</div></div><div class="quote"><div class="ref">125:1.3</div><div class="qtext">예수는 사원의 정서와 예식에 감탄했지만, 생각 없이 예배하는 수많은 사람들의 얼굴에서 본 영적 추함에 충격을 받았다.</div></div><div class="quote"><div class="ref">125:1.4</div><div class="qtext">그들은 이제 제단이 서 있는 사원 앞 바위 턱 아래 사제들의 뜰로 내려가, 짐승 떼를 죽이고 청동 샘에서 도살을 집전하는 사제들의 손에서 피를 씻어내는 것을 지켜보았다. 피로 얼룩진 포장 도로, 사제들의 피투성이 손, 죽어가는 동물들의 소리는 자연을 사랑하는 이 소년이 견딜 수 있는 것 이상이었다. 이 끔찍한 광경에 나사렛 소년은 역겨워했고, 아버지의 팔을 꽉 붙잡고 데려가 달라고 애원했다. 그들은 이방인들의 뜰을 지나 다시 걸어갔고, 거기서 들리는 거친 웃음소리와 불경스러운 농담조차도 그가 방금 본 광경에 비하면 오히려 마음이 놓이게 했다.</div></div><div class="quote"><div class="ref">125:2.3</div><div class="qtext">이 초기에도 예수는 부모에게 그런 문제에 대해 아무 말도 하지 않았지만, 도살된 양 없이 유월절을 기념하는 것이 적절한가를 마음속으로 생각하기 시작했다. 그는 하늘에 계신 아버지가 이 희생 제물의 광경을 기뻐하지 않는다는 것을 마음속으로 확신했고, 세월이 흐르면서 언젠가는 피 없는 유월절 기념을 확립하기로 점점 더 결심하게 되었다.</div></div><div class="quote"><div class="ref">125:2.4</div><div class="qtext">예수는 그날 밤에 거의 잠을 자지 않았다. 역겨운 살육과 고통의 꿈 때문에 그의 휴식이 크게 방해를 받았다. 그의 마음은 심란했고, 유대 의식 체계 전체의 신학적 모순과 부조리로 인해 심정이 찢겼다.</div></div><div class="quote"><div class="ref">125:2.12</div><div class="qtext">이러한 접촉의 결과로 이 소년은 여러 무리의 동료 인간들이 생계를 위해 어떻게 애쓰는지 배우기 위해 세계 곳곳을 여행하고 싶다는 열망을 품기 시작했다.</div></div></div></div>
+</section>
+<section class="part" id="s2" style="--c:var(--teal)">
+  <div class="head"><span class="num">2</span>
+    <div><h2>사원 토론과 아버지의 일</h2><p class="sub">질문으로 가르친 소년과 지상의 순종</p></div></div>
+  <p class="summary">나사렛 일행이 떠난 뒤 예수는 사원 토론에 몰두하여 남겨졌다. 그는 사흘 동안 토론에 참여하며 지성소, 여성의 격리, 동물 희생, 사원 상거래, 메시아의 본질에 관한 질문을 던졌다. 본문은 그가 질문으로 자신의 가르침을 전달했고 상대를 부당하게 이용하지 않았다고 기술한다. 넷째 날 그를 찾은 어머니가 모든 사람 앞에서 꾸짖자, 그는 아버지의 일을 시작해야 할 때가 되었다고 대답했다. 그러나 집에 돌아와서는 하늘 아버지의 뜻을 행하되 지상의 아버지께도 순종하며 자신의 때를 기다리겠다고 말했다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-quo">유란시아서 인용 14개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s2-more"><p>유월절 축제가 끝나고 나사렛 일행이 출발할 때, 예수는 천사들에 관한 사원 토론에 완전히 몰두해 있었다. 마리아는 그가 남자들과 함께 간다고 생각했고, 요셉은 그가 여자들과 함께 간다고 생각했기 때문에 두 사람은 여리고에 도착해서야 그가 없다는 것을 알았다. 그동안 예수는 둘째 날부터 토론에 참여했다. 한 교사가 나이를 묻자 그는 열세 살에서 넉 달 조금 더 모자란다고 대답했고, 나사렛 출신이라는 조롱이 있었지만 토론을 계속해도 된다는 판결을 받았다. 셋째 날에는 소문을 듣고 많은 관중이 모여들었고, 주요 토론 집단의 관심은 그의 질문들에 집중되었다. 그는 장로들의 발언에 거의 논평하지 않고 질문을 통해 그들의 가르침에 도전하면서 자신의 가르침을 제시했으며, 그 방식에는 현명함과 유머가 조합되어 있었다. 밤이면 베다니의 동산에서 영적으로 눈먼 동포들에게 하늘 아버지에 대한 더 아름다운 개념을 어떻게 계시할지 고심했지만 분명한 빛은 오지 않았다. 넷째 날 지도자는 그를 옆에 앉히고 기도와 예배에 관한 견해를 물었다. 바로 그때 부모가 그를 발견했고, 마리아의 책망으로 그 기회는 끝났다. 그는 아버지의 일을 말했지만 곧 부모의 당혹감을 덜어 주며 함께 귀향했다. 감람산 마루에서는 예루살렘이 로마의 멍에와 자기 전통에 매였다고 탄식했고, 마리아는 그 말을 메시아적 사명의 예언으로 받아들여 그를 민족주의 방향으로 이끌려 했다.</p></div>
+  <div class="panel" id="s2-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수가 사원 토론에서 던진 질문들은 그가 받은 충격과 어떻게 연결됩니까?</span></button><div class="answer">지성소의 실체에 관한 질문은 의식의 의미에 대한 의문과, 여성 격리에 관한 질문은 어머니가 당한 차별과, 동물 희생에 관한 질문은 사제들의 뜰에서 본 광경과, 상거래에 관한 질문은 이방인의 뜰의 소음과 연결됩니다. 마지막으로 메시아가 현세적 군주인지 영적 왕국의 생명의 빛인지를 물어 자기 사명의 본질에 관한 물음까지 드러냈습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>본문은 예수의 토론 태도를 어떻게 평가합니까?</span></button><div class="answer">본문은 그가 질문으로 가르침을 전달했고, 언제나 공정하고 사려 깊었으며, 상대를 부당하게 이용하지 않았다고 기술합니다. 그는 논리적 승리감을 맛보려는 자기중심적 욕망에서 자유로웠고, 오직 영존하는 진리를 선포하여 하나님의 더 온전한 계시를 이루는 데 관심을 가졌습니다. 이 태도는 이후 공적 사역 전체를 특징지었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>아버지의 일에 대한 대답과 집에 돌아온 뒤의 다짐은 어떤 관계입니까?</span></button><div class="answer">사원에서 그는 아버지의 일을 시작해야 할 때가 되었다며 사명에 대한 자각을 드러냈습니다. 그러나 집에 돌아와서는 하늘 아버지의 뜻을 행하되 지상의 아버지께도 순종하며 자신의 때를 기다리겠다고 말했습니다. 본문은 그가 사명에 대한 헌신을 가족 충성과 사회 봉사의 책무에 맞추는 일에서 예술가였다고 평가합니다.</div></div></div>
+  <div class="panel" id="s2-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">125:3.1</div><div class="qtext">그러나 나사렛 일행이 베다니로 향할 때, 예수는 사원에서 천사들에 관한 토론에 완전히 몰두한 나머지, 부모가 떠날 시간이 지나는 것을 전혀 유념하지 않았다. 그리고 그는 사원 회의가 정오에 휴회할 때까지 자신이 뒤에 남겨졌다는 것을 깨닫지 못했다.</div></div><div class="quote"><div class="ref">125:4.3</div><div class="qtext">둘째 회합에서 예수는 대담하게 질문을 했고, 매우 놀라운 방식으로 사원 토론에 참여했지만 항상 자신의 나이와 일치하는 방식으로 참여했다. 때때로 그의 날카로운 질문은 유대 율법 교사들을 다소 당황하게 만들기도 했지만, 그는 지식에 대한 명백한 열망과 함께 솔직하고 공정한 정신을 드러냈기 때문에 대부분의 사원 교사들은 그를 모든 배려를 다해 대하는 경향이 있었다.</div></div><div class="quote"><div class="ref">125:5.3</div><div class="qtext">1. 휘장 뒤에 있는 지성소에는 무엇이 실제로 존재하는가?</div></div><div class="quote"><div class="ref">125:5.4</div><div class="qtext">2. 왜 이스라엘의 어머니들은 남자 사원 예배자들과 격리되어야 하는가?</div></div><div class="quote"><div class="ref">125:5.5</div><div class="qtext">3. 하나님이 자녀를 사랑하는 아버지라면, 왜 신의 은총을 얻기 위해 이렇게 많은 동물을 죽여야 하는가—모세의 가르침이 잘못 이해된 것은 아닌가?</div></div><div class="quote"><div class="ref">125:5.6</div><div class="qtext">4. 사원은 하늘에 계신 아버지께 예배하는 데 헌납된 곳인데, 세속적인 물물교환과 무역에 종사하는 사람들이 있도록 허용하는 것이 일관된 일인가?</div></div><div class="quote"><div class="ref">125:5.7</div><div class="qtext">5. 기대되는 메시아는 다윗의 왕좌에 앉을 현세적 군주가 되는 것인가, 아니면 영적 왕국을 세우는 데 생명의 빛으로 기능하는 것인가?</div></div><div class="quote"><div class="ref">125:5.8</div><div class="qtext">그는 자신이 던지는 질문으로 자신의 가르침을 전달했다. 능숙하고 미묘하게 표현된 질문을 통해 그들의 가르침에 동시에 도전하면서 자신의 가르침을 제시했다.</div></div><div class="quote"><div class="ref">125:5.10</div><div class="qtext">베다니에서 저녁 식사를 마친 후, 그는 다시 즐거운 모임에 참여하기를 거절하고 대신 동산으로 가서, 밤늦게까지 머물면서, 자신의 필생의 일이라는 문제에 접근할 어떤 확실한 계획을 헛되이 생각해내려 하고, 영적으로 눈먼 동포들에게 하늘 아버지에 대한 더 아름다운 개념을 계시하여, 그들을 율법과 제례와 의식(儀式)과 곰팡내 나는 전통의 끔찍한 속박에서 해방시키기 위해 어떻게 최선의 노력을 다할 것인가를 고심했다. 그러나 진리를 추구하는 소년에게 분명한 빛은 오지 않았다.</div></div><div class="quote"><div class="ref">125:6.6</div><div class="qtext">예수는 이제 젊은이로 여겨졌다는 사실을 기억해야 한다. 그는 어린아이의 정규 학교 교육을 마쳤고, 율법의 아들로 인정받았으며, 이스라엘 시민으로 봉헌을 받았다. 그런데도 그의 어머니는 그의 젊은 생애 중 가장 진지하고 숭고한 노력의 한가운데서, 모인 모든 사람들 앞에서 그를 가볍다고 할 수 없을 만큼 꾸짖었고, 그리하여 진리의 교사, 의로움의 설교자, 하늘 아버지의 사랑스러운 성품을 계시하는 자로서 그에게 주어질 가장 위대한 기회 중 하나를 볼품없이 끝내 버렸다.</div></div><div class="quote"><div class="ref">125:6.7</div><div class="qtext">그러나 그 소년은 그 상황을 감당할 만했다. 너희가 이 상황을 구성하는 모든 요소들을 공정하게 고려할 때, 너희는 어머니의 의도치 않은 책망에 대한 소년의 대답에 담긴 지혜를 헤아릴 준비가 더 잘 될 것이다. 잠시 생각한 후 예수는 어머니에게 이렇게 대답했다. “왜 그렇게 오랫동안 저를 찾으셨습니까? 제가 제 아버지의 일을 시작해야 할 때가 되었으니, 제 아버지의 집에서 저를 찾으리라고 기대하지 않으셨습니까?”</div></div><div class="quote"><div class="ref">125:6.8</div><div class="qtext">모두들 그 소년의 말투에 놀라움을 금치 못했다. 그들은 모두 조용히 물러나서 그 소년을 부모와 단둘이 남겨 두었다. 그러자 그 젊은이는 조용히 말함으로써 세 사람의 당혹감을 덜어 주었다. “가십시다, 부모님, 아무도 자기가 최선이라 생각한 것 외에는 한 일이 없습니다. 하늘에 계신 우리 아버지께서 이 일을 정하셨으니, 이제 집으로 출발합시다.”</div></div><div class="quote"><div class="ref">125:6.11</div><div class="qtext">집에 도착하자마자 예수는 부모에게 간단히 말을 하면서 자신의 애정을 확신시키고, 자신의 행동으로 인해 다시는 그들이 고통스럽게 불안해할 계기를 주지 않을 것이라는 것을 암시했다. 그리고 이렇게 말하며 이 중요한 말을 마무리했다. “나는 하늘에 계신 아버지의 뜻을 행해야 하지만, 지상의 아버지께도 순종할 것입니다. 나는 나의 때를 기다릴 것입니다.”</div></div><div class="quote"><div class="ref">125:6.12</div><div class="qtext">예수는, 비록 그의 마음속에서, 그의 생각의 방향을 지시하거나 지상에서 그의 일의 계획을 세우려는 부모들의 선의는 있지만 잘못된 노력에 동의하지 않으려고 여러 번 거절했지만, 여전히 파라다이스 아버지의 뜻을 행하기 위한 그의 헌신과 일치하는 모든 면에서, 그는 지상 아버지의 바람과 육신에 속한 가족의 관습에 더없이 품위 있게 따랐다. 동의할 수 없는 경우에도 그는 순응하기 위해 가능한 모든 것을 다했다. 그는 의무에 대한 자신의 헌신을 가족 충성과 사회 봉사의 책무에 맞추는 일에서 예술가였다.</div></div></div></div>
+</section>
+<section class="part" id="s3" style="--c:var(--plum)">
+  <div class="head"><span class="num">3</span>
+    <div><h2>열네 살의 시련과 요셉의 죽음</h2><p class="sub">가장 결정적인 두 해의 시작</p></div></div>
+  <p class="summary">126편은 열네 살과 열다섯 살을 예수의 지상 생애에서 가장 결정적인 시기라고 부른다. 그는 시므온 언덕에 올라 기도하고 명상하며 이 땅에서의 증여의 본질을 점점 더 의식했지만, 부모는 그가 기적을 행하지 않는 데 혼란을 느꼈다. 그해 9월 아버지 요셉이 셉포리스에서 사고로 죽으면서 예루살렘 학업 계획은 모두 무너졌고, 열네 살의 소년은 과부가 된 어머니와 형제자매를 돌보는 가장이 되었다. 본문은 그가 이 책임을 기꺼이 받아들였으며, 인간적 출처로부터 가르칠 권위를 얻지 않게 되었다고 기술한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s3-more"><p>예루살렘에서 돌아온 뒤 마리아는 아들이 자신의 계획에 더 잘 부응하리라 기대했지만 곧 환멸을 느꼈다. 예수는 점점 더 아버지와 함께 지냈고, 이 세상의 일과 아버지의 일 사이를 오가는 그를 부모는 이해하지 못했다. 그해 그는 멍에를 잘 만드는 숙련공이자 목수로 성장했고, 여름이면 나사렛 북서쪽 언덕 꼭대기에 자주 올라갔다. 그곳은 백여 년 전 바알의 산당이었고 이제는 시므온의 무덤이 있는 곳이었다. 그는 므깃도와 다아낙과 도단을 바라보며 아버지 요셉의 민족이 지나온 역사와 전통을 되새겼다. 요셉은 이 해 초 나사렛과 가버나움 재산의 수입을 떼어 그의 예루살렘 학업 비용을 마련했다. 그러나 부모는 맏아들의 운명에 의구심을 품었다. 당시 사람들은 약속의 사람이 기적으로 소명을 증명한다고 믿었는데, 그에게서는 비범한 일이 전혀 일어나지 않았기 때문이다. 9월 25일 화요일, 요셉이 셉포리스 총독 관저에서 일하다 기중기 사고로 죽었다. 본문은 이 사건이 그에게 인간 가족의 가장이 되고 형제자매의 아버지가 되는, 무겁지만 지극히 교육적이고 훈육적인 책임을 맡게 했다고 기술한다. 그는 이 책임을 기꺼이 받아들였다. 이후 그는 사회의 모든 제도와 종교의 모든 관행을 인간의 혼을 위해 무엇을 하는가, 하나님을 인간에게 가져다주는가, 인간을 하나님께로 인도하는가라는 시험으로 평가했고, 재정에서도 후하면서 검소한 지혜를 보였다.</p></div>
+  <div class="panel" id="s3-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>열네 살과 열다섯 살이 가장 결정적인 시기로 불리는 까닭은 무엇입니까?</span></button><div class="answer">이 두 해는 그가 신성과 운명에 대한 자의식을 갖기 시작한 뒤이면서 내주하는 생각 조절자와 상당한 소통을 이루기 전이었습니다. 그래서 본문은 이 시기를 위대한 시험이자 진정한 시련이라고 부르며, 어린 시절에서 청년기로 넘어가면서 그보다 더 결정적인 시험을 겪은 인간 젊은이는 없다고 말합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>요셉의 죽음은 예수의 생애 계획에 어떤 변화를 가져왔습니까?</span></button><div class="answer">예루살렘에서 랍비들에게 배우려던 학업 계획이 모두 무너졌고, 그는 어머니와 형제자매를 부양하는 유일한 가장이 되었습니다. 동시에 그는 랍비들 밑에서 공부할 것으로 기대되지 않게 되었으며, 가장 보잘것없는 아이에게서도 기꺼이 배웠지만 인간적 출처로부터 진리를 가르칠 권위는 얻지 않았습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>젊은 가장 예수가 제도와 관행을 평가한 기준은 무엇이었습니까?</span></button><div class="answer">그는 그것이 인간의 혼을 위해 무엇을 하는가, 하나님을 인간에게 가져다주는가, 인간을 하나님께로 인도하는가라는 세 물음으로 평가했습니다. 그리고 여가를 무시하지는 않았지만 점점 더 많은 시간과 에너지를 가족을 돌보는 일과 아버지의 하늘 뜻을 행할 준비라는 두 가지 목적에 바쳤습니다.</div></div></div>
+  <div class="panel" id="s3-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">126:0.1</div><div class="qtext">예수의 모든 지상 생애 체험 중에서 열네 살과 열다섯 살은 가장 결정적인 시기였다. 신성과 운명에 대한 자의식을 갖기 시작한 후, 그리고 내주하는 생각 조절자와 상당한 소통을 이루기 전의 이 두 해는 유란시아에서의 다사다난한 삶에서 가장 힘든 시기였다. 바로 이 두 해의 시기야말로 위대한 시험, 진정한 시련이라고 불러야 마땅하다. 사춘기의 초기 혼란과 적응 문제를 통과할 때, 예수가 어린 시절에서 청년기로 넘어가는 동안 통과한 것보다 더 결정적인 시험을 겪은 인간 젊은이는 없다.</div></div><div class="quote"><div class="ref">126:0.2</div><div class="qtext">점점 더 소년은 아버지와 함께 지냈고, 그의 문제들을 가지고 그녀에게 오는 일이 점점 더 줄어들었고, 반면에 그의 부모는 둘 다 이 세상의 일과 아버지의 일에 대한 자신의 관계를 묵상하는 것 사이를 자주 오가는 그를 점점 더 이해하지 못했다. 솔직히 그들은 그를 이해하지 못했지만 진정으로 그를 사랑했다.</div></div><div class="quote"><div class="ref">126:1.1</div><div class="qtext">이 해는 그의 열네째 생일이 되는 해이다. 그는 멍에를 잘 만드는 사람이 되었고 범포와 가죽 모두를 능숙하게 다루었다. 그는 또한 능숙한 목수이자 가구장이로 빠르게 성장하고 있었다. 그해 여름 그는 기도와 명상을 위해 나사렛 북서쪽 언덕 꼭대기에 자주 올라갔다. 그는 이 땅에서의 자신의 증여의 본질에 대해 점차 더 자의식을 갖게 되었다.</div></div><div class="quote"><div class="ref">126:1.2</div><div class="qtext">예수는 이 시므온 언덕 정상에서 나사렛과 주변 지역을 바라보았다.</div></div><div class="quote"><div class="ref">126:1.5</div><div class="qtext">이 해 초에 요셉과 마리아는 맏아들의 운명에 대해 자주 의구심을 품었다. 그는 참으로 영리하고 사랑스러운 아이였지만, 이해하기 어렵고 헤아리기 어려웠으며 비범하거나 기적적인 일은 전혀 일어나지 않았다. 그의 자랑스러운 어머니는 수십 번이나 아들이 초인적이거나 기적적인 일을 해내기를 기대하며 숨죽여 기다렸지만, 언제나 그 희망은 무참한 실망으로 무너져 내렸다. 이 모든 것이 낙담스럽고 심지어 절망적이었다. 당시 독실한 사람들은 선지자들과 약속의 사람들은 항상 기적을 행하고 이적을 나타냄으로써 자신의 소명을 증명하고 신성한 권위를 확립한다고 진정으로 믿었다. 그러나 예수는 이런 일들을 하지 않았으므로, 그의 부모는 그의 미래를 숙고하면서 혼란이 점점 더 커졌다.</div></div><div class="quote"><div class="ref">126:1.7</div><div class="qtext">이 해를 통해 예수는 진정으로 “사람과 하나님께 은총이 더해갔다”고 말할 수 있다. 가족의 전망은 좋아 보였고 미래는 밝았다.</div></div><div class="quote"><div class="ref">126:2.1</div><div class="qtext">그러나 요셉은 마리아가 도착하기 전에 부상으로 죽었다. 그들은 그를 나사렛으로 데려왔고, 다음 날 그는 자기 조상들과 함께 안식하도록 묻혔다.</div></div><div class="quote"><div class="ref">126:2.2</div><div class="qtext">전망이 좋고 미래가 밝아 보였던 바로 그때, 외견상 잔인한 손길이 이 나사렛 가정의 가장을 쓰러뜨렸고, 이 가정의 일은 중단되었으며, 예수와 그의 미래 교육을 위한 모든 계획이 무너지고 말았다. 이제 열네 살을 갓 넘긴 이 목수 소년은 하늘 아버지의 사명을 완수하여 신성한 본성을 이 땅과 육신에 드러내야 할 뿐만 아니라, 그의 젊은 인간 본성도 과부가 된 어머니와 일곱 형제자매, 그리고 아직 태어나지 않은 또 한 명을 돌보는 책임을 짊어져야 한다는 사실을 깨닫게 되었다. 이 나사렛 소년은 이제 그토록 갑자기 사별을 당한 이 가족의 유일한 부양자요 위로가 되었다. 이 운명의 젊은이가 인간 가족의 가장이 되고, 자기 형제자매들의 아버지가 되고, 자기 어머니를 부양하고 보호하고, 이 세상에 있는 동안 그가 알게 될 유일한 집인 아버지의 집을 지키는 수호자로서 기능해야 하는 무겁지만 지극히 교육적이고 훈육적인 책임을 그토록 일찍 맡도록 강요하는 유란시아의 자연적 사건들의 발생이 이렇게 허용되었다.</div></div><div class="quote"><div class="ref">126:2.3</div><div class="qtext">예수는 갑자기 닥친 책임을 기꺼이 받아들이고 끝까지 충실히 수행했다. 그의 삶에서 적어도 한 가지 큰 문제와 예상되는 어려움이 비극적인 방식으로 해결되었다. 이제 그는 예루살렘에 가서 랍비들 밑에서 공부할 것으로 기대되지 않게 되었다. 예수가 “누구의 발 아래도 앉지 않았다”는 것은 언제나 사실이었다. 그는 가장 보잘것없는 어린아이에게도 기꺼이 배우고자 했지만, 결코 인간적 출처로부터 진리를 가르칠 권위를 얻지 않았다.</div></div><div class="quote"><div class="ref">126:2.5</div><div class="qtext">세월이 흐르면서 나사렛의 이 젊은 목수는 점점 더 사회의 모든 제도와 종교의 모든 관행을 변함없는 시험으로 평가했다. 그것이 인간의 혼을 위해 무엇을 하는가? 그것이 하나님을 인간에게 가져다주는가? 인간을 하나님께로 인도하는가? 이 젊은이는 삶의 여가와 사회적 측면을 전적으로 무시하지는 않았지만, 점점 더 많은 시간과 에너지를 오직 두 가지 목적에 바쳤다. 가족을 돌보는 것과 지상에서 아버지의 하늘 뜻을 행할 준비를 하는 것.</div></div><div class="quote"><div class="ref">126:2.7</div><div class="qtext">요셉이 죽었을 당시에 상당한 액수의 돈이 있었기 때문에 집안의 경제 문제는 상당히 순조롭게 진행되었다. 예수는 일찍부터 예리한 사업적 판단력과 재정적 지혜를 지니고 있음을 보여주었다. 그는 씀씀이가 후했지만 검소했고, 절약하지만 관대했다. 그는 아버지의 재산을 지혜롭고 유능하게 관리하는 사람임이 드러났다.</div></div></div></div>
+</section>
+<section class="part" id="s4" style="--c:var(--gold)">
+  <div class="head"><span class="num">4</span>
+    <div><h2>열다섯 살: 가족 기도와 사람의 아들</h2><p class="sub">막내의 탄생, 기도문, 그리고 칭호의 선택</p></div></div>
+  <p class="summary">열다섯째 해에 막내 룻이 태어났고, 예수는 아버지를 대신해 그녀를 사랑하고 양육했다. 같은 해 그는 동생들의 기도를 이끌던 암시적 문구에서 훗날 주기도문으로 알려진 가족 기도를 처음으로 공식화했다. 그는 가족 부양을 자신의 첫 의무로 삼았다. 또 유대인의 메시아 사상을 철저히 검토한 끝에 자신이 그 메시아가 아니라고 확신했고, 회당 서재에서 발견한 에녹서의 사람의 아들 이야기가 진실에 가장 가깝다고 인식하여 이 칭호를 자신의 취임 직함으로 채택했다. 그러나 이 결정은 어머니에게 말하지 않았다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s4-more"><p>이 해 중반 예수는 가족 경영을 확고하게 장악했지만, 해가 가기 전에 저축이 거의 사라져 집 한 채를 처분해야 할 형편이 되었다. 서기 9년 4월 17일 막내 룻이 태어났고, 본문은 공적 사역을 시작하기까지 거의 이십 년 동안 그가 룻을 돌본 것만큼 애틋하고 신실하게 딸을 양육한 아버지는 없었을 것이라고 기술한다. 아버지가 죽은 뒤 그는 손위 아이들이 자기 말로 기도하기를 바랐지만 아이들은 늘 암기된 형식으로 돌아갔다. 그가 개별 기도를 자극하려고 암시적인 문구로 이끌자 아이들은 그 문구로 이루어진 기도를 그대로 쓰게 되었고, 결국 그는 10월 어느 저녁 삼나무 판에 숯으로 표준 가족 기도를 적었다. 가족에 대한 책임 때문에 그는 아버지의 일을 즉시 시작하려는 계획을 모두 접고, 가족 부양을 첫 의무로 삼았다. 같은 해 그는 세상의 교사로 나설 때 자신을 무엇이라 부를지 숙고했다. 그는 군대를 이끌어 외세 지배를 뒤엎을 메시아도, 다윗의 왕좌에 앉을 왕도, 다니엘이 묘사한 사람의 아들도 아니라고 확신했다. 나사렛 회당 서재에서 발견한 에녹의 책은 옛 에녹이 쓴 것이 아니었고 동방 신비주의가 섞여 있었지만, 하늘 영광을 등지고 내려와 궁핍한 필사자들에게 구원을 선포한다는 사람의 아들 이야기는 어떤 메시아 이론보다 진실에 가까웠다. 그는 진리를 그 출처와 상관없이 주저 없이 받아들였다. 다만 다윗의 집안 문제와 유대인 메시아와의 관계를 두고 큰 혼란을 겪었고, 자신의 모든 생각을 어머니에게도 말하지 않는 법을 배우며 홀로 짐을 졌다.</p></div>
+  <div class="panel" id="s4-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>훗날 주기도문으로 알려진 기도는 어떤 과정을 거쳐 만들어졌습니까?</span></button><div class="answer">아버지가 죽은 뒤 예수는 손위 동생들이 자유롭게 기도하기를 바랐지만 아이들은 늘 암기된 형식으로 돌아갔습니다. 그가 개별 기도를 자극하려고 암시적인 문구로 이끌자 아이들은 그 문구로 된 기도를 그대로 쓰게 되었고, 결국 그는 어느 저녁 삼나무 판에 숯으로 표준 가족 기도를 적었습니다. 본문은 이것을 가족 제단의 진화라고 부릅니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수가 자신을 유대인의 메시아로 보지 않은 근거는 무엇입니까?</span></button><div class="answer">그는 유대인 군대를 이끌고 외세 지배를 뒤엎을 것을 결코 기대하지 않았고, 다윗의 왕좌에 앉지 않을 것을 알았으며, 자신의 사명이 유대인만을 위한 해방자나 도덕적 교사의 사명이라고도 생각하지 않았습니다. 그래서 그의 사명은 유대인들이 이해한 방식의 메시아 예언의 성취가 될 수 없었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>사람의 아들이라는 칭호를 택한 일은 예수의 진리 인식 방식에 대해 무엇을 보여 줍니까?</span></button><div class="answer">그는 에녹서가 옛 에녹의 저작이 아니며 동방 신비주의가 섞여 있다는 것을 알면서도, 그 안의 사람의 아들 이야기가 진실에 가장 가깝다고 인식했습니다. 본문은 그가 진리를 인식하는 데 오류 없는 능력을 지녔고, 진리가 어떤 출처에서 나온 것으로 보이든 주저 없이 받아들였다고 설명합니다.</div></div></div>
+  <div class="panel" id="s4-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">126:3.1</div><div class="qtext">이 해가 지나기도 전에 그들의 저축은 거의 사라졌고, 그들은 요셉과 그의 이웃 야곱이 공동으로 소유한 나사렛 집 중 하나를 처분해야 할 필요성에 직면하게 되었다.</div></div><div class="quote"><div class="ref">126:3.2</div><div class="qtext">서기 9년 4월 17일 수요일 저녁, 가족의 막내인 룻이 태어났고, 예수는 최선을 다해 아버지를 대신하여 이 힘들고 유별나게 슬픈 시련 중에 어머니를 위로하고 돌보려고 노력했다. 거의 이십 년 동안(공적 사역을 시작하기 전까지) 예수가 어린 룻을 돌본 것만큼 애틋하고 신실하게 딸을 사랑하고 양육한 아버지는 없었을 것이다. 그리고 그는 다른 모든 가족 구성원들에게도 똑같이 좋은 아버지 역할을 하였다.</div></div><div class="quote"><div class="ref">126:3.3</div><div class="qtext">이 해에 예수는 나중에 사도들에게 가르쳤고 많은 사람에게 “주기도문”으로 알려지게 된 기도를 처음으로 공식화했다.</div></div><div class="quote"><div class="ref">126:3.4</div><div class="qtext">마침내 예수는 가족 각자가 즉흥적으로 기도문을 작성하게 하려는 생각을 포기하고, 10월 어느 날 저녁 낮은 돌 탁자 위의 작은 납작한 등잔 옆에 앉아서, 약 십팔 인치 정사각형의 매끄러운 삼나무 판 위에 숯 조각으로 그때부터 표준 가족 기도가 된 기도문을 적었다.</div></div><div class="quote"><div class="ref">126:3.5</div><div class="qtext">이 해에 예수는 혼란스러운 생각으로 많은 어려움을 겪었다. 가족에 대한 책임감 때문에 “아버지의 일을 하라”는 예루살렘 방문 때의 지시에 응답하기 위한 어떤 계획을 즉시 실행해야 한다는 생각이 모두 사라졌다. 예수는 지상 아버지의 가족을 돌보는 일이 모든 의무에 우선해야 한다고 마땅히 추론했으며, 가족을 부양하는 일이 자신의 첫 의무가 되어야 한다고 생각했다.</div></div><div class="quote"><div class="ref">126:3.6</div><div class="qtext">그는 유대인의 메시아 사상을 철저히 고려했으며 자신이 그 메시아가 아니라는 확고한 확신을 가지고 있었다. 그는 아버지의 민족을 돕고 싶었지만, 유대인 군대를 이끌고 팔레스타인에 대한 외세 지배를 뒤엎으리라고는 결코 기대하지 않았다. 그는 자신이 예루살렘에서 다윗의 왕좌에 결코 앉지 않을 것임을 알고 있었다.</div></div><div class="quote"><div class="ref">126:3.7</div><div class="qtext">그러나 그가 세상의 교사로 나가야 할 때가 왔을 때 그는 자신을 무엇이라고 불러야 할까? 그는 자신의 사명과 관련하여 어떤 주장을 해야 할까? 그의 가르침을 믿게 될 사람들은 그를 어떤 이름으로 부를 것인가?</div></div><div class="quote"><div class="ref">126:3.8</div><div class="qtext">예수는 이 구절들을 읽으면서(이 가르침에 섞여 있던 동방 신비주의의 많은 부분이 잘못되었다는 것을 잘 알고 있었다), 히브리 성서의 모든 메시아 예언과 유대 해방자에 관한 모든 이론 중에서, 부분적으로만 인정된 이 에녹서에 담긴 이 이야기만큼 진실에 가까운 것은 없다는 것을 심정으로 응답하고 마음으로 인식했고, 그때 그 자리에서 “사람의 아들”을 자신의 취임 직함으로 채택하기로 결심했다. 그리고 이후 공적 사역을 시작할 때도 그렇게 했다. 예수는 진리를 인식하는 데 오류 없는 능력을 지녔으며, 진리는 그것이 어떤 출처에서 흘러나온 것으로 보이더라도 주저 없이 받아들였다.</div></div><div class="quote"><div class="ref">126:3.9</div><div class="qtext">이 무렵에 예수는 앞으로 세상을 위해 할 일에 대해 많은 것을 완전히 결정했지만, 자신이 유대인 메시아라는 생각을 여전히 굳게 고수하고 있는 어머니에게는 이 문제에 대해 아무 말도 하지 않았다.</div></div><div class="quote"><div class="ref">126:3.10</div><div class="qtext">이제 예수의 젊은 시절에 큰 혼란이 일어났다. “아버지의 일에 관여하는 것”, 즉 아버지의 사랑의 본성을 온 인류에게 드러내는 것이 지상에서의 사명의 본질이라는 것을 정한 후, 그는 민족 해방자, 유대인 교사 또는 왕의 오심을 언급하는 성서의 많은 말씀들을 새롭게 숙고하기 시작했다.</div></div><div class="quote"><div class="ref">126:3.14</div><div class="qtext">그는 신뢰할 수 있고 비밀을 털어놓을 수 있는 친구를 갈망했지만, 그의 문제는 인간 동료들이 이해하기에는 너무 복잡했다. 예사롭지 않은 상황의 독특함 때문에 그는 혼자서 자신의 짐을 감당해야 했다.</div></div></div></div>
+</section>
+<section class="part" id="s5" style="--c:var(--coral)">
+  <div class="head"><span class="num">5</span>
+    <div><h2>회당의 첫 예식과 가난의 시험</h2><p class="sub">공적인 권위와 좌절된 계획</p></div></div>
+  <p class="summary">열다섯째 생일 후 첫 안식일에 예수는 율법에 따라 처음으로 나사렛 회당의 아침 예식을 집전했다. 그가 골라 읽은 말씀과 그의 장엄하고 권위 있는 모습은 마을 사람들에게 깊은 인상을 남겼다. 그러나 가정 형편은 점점 어려워졌다. 품삯은 떨어졌고, 세리는 하프를 빼앗겠다고 협박했으며, 그는 그리스어 성서를 회당 도서관에 헌납했다. 헤롯은 요셉에게 줄 것이 없다고 판결해 농장을 사려던 꿈마저 무너뜨렸다. 본문은 그가 흔들리지 않고 하루하루의 의무를 감당했으며, 그의 삶이 실망한 모든 이상주의자들에게 영존하는 위로라고 기술한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s5-more"><p>예수는 이전에도 연사가 없을 때 성서를 여러 번 읽었지만, 열다섯 살이 되어서야 안식일에 회당 강단에 공식적으로 설 수 있었다. 카잔은 그가 회당의 아침 예식을 집전하도록 준비했다. 그는 주 하나님의 영이 임하셨다는 말씀으로 시작해, 선을 구하고 악을 미워하라는 말씀, 스스로 씻어 정의를 구하라는 말씀, 공의를 행하고 인자를 사랑하며 겸손히 하나님과 함께 걸으라는 말씀, 약한 자에게 권능을 주시는 하나님의 말씀, 그리고 나 외에 구원자가 없다는 말씀을 이어 읽었다. 사람들은 그가 읽은 말씀을 깊이 생각하며 집으로 돌아갔다. 그날 오후 그는 야고보와 언덕에 올랐다가 돌아와 두 판에 그리스어로 십계명을 적었다. 그러나 가족의 생활은 점점 소박해졌다. 유대인 사이에서 부의 결핍이 사회적 열등함을 뜻하지는 않았지만, 품삯은 하루 이십오 센트쯤으로 떨어졌고 세금을 내기도 어려웠다. 그는 그리스어 성서 사본이 세리에게 압수될 것을 두려워해 열다섯째 생일에 그것을 회당 도서관에 성년 예물로 헌납했다. 셉포리스 궁전에서 헤롯이 요셉에게 줄 것이 없다고 판결하자 그는 다시는 헤롯 안티파스를 신뢰하지 않았다. 그 돈으로 작은 농장을 사서 가족을 시골로 옮기려던 계획도 접어야 했다. 그럼에도 그는 집 북쪽 땅을 임차해 가족 텃밭을 만들고 소와 양과 닭을 키우며 현실에 적응했다. 본문은 가족 부양의 혹독한 체험이 그가 한가로운 명상이나 신비주의적 경향에 빠지는 것을 막는 보호막이 되었다고 기술한다.</p></div>
+  <div class="panel" id="s5-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>회당의 첫 예식에서 마을 사람들이 받은 인상은 어떠했습니까?</span></button><div class="answer">사람들은 그가 은혜롭게 읽어 준 말씀을 깊이 생각하며 집으로 돌아갔습니다. 본문은 마을 사람들이 그렇게 장엄하게 엄숙한 그의 모습, 그렇게 진지하고 성실한 목소리, 그렇게 남자답고 결단력 있고 권위 있는 태도를 본 적이 없었다고 기록합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>헤롯의 판결은 예수에게 어떤 영향을 남겼습니까?</span></button><div class="answer">요셉에게 지급되어야 할 금액에 관한 항소에서 헤롯은 줄 것이 아무것도 없다고 판결했습니다. 이 부당한 결정 때문에 그는 다시는 헤롯 안티파스를 신뢰하지 않았고, 그 돈으로 작은 농장을 사서 가족을 시골로 옮기려던 꿈도 포기해야 했습니다. 본문은 그가 훗날 헤롯을 그 여우라고 넌지시 부른 것이 놀라운 일이 아니라고 덧붙입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 예수가 좌절된 계획에 어떻게 대응했다고 기술합니까?</span></button><div class="answer">그는 흔들리지 않았고 낙심하지 않았으며, 하루하루 현재의 의무를 잘 감당하며 당면한 책임을 충실히 수행했습니다. 그는 실용적인 젊은이이자 이상주의자로서 현실에 적응하고 가족의 갈망이 최대한 채워지도록 힘을 다했습니다. 본문은 그의 삶이 실망한 모든 이상주의자들에게 영존하는 위로라고 말합니다.</div></div></div>
+  <div class="panel" id="s5-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">126:4.1</div><div class="qtext">열다섯째 생일이 다가오자 예수는 안식일에 회당 강단에 공식적으로 설 수 있게 되었다. 이전에는 연사가 없을 때 예수가 성서를 읽어 달라는 요청을 여러 번 받은 적이 있었지만, 이제 율법에 따라 직접 예식을 집전할 수 있는 날이 왔다. 그래서 열다섯째 생일 후 첫 안식일에 카잔은 예수가 회당의 아침 예식을 집전하도록 준비했다. 나사렛의 모든 신자들이 모였을 때, 예수는 성서를 고른 후 자리에서 일어나서 읽기 시작했다.</div></div><div class="quote"><div class="ref">126:4.8</div><div class="qtext">이렇게 읽고 나서 그는 자리에 앉았고, 사람들은 그가 은혜롭게 읽어 준 말씀을 깊이 생각하며 각자의 집으로 돌아갔다. 마을 사람들은 그가 그렇게 장엄하게 엄숙한 모습을 본 적이 없었고, 그의 목소리가 그렇게 진지하고 성실한 것을 들은 적이 없었으며, 그가 그렇게 남자답고 결단력 있고 권위 있는 것을 본 적이 없었다.</div></div><div class="quote"><div class="ref">126:4.9</div><div class="qtext">안식일 오후에 예수는 야고보와 함께 나사렛 언덕에 올랐고, 집으로 돌아와 두 개의 매끄러운 판에 그리스어로 십계명을 숯으로 썼다. 그 후 마르다가 이 판에 색을 칠하고 장식했고, 그 판들은 오랫동안 야고보의 작은 작업대 위 벽에 걸려 있었다.</div></div><div class="quote"><div class="ref">126:5.1</div><div class="qtext">그러나 유대인들 사이에서 부의 결핍이 사회적 열등함을 뜻하지는 않았다.</div></div><div class="quote"><div class="ref">126:5.4</div><div class="qtext">겉보기에 예수의 생애를 위한 모든 계획은 좌절된 듯했다. 지금 상황이 전개되면서 미래가 밝아 보이지 않았다. 그러나 그는 흔들리지 않았고 낙심하지 않았다. 그는 하루하루 현재의 의무를 잘 감당하며 자신의 삶의 자리에서 당면한 책임을 충실히 수행하며 살았다. 예수의 삶은 실망한 모든 이상주의자들에게 영존하는 위로이다.</div></div><div class="quote"><div class="ref">126:5.5</div><div class="qtext">이 해 말까지 예수는 이른 아침부터 늦은 밤까지 일해도 하루에 약 이십오 센트에 해당하는 것밖에 벌지 못했다. 이듬해가 되자 회당 부과금과 반 세겔의 사원세는 말할 것도 없고 시민세도 내기 어려웠다. 이 해에 세리는 예수에게서 더 많은 세금을 짜내려 했고, 심지어 하프를 빼앗겠다고 협박하기까지 했다.</div></div><div class="quote"><div class="ref">126:5.6</div><div class="qtext">예수는 그리스어 성서 사본이 세리들에게 발각되어 압수될 것을 두려워하여, 열다섯째 생일에 그것을 주께 드리는 성년 예물로 나사렛 회당 도서관에 헌납했다.</div></div><div class="quote"><div class="ref">126:5.7</div><div class="qtext">그리고 그런 부당한 결정 때문에 예수는 다시는 헤롯 안티파스를 신뢰하지 않았다. 그가 한때 헤롯을 “그 여우”라고 넌지시 부른 것은 놀라운 일이 아니다.</div></div><div class="quote"><div class="ref">126:5.9</div><div class="qtext">그는 성인으로 성장하면서 이전 시대와 그 이후의 평균적인 젊은이들이 겪었던 모든 갈등과 혼란을 겪었다. 그리고 그의 가족을 부양하는 혹독한 체험은 그가 한가롭게 명상하는 데 지나치게 많은 시간을 보내거나 신비주의적 경향에 빠지는 것을 막는 확실한 보호막이 되었다.</div></div><div class="quote"><div class="ref">126:5.11</div><div class="qtext">한때 예수는 헤롯의 궁전 공사에 대해 아버지에게 지급되어야 할 상당한 금액을 받아 충분한 자금을 모아 작은 농장을 구입할 수 있기를 희미하게나마 바랐다. 그는 가족을 시골로 이주시키는 이 계획에 대해 진지하게 생각했다. 하지만 헤롯이 요셉에게 지급해야 할 돈을 지불하지 않자, 그들은 시골에 집을 소유하려는 꿈을 포기했다.</div></div><div class="quote"><div class="ref">126:5.12</div><div class="qtext">몸과 마음의 성장기가 끝났고, 이제 이 나사렛 젊은이의 진정한 생애가 시작되었다.</div></div></div></div>
+</section>
+<section class="part" id="s6" style="--c:var(--green)">
+  <div class="head"><span class="num">6</span>
+    <div><h2>청년기의 압박과 가정의 지도</h2><p class="sub">열여섯 살부터 열아홉 살까지</p></div></div>
+  <p class="summary">열여섯 살에 예수는 완전한 신체적 성장을 이루었고, 평범한 접촉에서도 인간적인 것과 신성한 것이라는 이중 본성의 자취가 드러났다. 열일곱 살에는 열심당 운동에 가담하라는 압박을 어머니와 삼촌과 동생까지 가해 왔지만, 그는 가족에 대한 의무를 들어 거절하며 돈은 사랑할 수 없다고 말했다. 그 대가로 나사렛의 보편적인 호의를 잃었다. 열여덟 살에는 동생 아모스가 죽고 마리아가 그를 진정한 가장으로 인정했으며, 열아홉 살에는 악을 금하는 대신 선을 명령하는 긍정의 훈육을 가정에 도입했다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s6-more"><p>127편은 아무 청소년도 그가 열다섯 살부터 스무 살까지 겪은 것보다 더 많은 시험적 갈등을 통과하도록 부름받지 않을 것이라고 말하며, 이 체험으로 그가 모든 세계의 괴로워하는 청소년들을 이해하는 피난처가 되었다고 기술한다. 열여섯 살에 그는 건강한 몸과 분석적인 마음, 동정적인 성향을 갖춘 매력적인 인격으로 자라났다. 그는 소녀들도 소년들처럼 배워야 한다고 주장하며 가정 학교를 운영했다. 이 해 말 그는 가족을 양육한 뒤 공적인 일을 시작하기로 거의 결심했지만 어머니와 이 문제를 논의하는 일은 점점 줄였다. 열일곱 살에 로마의 세금에 반대하는 민족주의 정당이 나사렛에 들어왔다. 그는 그들의 말을 주의 깊게 들었지만 가입을 거부했고, 어머니와 삼촌과 야고보까지 가담을 촉구하면서 상황은 더욱 어려워졌다. 대금업자 이삭은 그가 지도자가 되면 가족을 부양하겠다고 나섰다. 본문은 그가 처음으로 공개적 전략에 의지한 때라고 말한다. 그는 자신이 한 인간 이상임을 밝힐 수 없었기 때문이다. 그는 가족에게는 돈으로 살 수 없는 아버지의 보살핌이 필요하다고 주장했고, 야고보의 연설이 더해져 위기는 행복하게 끝났지만 나사렛의 감정은 분열된 채 남았다. 열여덟 살에 그는 야고보를 데리고 유월절에 갔고, 토론에서 질문하지 않는 이유를 묻는 동생에게 때가 아직 이르지 않았다고 대답했다. 그해 막내 아모스가 죽었고, 가난 속에서 그는 어머니에게 슬픔 대신 희망을 권했다. 열아홉 살에는 긍정의 훈육을 도입하고, 유다의 벌을 손위 아이들의 합의로 정했으며, 유다의 학비를 위해 하프를 팔았다.</p></div>
+  <div class="panel" id="s6-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>열심당 가담 요청을 거절하면서 예수가 내세운 근거는 무엇이었습니까?</span></button><div class="answer">그는 첫째 의무가 가족에게 있으며, 미망인이 된 어머니와 형제자매에게는 돈으로 살 수 있는 물질적 필수품 이상의 것, 곧 아버지의 보살핌과 지도가 필요하다고 주장했습니다. 죽은 아버지에 대한 충성심이 아무리 많은 물질적 지원이 있어도 가족을 떠나는 것을 금지한다고 강조하며 돈은 사랑할 수 없다고 말했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>이 사건에서 예수가 처음으로 공개적 전략에 의지해야 했던 이유는 무엇입니까?</span></button><div class="answer">그전까지 그는 상황을 밝히기 위해 늘 솔직한 진실 진술에 의존했습니다. 그러나 이번에는 자신이 한 인간 이상의 존재임을 밝힐 수 없었고, 성숙한 어른이 되기를 기다리는 사명에 대한 생각도 밝힐 수 없었기 때문에 완전한 진실을 선포할 수 없었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>예수가 가정에 도입한 긍정의 훈육은 어떤 방식입니까?</span></button><div class="answer">악을 금하는 옛 방법 대신 선을 행하라는 긍정적 명령을 쓰는 방식입니다. 그는 악을 금지함으로써 악을 강조하지 않고 선을 명령함으로써 선을 높였으며, 고대의 금기에서 비롯된 부정적 가르침을 한 번도 쓰지 않았습니다. 벌이 필요할 때에도 손위 아이들의 만장일치 결정과 당사자의 동의를 거쳤습니다.</div></div></div>
+  <div class="panel" id="s6-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">127:0.2</div><div class="qtext">이 세상이나 다른 세상에 살았거나 앞으로 살게 될 어떤 청소년도 해결해야 할 더 중대한 문제나 풀어야 할 더 복잡한 어려움을 겪은 적이 없고 앞으로도 겪지 않을 것이다. 유란시아의 어떤 젊은이도 예수 자신이 열다섯 살부터 스무 살까지 그 힘든 세월 동안 견뎌낸 것보다 더 많은 시험적 갈등이나 더 힘든 상황을 통과하도록 부름받는 일은 결코 없을 것이다.</div></div><div class="quote"><div class="ref">127:0.3</div><div class="qtext">이렇게 악에 사로잡히고 죄로 혼란스러운 세상에서 청소년 시절을 사는 실제 체험을 맛본 사람의 아들은 네바돈의 모든 영역의 청소년들의 삶의 체험에 대한 완전한 지식을 소유하게 되었고, 따라서 영원히 지역 우주 전체에서 모든 시대와 모든 세계의 괴로워하고 당혹한 청소년들을 이해하는 피난처가 되었다.</div></div><div class="quote"><div class="ref">127:1.2</div><div class="qtext">그는 언제나 동정심 많은 친구와 권위 있는 교사의 조합을 보여주었다. 그리고 이러한 인격적 특성은 이 청소년 시절에도 일찍부터 나타나기 시작했다.</div></div><div class="quote"><div class="ref">127:1.7</div><div class="qtext">이 해부터 그는 어머니나 다른 누구와도 이러한 문제에 대해 이야기하는 횟수가 점점 줄어들었다. 그의 사명은 지상에 사는 그 누구도 그에게 그것에 관해 조언을 해 줄 수 없을 정도로 특이한 것이었다.</div></div><div class="quote"><div class="ref">127:2.1</div><div class="qtext">이 무렵, 특히 예루살렘과 유대에서 로마에 세금을 내는 것에 반대하는 반란을 지지하는 상당한 동요가 있었다. 곧 열심당이라고 불리게 될 강력한 민족주의 정당이 생겨나고 있었다. 열심당원들은 바리새인들과 달리 메시아의 오심을 기다리려 하지 않았다. 그들은 정치적 반란을 통해 사태를 정점으로 몰고 가려 했다.</div></div><div class="quote"><div class="ref">127:2.7</div><div class="qtext">예수의 젊은 시절을 통틀어 의식적으로 공개적 전략에 의지한 것은 이때가 처음이었다. 그전까지는 상황을 명확히 밝히기 위해 항상 솔직한 진실 진술에 의존했지만, 이제 그는 완전한 진실을 선포할 수 없었다. 그는 자신이 한 인간 이상의 존재임을 밝힐 수 없었고, 그가 더 성숙한 어른이 되기를 기다리고 있는 사명에 대한 자신의 생각을 밝힐 수 없었다. 이러한 한계에도 불구하고 그의 종교적 충성심과 국가적 충성심은 직접적인 도전을 받았다.</div></div><div class="quote"><div class="ref">127:2.8</div><div class="qtext">그는 자신을 기꺼이 풀어준 어머니와 맏동생에게 찬사를 보내면서도 죽은 아버지에 대한 충성심이 물질적 지원이 아무리 많아도 가족을 떠나는 것을 금지한다고 거듭 강조하며 “돈은 사랑할 수 없다”는 영원히 잊히지 않을 말을 했다.</div></div><div class="quote"><div class="ref">127:2.10</div><div class="qtext">당장의 위기는 끝났지만 나사렛에서 이 사건은 결코 잊혀지지 않았다. 동요는 계속되었고, 예수는 다시는 보편적인 호의를 받지 못했으며, 감정의 분열은 완전히 극복되지 못했다.</div></div><div class="quote"><div class="ref">127:3.5</div><div class="qtext">그의 질문에 대해 예수는 “나의 때가 아직 이르지 않았다”라고만 대답했다.</div></div><div class="quote"><div class="ref">127:3.13</div><div class="qtext">그들의 막내 동생인 어린 아모스가 고열로 일주일간 앓다가 사망한 것이다.</div></div><div class="quote"><div class="ref">127:4.2</div><div class="qtext">예수는 가정에서나 공적으로 가르치는 생애 내내 항상 긍정적인 형태의 권면을 사용했다. 언제 어디서나 “너는 이것을 하라—너는 저것을 해야 한다”라고 말했다. 고대의 금기에서 비롯된 부정적인 방식의 가르침은 한 번도 사용하지 않았다. 그는 악을 금지함으로써 악을 강조하지 않았고, 선을 행하도록 명령함으로써 선을 높였다.</div></div><div class="quote"><div class="ref">127:4.10</div><div class="qtext">이 해에 유다는 학교에 다니기 시작했고, 예수는 이러한 비용을 충당하기 위해 하프를 팔아야 했다. 따라서 그의 마지막 여가 즐거움이 사라졌다. 그는 마음이 지치고 몸이 피곤할 때 하프를 연주하는 것을 매우 좋아했지만, 적어도 이제 하프는 세금 징수원의 압류로부터 안전하다는 생각으로 스스로를 위로했다.</div></div></div></div>
+</section>
+<section class="part" id="s7" style="--c:var(--sky)">
+  <div class="head"><span class="num">7</span>
+    <div><h2>레베카, 어린 양 없는 유월절, 그리고 성인</h2><p class="sub">스무 살에 이른 사람의 아들</p></div></div>
+  <p class="summary">부유한 상인 에스라의 장녀 레베카가 예수를 사랑하게 되어 청혼했지만, 그는 아버지의 가족을 양육하는 의무와 운명의 아들로서의 처지를 들어 정중히 거절했다. 이후 사람들의 애정은 예배하고 흠모하는 존경의 성질을 띠게 되었다. 스무 살에 그는 베다니에서 나사로와 마르다와 마리아와 함께 유월절 어린 양 없이 빵과 포도주로 유월절을 지켰다. 본문은 그가 필사 본성과 신성한 본성을 하나의 인간 개별성으로 엮으며 지상의 삶 속에서 하늘의 삶을 사는 법을 배웠고, 최상의 사명을 준비했다고 기술한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s7-more"><p>레베카는 먼저 미리암에게 마음을 털어놓았고, 마리아와 미리암은 예수가 운명의 아들이라는 믿음을 그녀에게 알려 단념시키려 했다. 그러나 레베카는 오히려 더 굳게 결심했고, 그녀의 아버지는 예수의 수입 상실을 보상하겠다며 열일곱째 생일에 예수를 초대했다. 예수는 아무리 많은 돈도 아버지의 가족을 양육하는 의무를 대신할 수 없다고 대답했고, 에스라는 그가 자기 집안에는 너무 고귀한 사람이라고 말했다. 레베카에게 그는 흠모에 진심으로 감사하면서도 형제 같은 존중과 순수한 우정 외의 관계를 맺을 자유가 없다고 설명했다. 본문은 그가 너희와 마찬가지로 모든 면에서 시험을 받았다고 덧붙인다. 레베카는 다른 청혼을 모두 거절하고 공적 활동의 세월 동안 그를 따랐다. 스무 살의 유월절에 그는 베다니의 세 사람을 찾았다. 어린 양이 없다는 나사로에게 그는 하늘 아버지가 그런 의식에 관심이 없다고 가르쳤고, 그들은 누룩 없는 빵과 포도주를 생명의 떡과 생명의 물로 나누었다. 이후 베다니를 방문할 때마다 이 성찬 의식을 거행했지만, 집에서는 모세의 율법에 따라 유월절을 지켰다. 결혼에 관한 어머니의 물음에는 모든 일이 아버지의 일이 시작될 때를 기다려야 한다고 답했다. 본문은 그가 책임을 지는 법, 실망에도 나아가는 법, 이상을 현실에 맞추는 법, 패배의 문턱에서 승리를 쟁취하는 법을 배우며 성인이 되었고, 우리의 이해심 많은 형제요 동정심 많은 친구요 체험 많은 주권자가 되었다고 기술한다.</p></div>
+  <div class="panel" id="s7-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수는 레베카의 청혼을 어떤 이유로 거절했습니까?</span></button><div class="answer">그는 자신의 첫째이자 가장 중요한 의무가 아버지의 가족을 양육하는 것이며, 그것이 성취될 때까지 결혼을 고려할 수 없다고 설명했습니다. 또 자신이 운명의 아들이라면 그 운명이 드러날 때까지 평생 지속되는 의무를 맡아서는 안 된다고 덧붙였습니다. 그러면서도 레베카의 흠모가 평생 자신을 기쁘게 하고 위로해 줄 것이라고 감사했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>스무 살의 베다니 유월절은 열세 살 무렵의 체험과 어떻게 이어집니까?</span></button><div class="answer">첫 예루살렘 방문에서 그는 하늘 아버지가 희생 제물의 광경을 기뻐하지 않는다고 확신하고 언젠가 피 없는 유월절을 확립하기로 결심했습니다. 스무 살에 그는 나사로의 집에서 어린 양 없이 빵과 포도주로 유월절을 지켰고, 본문은 이것이 독실한 유대인들이 어린 양 없이 거행한 첫 유월절이었다고 기록합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 스무 살의 예수가 무엇을 배우고 있었다고 정리합니까?</span></button><div class="answer">그는 책임을 지는 법, 실망에도 계속 나아가는 법, 불의 앞에서도 공정한 법, 영적 이상을 지상의 현실적 요구에 맞추는 법을 배웠습니다. 또 지상의 삶을 계속하면서 하늘의 삶을 사는 법, 패배의 문턱에서 승리를 쟁취하고 시간의 어려움을 영원의 승리로 바꾸는 법을 배우고 있었습니다.</div></div></div>
+  <div class="panel" id="s7-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">127:5.3</div><div class="qtext">레베카의 아버지는 가족에 대한 헌신에 대한 예수의 말에 깊은 감동을 받고 자리에서 물러났다. 그가 아내인 마리아에게 한 말은 단 한마디였다. “우리는 그를 아들로 삼을 수 없다. 그는 우리에게 너무 고귀한 사람이다.”</div></div><div class="quote"><div class="ref">127:5.4</div><div class="qtext">참으로 그는 “너희와 마찬가지로 모든 면에서 시험을 받았다.”</div></div><div class="quote"><div class="ref">127:5.5</div><div class="qtext">주의 깊게 경청한 후, 그는 레베카가 표현한 흠모에 진심으로 감사하며 “그것은 내 평생을 기쁘게 하고 위로해 줄 것이다”라고 덧붙였다. 그는 단순한 형제 같은 존중과 순수한 우정 외의 관계는 어떤 여성과도 맺을 자유가 없다고 설명했다. 그는 자신의 첫째이자 가장 중요한 의무는 아버지의 가족을 양육하는 것이며, 그것이 성취될 때까지 결혼을 고려할 수 없다는 점을 분명히 한 다음, “내가 운명의 아들이라면, 내 운명이 드러날 때까지 평생 지속되는 의무를 맡아서는 안 된다”고 덧붙였다.</div></div><div class="quote"><div class="ref">127:5.6</div><div class="qtext">그녀는 단 한 가지 목적, 곧 그녀에게는 이제까지 살았던 가장 위대한 사람인 그가 살아 있는 진리의 교사로서 생애를 시작할 시간을 기다리기 위해 살았다.</div></div><div class="quote"><div class="ref">127:6.1</div><div class="qtext">이때부터 예수에 대한 사람들의 애정은 예배하고 흠모하는 존경의 성질을 더 많이 띠었다. 남자와 여자 모두 자기만족이나 애정 어린 소유에 대한 욕망이 아니라 그의 본모습 그대로를 헌신적으로 사랑했다.</div></div><div class="quote"><div class="ref">127:6.6</div><div class="qtext">“내 백성의 어린아이 같고 어두운 마음들은 모세가 지시한 대로 그들의 하나님을 섬기게 하되, 그것이 더 나으니, 생명의 빛을 본 우리는 더 이상 죽음의 어둠으로 아버지께 나아가지 말자. 우리 아버지의 영원한 사랑의 진리를 아는 지식 안에서 자유로워지자.”</div></div><div class="quote"><div class="ref">127:6.7</div><div class="qtext">그날 저녁 해질 무렵, 이 네 사람은 자리에 앉아 독실한 유대인들이 유월절 어린 양 없이 처음으로 거행한 유월절 잔치를 함께 나누었다. 이 유월절을 위해 누룩을 넣지 않은 빵과 포도주가 준비되어 있었고, 예수가 “생명의 떡”과 “생명의 물”이라고 부른 이 상징물을 동료들에게 나누어 주었고, 그들은 방금 전한 가르침에 따라 엄숙하게 먹었다. 이후 베다니를 방문할 때마다 이 성찬 의식을 거행하는 것이 그의 관습이었다.</div></div><div class="quote"><div class="ref">127:6.8</div><div class="qtext">그는 자신이 언젠가 결혼 상태에 들어갈지 의심스럽다고 말하면서, 그런 모든 일은 “나의 때”, 즉 “내 아버지의 일이 시작되어야 할 때”를 기다려야 한다고 말했다.</div></div><div class="quote"><div class="ref">127:6.9</div><div class="qtext">이 해에 그는 자신의 필사 본성과 신성한 본성을 단순하고 효과적인 인간 개별성으로 더욱 엮어내는 작업을 새롭게 시작했다. 그리고 그는 도덕적 지위와 영적 이해에서 계속 성장했다.</div></div><div class="quote"><div class="ref">127:6.12</div><div class="qtext">그는 지상의 삶을 계속하면서 하늘의 삶을 사는 방법을 천천히 배우고 있다. 그는 점점 더 하늘에 계신 아버지의 궁극적인 인도에 의존하는 한편, 지상의 가족을 인도하고 이끄는 아버지 역할을 맡고 있다. 그는 패배의 문턱에서 승리를 능숙하게 쟁취하는 체험을 하고 있으며, 시간의 어려움을 영원의 승리로 바꾸는 방법을 배우고 있다.</div></div><div class="quote"><div class="ref">127:6.13</div><div class="qtext">그는 우리의 이해심 많은 형제요, 동정심 많은 친구요, 체험 많은 주권자이며 자비로운 아버지이다.</div></div><div class="quote"><div class="ref">127:6.16</div><div class="qtext">그리고 이제 다 자란 사람, 곧 그 영역의 성인으로서 그는 인간에게 하나님을 계시하고 인간을 하나님께로 인도하는 최상의 사명을 계속할 준비를 한다.</div></div></div></div>
+</section></div></main>
+
+<footer>한국 유란시아서 독자 모임 · 인용문은 유란시아서 한글 본문 그대로이며 절 번호를 함께 표기했습니다.</footer>
+
+<div class="printbar"><button type="button" id="printBtn">PDF로 출력하기</button></div>
+
+<script>
+(function(){
+  function closestEl(el, sel){
+    while(el && el.nodeType === 1){
+      if(el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var tab = closestEl(e.target, "button.tab");
+    if(tab){
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var open = panel.className.indexOf("open") === -1;
+      panel.className = open ? panel.className + " open" : panel.className.replace(/\s*open/, "");
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      var chev = tab.getElementsByClassName("chev")[0];
+      if(chev) chev.innerHTML = open ? "\u25B4" : "\u25BE";
+      return;
+    }
+    var qbtn = closestEl(e.target, ".qa-toggle");
+    if(qbtn){
+      var ans = qbtn.nextElementSibling;
+      var o = ans.className.indexOf("open") === -1;
+      ans.className = o ? ans.className + " open" : ans.className.replace(/\s*open/, "");
+      qbtn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+  });
+  var pb = document.getElementById("printBtn");
+  if(pb) pb.addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

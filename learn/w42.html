@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제42강 예수의 성년기 전 후반 · 유란시아서 핵심 52주 스터디</title>
+<style>
+:root{
+  --ink:#1B1B1F; --muted:#5F6270; --line:#DCDCE4; --bg:#FBFAF7; --card:#FFFFFF;
+  --indigo:#2B3A8C; --teal:#138A8A; --coral:#C0392B; --gold:#B98314; --plum:#6A3D9A; --green:#3E8E5A; --sky:#2F7FC1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+
+/* ── 머리 ── */
+header.hero{background:var(--indigo);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+  border:3px solid rgba(212,160,23,.55)}
+header.hero::before{content:"";position:absolute;right:20px;top:120px;width:96px;height:96px;border-radius:50%;background:rgba(212,160,23,.35)}
+.eyebrow{letter-spacing:.22em;font-size:12.5px;color:#C9D3F5;font-weight:700;margin:0 0 10px}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.papers{color:#A9BBF0;font-size:15px;margin:0 0 26px}
+.lead{background:rgba(255,255,255,.10);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:1.9;max-width:760px}
+
+/* ── 목차 ── */
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0}
+nav.toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus{border-color:var(--indigo);color:var(--indigo)}
+
+/* ── 절 ── */
+main{padding:34px 0 60px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 22px;
+  border-top:5px solid var(--c)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;font-size:15px;margin-right:12px;flex:none}
+.head{display:flex;align-items:flex-start}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:26px;margin:0;line-height:1.35;color:var(--c);font-weight:800}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.summary{margin:16px 0 18px;font-size:15.8px;line-height:1.95}
+
+/* ── 단추 ── */
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+button.tab{font:inherit;font-size:14px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);
+  border-radius:9px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button.tab:hover{background:var(--c);color:#fff}
+button.tab[aria-expanded="true"]{background:var(--c);color:#fff}
+button.tab .chev{font-size:11px;opacity:.8}
+.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:16px}
+.panel.open{display:block}
+
+.more p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+
+/* 질문 */
+.qa{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;background:#FCFCFE}
+.qa > .qa-toggle{width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;color:var(--ink);
+  background:none;border:0;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qa > .qa-toggle .qmark{color:var(--c);font-weight:800;flex:none}
+.qa .answer{display:none;padding:0 16px 15px 42px;font-size:15px;color:#33343C;line-height:1.9;border-top:1px solid #EFEFF4}
+.qa .answer.open{display:block;padding-top:13px}
+.qa .answer::before{content:"모범답안 ";font-weight:700;color:var(--c);font-size:13px;letter-spacing:.03em}
+
+/* 인용 */
+.quotes{counter-reset:q}
+.quote{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEEEF3;align-items:flex-start}
+.quote:last-child{border-bottom:0}
+.ref{flex:0 0 74px;width:74px;font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;padding-top:2px}
+.qtext{flex:1 1 auto}
+.qtext{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:15.3px;line-height:1.9}
+.qcount{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* 인쇄 단추 */
+.printbar{position:fixed;right:20px;bottom:20px;z-index:30}
+.printbar button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,140,.32)}
+.printbar button:hover{background:#222E70}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 40px}
+
+@media (max-width:560px){
+  .quote{display:block}
+  .ref{width:auto}
+  section.part{padding:20px 16px}
+  h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.printbar,.btns{display:none!important}
+  header.hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:3px solid var(--indigo)}
+  header.hero::after,header.hero::before{display:none}
+  .eyebrow{color:var(--indigo)}
+  .papers{color:#555}
+  .lead{background:#F4F5FA;color:#000;border-left:4px solid var(--gold)}
+  .panel{display:block!important;border-top:1px solid #ddd}
+  .qa .answer{display:block!important}
+  section.part{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .quote{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">유란시아서 핵심 52주 스터디 · 제42강</p>
+    <h1>예수의 성년기 전 후반</h1>
+    <p class="papers">유란시아서 128편 예수의 성년 초기 시절 · 129편 예수의 후기 성인 생활</p>
+    <div class="lead">유란시아서 128편과 129편은 예수가 스물한 살이 된 서기 15년부터 스물아홉째 해가 끝나는 서기 23년까지, 공적 사역 이전의 아홉 해를 기록한다. 128편은 이 시기를 읽는 열쇠로 미가엘 증여의 두 목적, 곧 필사자의 완전한 삶을 체험으로 숙달하여 네바돈의 주권을 완성하는 것과 우주 아버지를 계시하는 것을 먼저 제시한다. 성년의 예수는 자신의 이중적 본성을 자각했지만 세례 때까지 초자연적 힘을 한 번도 쓰지 않았고, 동생 야고보를 가장 대행으로 세워 가족을 서서히 독립시켰다. 다마스커스의 학교 설립 제안과 알렉산드리아의 초청은 영예로운 길이었으나, 그는 사람들이 진리 대신 교사를 높이게 될 것을 경계하여 모두 거절했다. 이중 결혼식 다음 날 그는 야고보와 비밀 계약을 맺고 가장에서 물러났다. 129편에서 그는 가족과 작별하고 가버나움에서 세베데와 함께 배를 만들며 숙련된 장인으로 살았고, 가족의 부양을 요한에게 맡긴 뒤 인도에서 온 여행자의 가정교사로 지중해 세계를 여행했다. 그 여행의 진정한 목적은 사람들을 아는 것이었고, 그 끝에서 그는 창조자 아들임을 인간적 확신으로 알았다. 본문은 그가 서른 살이 되기 전에 필사자에게 요구되는 삶을 사실상 마쳤다고 결론짓는다. 이 페이지는 이 흐름을 일곱 마디로 읽는다.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례"><div class="wrap"><ol><li><a href="#s1">1. 증여의 목적과 이중적 본성의 자각</a></li><li><a href="#s2">2. 가장 대행 야고보와 이방인 연구</a></li><li><a href="#s3">3. 다마스커스의 유혹과 에피소드의 분리</a></li><li><a href="#s4">4. 알렉산드리아의 초청과 유다의 체포</a></li><li><a href="#s5">5. 가장에서 물러남과 가족과의 작별</a></li><li><a href="#s6">6. 가버나움의 배 만드는 사람</a></li><li><a href="#s7">7. 지중해 여행과 인간 예수</a></li></ol></div></nav>
+
+<main><div class="wrap"><section class="part" id="s1" style="--c:var(--indigo)">
+  <div class="head"><span class="num">1</span>
+    <div><h2>증여의 목적과 이중적 본성의 자각</h2><p class="sub">사람 가운데 참 사람이었던 창조자 아들</p></div></div>
+  <p class="summary">128편은 미가엘의 유란시아 증여에 두 가지 목적이 있다고 먼저 밝힌다. 하나는 필사자 육신으로 인간 창조체의 완전한 삶을 사는 체험을 숙달하여 네바돈에서 주권을 완성하는 것이고, 다른 하나는 필사자들에게 우주 아버지를 계시하는 것이다. 성년이 된 예수는 자신의 이중적 본성을 완전히 깨달은 상태에서 이 임무에 착수했지만, 이미 두 본성을 나사렛 예수로 결합하고 있었다. 그는 세례 때까지 초자연적 힘을 한 번도 쓰지 않았고, 요셉과 마리아의 아들로서 인간 부여물에 속한 수단만 썼다. 그는 사람 가운데 참 사람이었다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s1-more"><p>본문은 예수가 다른 아이들과 마찬가지로 세상에 왔고 부모를 선택하는 데 아무런 관여도 하지 않았으며, 환경의 여러 풍파와 씨름하며 자랐다고 기술한다. 다른 모든 창조체에게 주는 혜택은 증여의 주요 목적에 부수적이고 부차적인 것이었다. 스물한째 해에 그는 가장 낮은 지성적 창조체들의 삶에 대한 지식을 습득하는 체험을 완성하는 임무를 완전한 자의식을 가지고 시작했다. 그는 자신이 여자에게서 태어난 필사의 인간이라는 것을 잘 알았고, 첫째 칭호로 사람의 아들을 택했다. 그는 수고하고 지치고 잠을 잤으며, 배고프면 먹고 목마르면 마셨고, 인간의 감정과 정서의 모든 범위를 체험했다. 인간 이전 실존의 속성에 관해서는 자신을 비웠고, 공적인 일을 시작하기 전에는 인간과 사건에 대한 그의 지식은 전적으로 자기 제한적이었다. 그의 인간 본성은 자명했지만 신성한 본성에 대해서는 세례를 받기 전까지 의심과 추측의 여지가 있었다. 신성의 자기실현은 느리고 자연스러운 진화적 계시였으며, 열세 살이 채 되지 않았을 때 예루살렘에서 시작되어 요단강의 세례 때 완성되었다. 그 사이의 세월에 그는 수호 세라핌의 인도를 제외하고는 천상 인격들의 인도도 활용하지 않았다. 그럼에도 그는 이 모든 세월 동안 참으로 신성했으며, 공적 생애에 나선 뒤에는 자신이 하나님의 아들임을 공개적으로 인정하는 데 주저하지 않았다.</p></div>
+  <div class="panel" id="s1-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>128편이 제시하는 미가엘 증여의 두 가지 목적은 무엇입니까?</span></button><div class="answer">첫째는 필사자 육신으로 인간 창조체의 완전한 삶을 사는 체험을 숙달하여 네바돈에서 그의 주권을 완성하는 것입니다. 둘째는 시간과 공간의 필사자들에게 우주 아버지를 계시하고 그들을 아버지에 대한 더 나은 이해로 인도하는 것입니다. 다른 모든 혜택은 이 두 목적에 부수적이라고 본문은 말합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>성년의 예수는 자신의 인간 본성과 신성한 본성을 각각 어떻게 의식했습니까?</span></button><div class="answer">인간 본성은 자명했고 항상 그의 의식 속에 있었으며, 그는 첫째 칭호로 사람의 아들을 택했습니다. 반면 신성한 본성에 대해서는 세례 전까지 의심과 추측의 여지가 있었고, 그 자기실현은 열세 살 무렵 예루살렘에서 시작하여 세례 때 완성된 느리고 자연스러운 진화적 계시였습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 열세 살과 세례 사이의 세월에 대해 무엇을 강조합니까?</span></button><div class="answer">그 기간에 육신화한 창조자 아들의 삶에서 초자연적이거나 초인적인 일은 일어나지 않았습니다. 그는 실제로 한 우주의 창조자였지만 그 권능을 한 번도 쓰지 않았고, 수호 세라핌 외에는 천상 인격들의 인도도 활용하지 않았으며, 인간 부여물에 속하지 않은 어떤 수단도 쓰지 않았습니다.</div></div></div>
+  <div class="panel" id="s1-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">128:0.1</div><div class="qtext">나사렛 예수는 성인 생활의 초기에 접어들었을 때 이 땅에서 평범하고 평균적인 인간의 삶을 살아왔고, 또 계속 살았다. 예수는 다른 아이들과 마찬가지로 이 세상에 왔으며, 부모를 선택하는 데 아무런 관여도 하지 않았다. 그는 자신의 일곱째이자 마지막 증여인 필사 육신을 닮은 육신화를 수행할 행성으로 이 특별한 세상을 선택했지만, 그 밖의 점에서는 자연스러운 방식으로 세상에 들어왔고, 이 세상과 비슷한 세상들의 다른 필사자들과 똑같이 그 영역의 아이로 자라며 환경의 여러 풍파와 씨름했다.</div></div><div class="quote"><div class="ref">128:0.2</div><div class="qtext">미가엘의 유란시아 증여의 두 가지 목적을 항상 염두에 두어야 한다.</div></div><div class="quote"><div class="ref">128:0.3</div><div class="qtext">1. 필사자 육신으로 인간 창조체의 완전한 삶을 사는 체험의 숙달, 즉 네바돈에서 그의 주권을 완성하는 것.</div></div><div class="quote"><div class="ref">128:0.4</div><div class="qtext">2. 시간과 공간의 세계들에서 필사자 거주자들에게 우주 아버지의 계시와, 같은 필사자들을 우주 아버지에 대한 더 나은 이해로 더 효과적으로 인도하는 것.</div></div><div class="quote"><div class="ref">128:0.5</div><div class="qtext">다른 모든 창조체에게 주는 혜택과 우주의 유익은 필사자 증여의 이 주요 목적에 부수적이고 부차적인 것이었다.</div></div><div class="quote"><div class="ref">128:1.1</div><div class="qtext">성년(成年)이 되자 예수는 자신의 가장 낮은 형태의 지성적 창조체들의 삶에 대한 지식을 습득하는 체험을 완성하는 임무를 완전한 자의식을 가지고 본격적으로 시작했고, 이로써 마침내 자신이 창조한 우주에 대한 무제한 통치권을 온전히 얻어 가고 있었다. 그는 자신의 이중적 본성을 완전히 깨달은 상태에서 이 엄청난 임무에 착수했다. 그러나 그는 이미 이 두 본성을 하나로, 곧 나사렛 예수로 효과적으로 결합했다.</div></div><div class="quote"><div class="ref">128:1.2</div><div class="qtext">여호수아 벤 요셉은 자신이 여자에게서 태어난 인간, 즉 필사의 인간이라는 사실을 잘 알고 있었다. 이는 그의 첫째 칭호인 사람의 아들을 선택한 데서도 잘 드러난다.</div></div><div class="quote"><div class="ref">128:1.3</div><div class="qtext">그는 이 영역의 다른 필사자들과 마찬가지로 지식을 얻고 체험을 쌓았으며, 이를 지혜로 결합했다. 세례를 받을 때까지 그는 초자연적인 힘을 사용하지 않았다. 그는 요셉과 마리아의 아들로서 자신의 인간 부여물에 속하지 않은 어떤 수단도 쓰지 않았다.</div></div><div class="quote"><div class="ref">128:1.4</div><div class="qtext">인간 이전 실존의 속성에 관해서는, 그는 자신을 비웠다. 공적인 일을 시작하기 전에는 인간과 사건에 대한 그의 지식은 전적으로 자기 제한적이었다. 그는 사람 가운데 참 사람이었다.</div></div><div class="quote"><div class="ref">128:1.8</div><div class="qtext">그의 인간 본성에 대해서는 의심의 여지가 없었으며, 그것은 자명하고 항상 그의 의식 속에 존재했다. 그러나 그의 신성한 본성에 대해서는 의심과 추측의 여지가 항상 있었으며, 적어도 세례를 받기 전까지는 그랬다. 신성의 자기실현은 인간의 관점에서 볼 때 느리고 자연스러운 진화적 계시였다. 이 계시와 신성의 자기실현은 그가 열세 살이 채 되지 않았을 때 예루살렘에서 인간 실존의 첫 초자연적 사건으로 시작되었고, 그의 신성한 본성의 자기실현을 이루어 낸 이 체험은 그가 육신을 입고 있을 때의 둘째 초자연적 체험, 곧 요단강에서 요한에게 세례를 받을 때 뒤따른 사건으로 완성되었으며, 이 사건은 그의 사역과 가르침의 공적 생애가 시작됨을 표시했다.</div></div><div class="quote"><div class="ref">128:1.9</div><div class="qtext">이 두 번의 천상의 방문, 즉 그의 열셋째 해와 세례 때 사이에 육신화한 창조자 아들의 삶에서 초자연적이거나 초인적인 일은 일어나지 않았다. 그럼에도 불구하고 베들레헴의 아기, 나사렛의 소년, 젊은이, 어른은 실제로 육신화한 한 우주의 창조자였지만, 그는 요한에게 세례를 받는 날까지 인간적인 삶을 살면서 이 권능을 단 한 번도 조금도 사용하지 않았고, 수호 세라핌의 인도를 제외하고는 천상의 인격들의 인도를 활용하지도 않았다. 이렇게 증언하는 우리는 우리가 말하는 바를 안다.</div></div><div class="quote"><div class="ref">128:1.12</div><div class="qtext">예수는 지상에서 더 큰 생명으로 출현한 후에도 항상 하늘에 계신 아버지의 뜻에 순종적으로 복종했다.</div></div></div></div>
+</section>
+<section class="part" id="s2" style="--c:var(--teal)">
+  <div class="head"><span class="num">2</span>
+    <div><h2>가장 대행 야고보와 이방인 연구</h2><p class="sub">가족을 서서히 독립시키고 세상을 넓게 익히다</p></div></div>
+  <p class="summary">스물두째 해에 예수는 열여덟 살이 갓 넘은 야고보를 가장 대행으로 정식 임명하고, 가족 각자에게 그에게 순종하겠다는 약속을 받았다. 그 뒤 셉포리스에서 여섯 달 동안 대장장이와 일하며 일부러 집을 비웠는데, 그 목적은 야고보와 요셉에게 가족을 책임지는 훈련을 시키는 것이었다. 그는 그곳에서 이방인과 함께 살며 그들의 마음을 연구했다. 이듬해에는 시몬과 예루살렘을 다녀오며 팔레스타인 전역을 익혔고, 헬라파 젊은이 스데반과 네 시간 동안 대화했다. 스데반은 훗날 첫 순교자가 되었다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s2-more"><p>이 시기는 예수의 형제자매들이 청소년기 특유의 문제와 씨름하던 때였고, 예수는 그들이 새롭게 깨어난 삶에 적응하도록 돕느라 바빴다. 가족 회의는 모든 형제가 목수 일을 하는 것은 현명하지 않다고 결정했고, 시몬은 석공 야곱과 일을 시작했다. 예수는 셉포리스로 가기 전 야고보를 가장 대행으로 세운 뒤 다시는 그의 손에서 고삐를 빼앗지 않았다. 셉포리스에서 그는 매일 밤 집으로 걸어갈 수도 있었지만 날씨와 다른 이유를 들어 자리를 비웠고, 안식일마다 돌아와 새 계획의 진행을 살피고 조언했다. 헤롯 안티파스의 본거지였던 그 도시의 도덕적 기준은 낮았고, 예수는 그의 감독 아래 일하기를 꺼려 나사렛으로 돌아왔다. 돌아온 뒤에도 그는 집안일을 몸소 맡지 않았고, 이 년 뒤에는 요셉이 가정 자금을 맡았다. 스물셋째 해에는 네 명이 일하게 되어 재정적 압박이 완화되었고, 예수는 시몬을 데리고 삼 주 동안 예루살렘을 다녀왔다. 이것은 아버지가 세상을 떠난 이후 매일의 노동에서 벗어난 가장 긴 기간이었다. 필라델피아에서 만난 다마스커스의 상인은 그에게 동양 수입 사업을 제안했지만 그는 가족을 이유로 사양했다. 예루살렘에서 만난 스데반은 이 대화를 잊지 않았고, 훗날 담대하게 복음을 전하다가 돌에 맞아 죽어 그리스도교 신앙의 첫 순교자가 되었다. 마리아는 예수가 낯선 사람들과 어울렸다는 소식에 속상해했고, 가족은 사람들에 대한 그의 관심을 이해하지 못했다.</p></div>
+  <div class="panel" id="s2-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수가 셉포리스에서 일하는 동안 일부러 집을 비운 진짜 동기는 무엇이었습니까?</span></button><div class="answer">매일 밤 집으로 걸어갈 수도 있었지만, 그는 야고보와 요셉에게 가족을 책임지는 훈련을 시키려고 일부러 자리를 비웠습니다. 이것은 가족을 서서히 독립시키는 느린 과정의 시작이었고, 그는 안식일마다 돌아와 진행 상황을 살피고 조언했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>셉포리스의 여섯 달은 예수에게 어떤 배움의 기회가 되었습니까?</span></button><div class="answer">그는 모루에서 금속을 다루는 기술을 익혔고, 이방인과 함께 일하고 함께 살면서 그들의 생활 습관과 마음을 면밀하고 열심히 연구했습니다. 이로써 이방인의 삶의 관점을 더 잘 알게 되었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>스데반과의 만남은 훗날 어떤 결과로 이어졌습니까?</span></button><div class="answer">스데반은 예수와 네 시간 동안 삶의 방식과 참된 하나님에 대해 토론했고 그 말을 결코 잊지 않았습니다. 훗날 그는 예수의 가르침을 믿게 되어 복음을 담대하게 전하다가 돌에 맞아 죽었는데, 그의 담대함 중 얼마간은 이 면담의 직접적인 결과였습니다. 그는 대화한 갈릴리 사람이 자신이 선포한 바로 그 사람이라는 것을 짐작하지 못했습니다.</div></div></div>
+  <div class="panel" id="s2-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">128:2.1</div><div class="qtext">이 시기는 예수의 형제자매들이 청소년기 특유의 문제와 재조정에 따른 시련과 고난에 직면했던 몇 년 중 하나였다.</div></div><div class="quote"><div class="ref">128:2.3</div><div class="qtext">예수는 이 해에도 주택 마감과 가구 작업을 계속했지만, 대부분의 시간을 대상(隊商) 수리 작업장에서 보냈다. 야고보는 그와 번갈아 가며 작업장에 나오기 시작했다. 나사렛에서 목수 일이 한가했던 그해 후반, 예수는 야고보에게 수리 작업장을 맡기고 요셉은 집 작업대에 맡겨 둔 채 대장장이와 일하기 위해 셉포리스로 갔다. 그는 여섯 달 동안 금속을 다루며 모루에서 상당한 기술을 익혔다.</div></div><div class="quote"><div class="ref">128:2.4</div><div class="qtext">셉포리스에서 새 일자리를 얻기 전에 예수는 정기 가족 회의를 열고 당시 열여덟 살이 갓 넘은 야고보를 가장 대행으로 정식으로 임명했다. 예수는 동생에게 전폭적인 지원과 전적인 협조를 약속하고 가족 구성원 각자에게 야고보에게 순종하겠다는 공식적인 약속을 요구했다. 이날부터 야고보는 가족에 대한 전적인 재정적 책임을 맡았고, 예수는 매주 동생에게 생활비를 지급했다.</div></div><div class="quote"><div class="ref">128:2.5</div><div class="qtext">예수는 여섯 달 동안 셉포리스에서 많은 시간을 생활하면서 이방인의 삶의 관점에 대해 더 잘 알게 되는 새로운 기회를 얻었다. 그는 이방인과 함께 일하고 이방인과 함께 살면서 가능한 모든 방법으로 그들의 생활 습관과 이방인의 마음을 면밀하고 열심히 연구했다.</div></div><div class="quote"><div class="ref">128:2.6</div><div class="qtext">헤롯 안티파스의 이 본거지 도시의 도덕적 기준은 대상(隊商) 도시인 나사렛의 그것보다도 훨씬 낮았기 때문에, 여섯 달 동안 셉포리스에 머물렀던 예수는 나사렛으로 돌아갈 구실을 찾는 것을 마다하지 않았다.</div></div><div class="quote"><div class="ref">128:3.1</div><div class="qtext">상황이 이렇다 보니 예수는 유월절을 맞아 시몬을 예루살렘으로 데려가기 위해 삼 주 동안 일을 중단했고, 이 기간은 아버지가 돌아가신 이후 그가 누린, 매일의 노동에서 벗어나 있었던 가장 긴 기간이었다.</div></div><div class="quote"><div class="ref">128:3.2</div><div class="qtext">그들은 데카폴리스를 지나 펠라, 거라사, 필라델피아, 헤스본, 여리고를 거쳐 예루살렘으로 여행했다. 그들은 해안 경로를 따라 룻다, 요파, 가이사랴에 들렀고, 거기서 갈멜산을 돌아 프톨레마이스를 거쳐 나사렛으로 돌아갔다. 이 여행을 통해 예수는 예루살렘 지역 북쪽의 팔레스타인 전역을 꽤 잘 알게 되었다.</div></div><div class="quote"><div class="ref">128:3.5</div><div class="qtext">아마도 이 모든 접촉 중에서 가장 주목할 만한 것은 스데반이라는 젊은 헬라파 사람과의 만남이었을 것이다. 이 젊은이는 예루살렘을 처음 방문하던 중 유월절 주간 목요일 오후에 예수를 우연히 만났다. 두 사람이 하스몬 궁전을 구경하며 함께 거닐던 중 예수가 가벼운 대화를 시작했고, 그것이 서로 관심을 갖게 되는 결과로 이어져 네 시간 동안 삶의 방식과 참된 하나님과 그분에 대한 예배에 대해 토론하게 되었다. 스데반은 예수의 말에 큰 감명을 받아 그 말을 결코 잊지 않았다.</div></div><div class="quote"><div class="ref">128:3.6</div><div class="qtext">그리고 훗날 예수의 가르침을 믿는 사람이 되었고, 이 초기 복음을 담대하게 전하다가 분노한 유대인들에게 돌에 맞아 죽은 사람이 바로 이 스데반이었다. 스데반이 새로운 복음에 대한 자신의 견해를 담대하게 선포할 수 있었던 것 중 얼마간은 예수와의 이 이른 면담의 직접적인 결과였다.</div></div><div class="quote"><div class="ref">128:3.7</div><div class="qtext">유월절 주간 다음 주일, 시몬과 예수는 나사렛으로 돌아가는 길을 떠났다. 시몬은 이 여행에서 예수가 그에게 가르쳐 준 것을 결코 잊지 않았다. 그는 항상 예수를 사랑했지만, 이제 비로소 자신의 아버지-형제를 알기 시작했다고 느꼈다.</div></div><div class="quote"><div class="ref">128:3.8</div><div class="qtext">마리아는 예수가 예루살렘에 있을 때 대부분의 시간을 “낯선 사람들, 특히 먼 나라에서 온 사람들과 어울리며” 보냈다는 시몬의 보고에 몹시 속이 상했다. 예수의 가족들은 예수가 사람들에 대해 큰 관심을 갖고, 그들과 어울리고, 그들의 생활 방식을 배우고, 그들이 무슨 생각을 하는지 알아보고자 하는 충동을 이해할 수 없었다.</div></div></div></div>
+</section>
+<section class="part" id="s3" style="--c:var(--plum)">
+  <div class="head"><span class="num">3</span>
+    <div><h2>다마스커스의 유혹과 에피소드의 분리</h2><p class="sub">가르침 대신 교사를 높이는 경향을 경계하다</p></div></div>
+  <p class="summary">스물셋째 해의 마지막 넉 달 동안 예수는 다마스커스 상인의 손님으로 지냈다. 상인은 알렉산드리아를 능가하는 종교 철학 학교를 세우는 데 비상한 액수를 내겠다며 예수에게 그 책임자가 되어 달라고 제안했고, 본문은 이것을 그의 인간적 생애에서 가장 큰 유혹 중 하나로 평가한다. 예수는 학교 조직을 돕되 지휘는 받아들이지 않았다. 그는 생애의 여러 에피소드를 의도적으로 분리하여, 후대 사람들이 진리 대신 교사를 높이게 되는 것을 막고자 했다. 그는 이 제안을 가족에게도 말하지 않았다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s3-more"><p>상인은 학교를 지원하기로 한 열두 명의 상인과 은행가를 예수 앞에 데려왔고, 자기 집에서 예수에게 번역 일을 맡기는 한편 아내와 자녀들까지 나서서 그를 설득했다. 예수는 학교에 깊은 관심을 보이고 조직 계획을 도왔지만, 명시되지 않은 다른 앞선 의무 때문에 그토록 과시적인 사업을 지휘하지 못할까 두려워했다. 그는 자신의 사명이 학문 기관의 지원을 받아서는 안 되며, 아무리 선한 의도라도 사람들의 협의회의 지시를 받을 의무를 져서는 안 된다는 것을 알았다. 본문은 예루살렘 종교 지도자들에게 거부당한 그가 나사렛의 무명 목수였을 때 다마스커스의 사업가들에게서는 뛰어난 교사로 칭송받았다는 대조를 기록한다. 그는 이 제안을 가족에게 말하지 않았고, 아무 일도 없었던 것처럼 나사렛으로 돌아가 일상 업무를 처리했다. 다마스커스 사람들은 훗날 유대 사회를 뒤흔든 가버나움 시민과 그 명예를 거절한 나사렛 목수를 결코 연관 짓지 못했다. 예수가 에피소드를 분리한 목적은 화려한 생애가 쌓여 사람들의 관심이 그의 가르침에서 교사에게로 옮겨 가는 것을 막는 데 있었다. 그는 추종자들이 왕국의 복음과 경쟁하는, 그에 관한 종교를 만들려는 유혹을 받으리라는 것을 아주 일찍 알아차렸다. 같은 동기로 그는 시기마다 다른 칭호로 알려지도록 허용했고, 사람들의 마음을 부당하게 이용하기를 거부했다. 그는 영적 실체에 심정이 반응하지 않는 한 사람들이 자신을 믿기를 원하지 않았다.</p></div>
+  <div class="panel" id="s3-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>다마스커스 상인의 제안은 무엇이었으며, 본문은 그것을 어떻게 평가합니까?</span></button><div class="answer">상인은 다마스커스에 알렉산드리아를 능가하는 종교 철학 학교를 세우는 데 비상한 액수를 내겠다고 했고, 예수에게 그 책임자가 되기 위한 준비로 세계 교육 중심지를 순회하자고 제안했습니다. 본문은 이것을 예수가 순전히 인간적인 생애에서 직면한 가장 큰 유혹 중 하나로 평가합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수는 왜 이 영예로운 제안을 거절했습니까?</span></button><div class="answer">그는 지상에서의 자신의 사명이 학문 기관의 지원을 받아서는 안 되며, 아무리 선한 의도라도 사람들의 협의회의 지시를 받을 의무를 져서는 안 된다는 것을 알았습니다. 또한 그는 이런 인간적 업적이 쌓여 사람들의 관심이 그의 가르침에서 멀어지는 것을 원하지 않았습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>예수가 생애의 에피소드를 분리하고 여러 칭호로 알려지도록 허용한 목적은 무엇입니까?</span></button><div class="answer">후대 사람들이 그가 살고 가르친 진리에 순종하는 대신 교사를 존숭하게 만들 화려한 생애가 쌓이는 것을 막으려는 것이었습니다. 그는 추종자들이 복음과 경쟁하는, 그에 관한 종교를 만들려는 유혹을 받으리라는 것을 알았고, 사람들이 부당한 영향력이 아니라 영적 실체에 대한 심정의 반응으로 믿기를 원했습니다.</div></div></div>
+  <div class="panel" id="s3-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">128:4.1</div><div class="qtext">이 해의 마지막 넉 달 동안 예수는 예루살렘으로 가던 중 필라델피아에서 처음 만난 한 상인의 손님으로 다마스커스에서 지냈다. 이 상인의 대표가 나사렛을 지날 때 예수를 찾아와 다마스커스까지 안내해 주었다.</div></div><div class="quote"><div class="ref">128:4.1</div><div class="qtext">그리고 그는 예수에게 이 새로운 사업의 책임자가 되기 위한 준비로 전 세계 교육 중심지를 순회하는 긴 여행을 즉시 시작하자고 제안했다. 이것은 예수가 순전히 인간적인 생애를 사는 과정에서 직면한 가장 큰 유혹 중 하나였다.</div></div><div class="quote"><div class="ref">128:4.2</div><div class="qtext">이 상인은 새로 계획된 이 학교를 지원하기로 동의한 열두 명의 상인과 은행가들을 예수 앞에 데려왔다. 예수는 제안된 학교에 깊은 관심을 나타냈고, 그들이 학교 조직을 계획하는 데 도움을 주었지만, 명시되지 않은 자신의 다른, 그러나 앞선 의무 때문에 그토록 과시적인 사업의 지휘를 받아들이지 못할까 봐 항상 두려움을 표명했다.</div></div><div class="quote"><div class="ref">128:4.2</div><div class="qtext">그는 지상에서의 자신의 사명이 학문 기관의 지원을 받아서는 안 된다는 것을 잘 알고 있었고, 아무리 선한 의도가 있다 해도 “사람들의 협의회”의 지시를 받을 의무를 조금도 져서는 안 된다는 것을 알았다.</div></div><div class="quote"><div class="ref">128:4.3</div><div class="qtext">예루살렘 종교 지도자들에게, 심지어 자신의 지도력을 입증한 후에도 거부당한 예수는 다마스커스의 사업가들과 은행가들로부터 뛰어난 교사로 인정받고 칭송받았는데, 이 모든 것은 그가 나사렛의 무명 목수였을 때였다.</div></div><div class="quote"><div class="ref">128:4.4</div><div class="qtext">그는 가족들에게 이 제안에 대해 말하지 않았고, 그해 말에는 다마스커스 친구들의 아첨하는 제안에 전혀 유혹을 받지 않은 것처럼 나사렛으로 돌아가 일상 업무를 처리하고 있었다.</div></div><div class="quote"><div class="ref">128:4.5</div><div class="qtext">예수는 아주 영리하게, 또 의도적으로 자신의 생애의 여러 에피소드를 분리하여 세상 사람들이 볼 때 그것들이 한 개인의 행적으로 연관되지 않도록 했다.</div></div><div class="quote"><div class="ref">128:4.6</div><div class="qtext">예수가 지상 체험의 특정한 특징들을 분리하려고 할 때 염두에 두었던 한 가지 목적은, 후대 사람들이 그가 살아 내고 가르친 진리에 순종하는 대신에 그 교사를 존숭하게 만들 만한 다재다능하고 화려한 생애가 쌓이는 것을 막는 것이었다.</div></div><div class="quote"><div class="ref">128:4.6</div><div class="qtext">예수는 자신의 가르침으로부터 사람들의 관심을 빼앗아 갈 만한 그런 인간적 업적의 기록을 쌓고 싶지 않았다. 그는 아주 일찍이, 그를 따르는 이들이 자신이 세상에 선포하려는 왕국의 복음과 경쟁자가 될 수 있는, 그에 관한 종교를 만들려는 유혹을 받으리라는 것을 알아차렸다. 따라서 그는 자신의 가르침을 선포하는 대신에 교사를 높이려는 이 자연스러운 인간 경향에 이바지하게 될 만하다고 생각되는 모든 것을 그의 파란 많은 생애 동안 일관되게 억누르려고 노력했다.</div></div><div class="quote"><div class="ref">128:4.7</div><div class="qtext">이 같은 동기는 또한 그가 지상에서의 다양한 삶의 여러 시기 동안 다양한 칭호로 자신이 알려지도록 허용한 이유도 설명해 준다. 다시 말하지만, 그는 가족이나 다른 사람들에게 정직한 신념에 반하여 그를 믿게 하는 부당한 영향력을 행사하고 싶지 않았다. 그는 항상 인간의 마음을 부당하거나 불공정하게 이용하는 것을 거부했다. 그는 자신의 가르침에 계시된 영적 실체에 심정이 반응하지 않는 한 사람들이 자신을 믿기를 원하지 않았다.</div></div><div class="quote"><div class="ref">128:4.9</div><div class="qtext">세월이 흐르면서 이 사람이 이 땅에서 하나님의 아들이라는 사실을 깨닫는 것이 더욱 어려워졌다. 그는 그 영역의 한 개인처럼, 그저 사람 가운데 한 사람처럼 보였다. 그리고 하늘에 계신 아버지께서 바로 이런 방식으로 증여가 펼쳐지도록 정하셨다.</div></div></div></div>
+</section>
+<section class="part" id="s4" style="--c:var(--gold)">
+  <div class="head"><span class="num">4</span>
+    <div><h2>알렉산드리아의 초청과 유다의 체포</h2><p class="sub">“나의 때가 아직 이르지 않았다”</p></div></div>
+  <p class="summary">스물넷째 해는 예수가 가족 책임에서 비교적 자유로워진 첫해였다. 그는 가이사랴에서 알렉산드리아의 저명한 유대인 다섯 명을 만나 그 도시의 종교 교사가 되어 달라는 간청을 받았지만, 나의 때가 아직 이르지 않았다며 거절하고 그들이 준 지갑도 받지 않았다. 스물다섯째 해에는 막냇동생 유다가 예루살렘에서 로마 경비병에게 분노를 터뜨렸다가 체포되었고, 예수는 감옥에 함께 머문 뒤 군 재판관 앞에서 신중하게 변호하여 그를 풀려나게 했다. 이것은 그가 가족과 함께한 마지막 유월절이었다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s4-more"><p>알렉산드리아의 대변인들은 그 도시가 전 세계 유대 문화의 본부가 될 운명이라고 설명했고, 팔레스타인의 봉기는 국가적 자살이 될 것이며 예루살렘이 파괴되고 사원이 헐려 돌 하나도 남지 않으리라고 경고했다. 예수는 그들의 말을 다 듣고 신뢰에 감사했지만 초청을 거절했고, 시간과 비용에 대한 보답으로 준 지갑도 요셉의 집은 적선을 받은 적이 없다며 돌려주었다. 훗날 가버나움의 배 만드는 사람에 대한 소문을 들었을 때, 그가 바로 그 초대를 거절한 갈릴리 사람이라고 짐작한 이는 거의 없었다. 그 뒤 나사렛에서 보낸 여섯 달은 그의 생애에서 가장 사건이 없는 시간이었고, 그는 하늘에 계신 아버지와 깊이 친교하며 인간 마음을 통달하는 데 큰 진전을 이루었다. 이해 12월 야고보는 에스타와 결혼하고 싶다고 말했고, 예수는 요셉을 가장으로 훈련시킨다는 조건으로 이 년 뒤의 결혼을 허락했다. 스물다섯째 해에 가족 재정은 가장 좋은 상태였고, 예수는 유다의 첫 사원 방문에 동행했다. 유다는 로마 경비병이 유대인 소녀에게 부적절한 말을 하자 분노를 표현했고, 억눌린 반로마 감정을 토로하여 군사 감옥으로 끌려갔다. 거룩한 집회 때문에 심리가 미뤄졌고, 예수도 함께 감옥에 머물렀다. 그는 동생이 어리다는 점을 들어 양해를 구하고 신중하게 진술하여 사건을 잘 처리했다. 유다는 이 체험 내내 형이 보여 준 인내와 관용을 결코 잊지 않았고, 이것이 예수가 가족과 함께 참석한 마지막 유월절이 되었다.</p></div>
+  <div class="panel" id="s4-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>알렉산드리아의 유대인들은 어떤 논리로 예수를 설득하려 했습니까?</span></button><div class="answer">그들은 알렉산드리아가 전 세계 유대 문화의 본부가 될 운명이며 유대인 일의 헬라적 경향이 바빌로니아 학파를 앞질렀다고 설명했습니다. 또 팔레스타인의 봉기는 국가적 자살과 같아서 로마가 반란을 분쇄하고 예루살렘과 사원을 파괴할 것이라고 경고했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수가 지갑을 거절하며 한 말은 그의 가정에 대해 무엇을 보여 줍니까?</span></button><div class="answer">그는 요셉의 집은 적선을 받은 적이 없으며, 자신의 팔이 튼튼하고 형제들이 노동할 수 있는 한 남의 양식을 먹을 수 없다고 말했습니다. 이는 스스로 일하여 가족을 부양한다는 자립의 원칙과, 영예나 보상에 대한 그의 무관심을 함께 보여 줍니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>유다의 체포 사건에서 예수는 어떻게 행동했습니까?</span></button><div class="answer">예수는 유다가 즉각 심리를 받거나 석방되도록 애썼으나 실패하자 감옥에서 그와 함께 머물렀습니다. 그 뒤 군 재판관 앞에서 동생이 어리다는 점을 들어 양해를 구하고 사건의 도발적 성격을 신중하게 설명하여 잘 처리했습니다. 그는 가족에게 이 일을 말하지 않고, 몇 주 뒤 유다와 긴 대화를 나누었습니다.</div></div></div>
+  <div class="panel" id="s4-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">128:5.1</div><div class="qtext">이 해는 예수가 가족 책임에서 비교적 자유로워진 첫해였다. 야고보는 상담과 재정 분야에서 예수의 도움을 받아 가정을 매우 성공적으로 운영했다.</div></div><div class="quote"><div class="ref">128:5.2</div><div class="qtext">이 회의는 6월 중순으로 예정되어 있었고, 예수는 가이사랴로 가서 알렉산드리아의 저명한 유대인 다섯 명을 만났는데, 그들은 예수에게 종교 교사로 그 도시에 자리 잡아 달라고 간청하면서 우선 유인책으로 그들의 주요 회당에서 카잔의 조수 직책을 제안했다.</div></div><div class="quote"><div class="ref">128:5.4</div><div class="qtext">예수는 그들이 하는 말을 다 들었고 그들의 신뢰에 감사하며, 알렉산드리아로 가기를 거절하면서 요지로 이렇게 말했다.</div></div><div class="quote"><div class="ref">128:5.4</div><div class="qtext">그러나 그는 그 돈 역시 거절하며 이렇게 말했다. “요셉의 집은 적선을 받은 적이 없으며, 내 팔이 튼튼하고 형제들이 노동할 수 있는 한 우리는 남의 양식을 먹을 수 없다.”</div></div><div class="quote"><div class="ref">128:5.6</div><div class="qtext">이 해의 남은 기간은 그의 온 생애에서 별다른 사건이 가장 없는 여섯 달이었다. 그는 해결해야 할 문제와 극복해야 할 어려움의 일상적인 프로그램에서 일시적인 휴식을 즐겼다. 그는 하늘에 계신 아버지와 깊이 친교했고 자신의 인간 마음을 통달하는 데 엄청난 진전을 이루었다.</div></div><div class="quote"><div class="ref">128:6.2</div><div class="qtext">예수는 아담 시대 이후 지상에 나타난 가장 건장하고 세련된 남성의 표본 중 하나였다.</div></div><div class="quote"><div class="ref">128:6.4</div><div class="qtext">이미 나사렛에서 유다는 성급한 성향과 강한 애국심 때문에 여러 번 곤경에 처한 적이 있었다.</div></div><div class="quote"><div class="ref">128:6.6</div><div class="qtext">따라서 유다는 체포된 뒤 이틀째 되는 날 아침까지 갇혀 있었고, 예수도 그와 함께 감옥에 머물렀다. 그들은 율법의 아들들을 이스라엘의 완전한 시민으로 받아들이는 의식 때 사원에 참석하지 못했다. 유다는 몇 년 동안 이 공식 의식을 거치지 않았고, 다음에 유월절에 예루살렘에 가서 자신이 소속되어 매우 활발히 활동했던 애국 단체인 열심당을 위한 선전 활동을 할 때에야 이 의식을 거쳤다.</div></div><div class="quote"><div class="ref">128:6.7</div><div class="qtext">감옥에서 둘째 날을 보낸 다음 날 아침, 예수는 유다를 대신하여 군 재판관 앞에 출두했다.</div></div><div class="quote"><div class="ref">128:6.8</div><div class="qtext">그는 이 힘든 체험 내내 그의 형제-아버지가 보여준 인내와 관용을 결코 잊지 않았다.</div></div><div class="quote"><div class="ref">128:6.9</div><div class="qtext">이것은 예수가 자신의 가족 구성원과 함께 참석한 마지막 유월절이었다. 사람의 아들은 점점 더 자신의 혈육과의 친밀한 교제에서 멀어지게 되었다.</div></div></div></div>
+</section>
+<section class="part" id="s5" style="--c:var(--coral)">
+  <div class="head"><span class="num">5</span>
+    <div><h2>가장에서 물러남과 가족과의 작별</h2><p class="sub">가정에서 분리된 성인 생활의 둘째 단계</p></div></div>
+  <p class="summary">스물여섯째 해에 예수는 자신에게 광범위한 잠재적 권능이 있음을 강하게 자각했지만, 그것을 사람의 아들로서 쓰지 않겠다고 확신했다. 11월 야고보와 에스타, 미리암과 야곱의 이중 결혼식 다음 날, 그는 야고보에게 수리 작업장을 넘기고 공식적으로 가장에서 물러나는 비밀 계약을 맺었다. 이듬해 1월 그는 격식 없이 가족과 작별했고, 다시는 그 가정의 정식 구성원이 되지 않았다. 본문은 가족을 깊이 사랑했던 그에게 이 이별이 쉽지 않았다고 기술한다. 가족은 사 년 넘게 이 이별을 예감하고 있었다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s5-more"><p>이 해에 예수는 아버지와의 관계에 대해 많이 생각했지만 거의 말하지 않았고, 그 결론은 언덕 위의 기도에서 한 번 표현되었다. 자신이 누구이든, 어떤 권능을 행사하든 행사하지 않든, 항상 파라다이스 아버지의 뜻에 복종해 왔고 앞으로도 그러리라는 것이었다. 유다는 일에 자리 잡지 못해 야고보와 갈등을 빚었고, 야고보와 요셉은 그를 내쫓자고 했지만 예수는 인내하며 삶에서 설득력을 가지라고 조언하여 가족의 분열을 막았다. 그는 유다를 막달라의 친척 어부에게 맡겼고, 유다는 그때부터 꾸준히 일했다. 마리아는 예수가 떠날 준비를 하고 있음을 감지했지만 그를 헤아릴 수 없었고, 그가 미래에 대해 깊이 침묵하는 동안 큰 불확실성 속에서 고통받았다. 본문은 이 해에도 예수의 주요 사명이 창조체 체험의 획득, 곧 네바돈의 주권 성취였음을 다시 강조한다. 이중 결혼식 다음 날 예수는 야고보를 아버지 집의 머리와 보호자로 세우고, 야고보가 가족의 모든 재정적 책임을 맡는다는 비밀 계약서에 함께 서명했다. 그러면서도 자신의 때가 올 때까지 매달 무언가를 보내겠다고 약속했다. 129편은 그가 세례를 받을 때까지 가족 재정에 기여했고 형제자매의 영적 안녕에 깊은 관심을 기울였다고 기록한다. 가족은 사 년이 넘는 시간 동안 그가 이별을 계획하고 있음을 알아차렸고, 이 점진적인 준비 덕분에 이별의 슬픔이 겨우 누그러졌다. 서기 21년 1월 비 오는 일요일 아침, 그는 갈릴리 바다 주변 도시들을 방문한다고만 설명하고 길을 떠났다.</p></div>
+  <div class="panel" id="s5-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>스물여섯째 해에 예수가 잠재적 권능에 대해 내린 결론은 무엇이었습니까?</span></button><div class="answer">그는 자신이 광범위한 잠재적 권능을 지니고 있음을 강하게 자각했지만, 적어도 자신의 때가 올 때까지 그것이 사람의 아들로서 자신의 인격에 의해 사용되어서는 안 된다고 확신했습니다. 그리고 언덕 위의 기도에서 어떤 권능을 행사하든 하지 않든 항상 파라다이스 아버지의 뜻에 복종하겠다고 표현했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>이중 결혼식 다음 날 예수와 야고보가 맺은 계약의 내용은 무엇입니까?</span></button><div class="answer">예수는 야고보에게 수리 작업장의 소유권 전부를 넘기고 공식적으로 요셉의 집의 가장에서 물러났습니다. 그 대가로 야고보가 앞으로 가족의 모든 재정적 책임을 맡는다는 비밀 계약서에 두 사람이 서명했습니다. 그래도 예수는 자신의 때가 올 때까지 매달 무언가를 보내 필요에 따라 쓰게 하겠다고 약속했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 예수가 가족을 떠나는 일이 쉽지 않았던 이유를 어떻게 설명합니까?</span></button><div class="answer">예수는 자기 사람들과 가족을 사랑했고, 이 자연스러운 애정은 가족에 대한 그의 특별한 헌신으로 크게 강화되었습니다. 본문은 동료들에게 자신을 더 온전히 바칠수록 그들을 더 사랑하게 되며, 예수가 가족에게 자신을 온전히 바쳤기 때문에 크고 열렬한 애정으로 그들을 사랑했다고 설명합니다.</div></div></div>
+  <div class="panel" id="s5-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">128:7.1</div><div class="qtext">이 해가 시작되면서 나사렛 예수는 자신이 광범위한 잠재적 권능을 지니고 있다는 사실을 강하게 자각하게 되었다. 그러나 그는 이 권능이 적어도 자신의 때가 올 때까지는 사람의 아들로서 자신의 인격에 의해 사용되어서는 안 된다는 것을 충분히 확신했다.</div></div><div class="quote"><div class="ref">128:7.2</div><div class="qtext">이때 예수는 자신과 하늘에 계신 아버지와의 관계에 대해 많이 생각했지만 거의 말하지 않았다. 그리고 이 모든 생각의 결론은 언덕 위에서의 기도에서 한 번 표현되었는데, 그때 그는 이렇게 말했다.</div></div><div class="quote"><div class="ref">128:7.4</div><div class="qtext">예수는 평화의 사람이었으며, 유다의 호전적인 행각과 수많은 애국적 분출로 인해 이따금 당혹스러웠다. 야고보와 요셉은 유다를 내쫓는 데 찬성했지만 예수는 동의하지 않았다.</div></div><div class="quote"><div class="ref">128:7.5</div><div class="qtext">예수는 가족을 자신의 인격에 대한 즉각적인 의존으로부터 떼어놓는 어려운 일을 거의 끝마쳤다. 그는 이 나사렛 집을 떠나 인간을 위한 자신의 실제 사역의 보다 적극적인 서막을 시작할 날을 재빨리 준비하고 있었다.</div></div><div class="quote"><div class="ref">128:7.6</div><div class="qtext">일곱째 증여에서 예수의 주요 사명은 창조체 체험의 획득, 즉 네바돈의 주권을 성취하는 것이었다는 사실을 결코 잊어서는 안 된다. 그리고 바로 이 체험을 모으는 과정에서 그는 유란시아와 그의 지역 우주 전체에 파라다이스 아버지의 최상의 계시를 행했다.</div></div><div class="quote"><div class="ref">128:7.13</div><div class="qtext">이 이중 결혼식 다음 날 예수는 야고보와 중요한 회의를 가졌다. 그는 야고보에게 비밀리에 집을 떠날 준비를 하고 있다고 말했다. 그리고 야고보에게 수리 작업장의 소유권 전부를 넘겨주고, 공식적이고 엄숙하게 요셉의 집의 가장에서 물러났으며, 가장 감동적으로 동생 야고보를 “내 아버지의 집의 머리와 보호자”로 세웠다.</div></div><div class="quote"><div class="ref">128:7.14</div><div class="qtext">이렇게 예수는 아버지의 일에 공개적으로 나서기 전에 성인 생활의 둘째, 곧 가정에서 분리된 단계에 들어갈 준비를 했다.</div></div><div class="quote"><div class="ref">129:0.1</div><div class="qtext">예수는 나사렛 가족의 가정사 관리와 가족 개개인에 대한 직접적인 지휘로부터 완전히 그리고 마침내 자신을 분리했다. 그는 세례를 받을 때까지 계속 가족 재정에 기여했고, 모든 형제자매의 영적 안녕에 인격적으로 깊은 관심을 기울였다. 그리고 그는 미망인이 된 어머니의 위로와 행복을 위해 인간적으로 가능한 모든 것을 할 준비가 항상 되어 있었다.</div></div><div class="quote"><div class="ref">129:0.2</div><div class="qtext">사람의 아들은 이제 나사렛 가정에서 영구히 떠나기 위해 모든 준비를 다 했지만, 그에게는 쉽지 않은 일이었다. 예수는 당연히 자기 사람들을 사랑했고, 가족을 사랑했으며, 이 자연스러운 애정은 가족에 대한 그의 특별한 헌신으로 인해 엄청나게 강화되었다. 우리는 동료들에게 자신을 더 온전히 바칠수록 그들을 더 사랑하게 된다. 예수는 가족에게 자신을 온전히 바쳤기 때문에 크고 열렬한 애정으로 그들을 사랑했다.</div></div><div class="quote"><div class="ref">129:0.3</div><div class="qtext">모든 가족은 예수가 그들을 떠날 준비를 하고 있다는 사실을 서서히 깨달았다. 예상되는 이별의 슬픔은 그가 떠날 것이라는 발표에 대비하여 가족들을 준비시키는 이 점진적인 방법으로 겨우 누그러졌다. 사 년이 넘는 시간 동안 그들은 예수가 결국에 있을 이별을 계획하고 있다는 것을 알아차렸다.</div></div><div class="quote"><div class="ref">129:1.1</div><div class="qtext">서기 21년 1월, 비 오는 일요일 아침, 예수는 티베리아로 건너가서 갈릴리 바다 주변의 다른 도시들을 방문한다고만 설명한 채 격식을 차리지 않고 가족과 작별했다. 그렇게 예수는 가족을 떠났고 다시는 그 가정의 정식 구성원이 되지 않았다.</div></div></div></div>
+</section>
+<section class="part" id="s6" style="--c:var(--green)">
+  <div class="head"><span class="num">6</span>
+    <div><h2>가버나움의 배 만드는 사람</h2><p class="sub">숙련된 장인으로 산 정착된 생애의 마지막 해</p></div></div>
+  <p class="summary">예수는 가버나움에서 아버지의 친구 세베데와 함께 일 년 조금 넘게 배를 만들었다. 두 사람은 판자를 찌는 개선된 방법으로 더 안전한 새 형태의 배를 만들었고, 예수는 갈릴리 어부들에게 새 배의 설계자로 알려졌다. 그는 가버나움의 숙련된 장인으로 등록하여 생애 끝까지 그곳 거주자로 알려졌으며, 회당에서 공부하고 젊은이들과 사귀며 세베데 가족과 대화했다. 떠나기 전 그는 가족의 부양을 요한에게 맡겼고, 요한은 그의 돈으로 집을 사서 신탁했다. 이 해는 그의 정착된 생애의 마지막 해였다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s6-more"><p>세베데의 아내 살로메는 전 대사제 안나스의 친척이었고, 예수를 자기 아들들처럼 사랑했다. 예수는 야고보, 요한, 다윗과 자주 고기를 잡으러 나갔고, 그들은 그가 숙련된 어부라는 것을 알게 되었다. 그는 오랫동안 아버지 없이 혼자 일해 왔기에 아버지-동업자와 함께 일하는 이 기간을 매우 즐겼다. 그는 가버나움의 대상 정거장을 자주 찾아 사람들이 어떻게 사는지 관찰했고, 로마 지휘관이 지어 준 새 회당에서 예식을 집전했다. 그는 회당 도서 궤의 새 책으로 일주일에 적어도 닷새 저녁을 공부했고, 하루는 나이 든 사람들과, 하루는 젊은이들과 보냈다. 젊은이들이 그의 앞에서 편안했던 비결은 그들이 하는 일에 늘 관심을 두고 요청받지 않으면 거의 조언하지 않은 데 있었다. 저녁 식사 뒤의 질의응답 모임에서 그는 정치, 사회학, 과학, 철학에 관해 자유롭게 말했지만, 인간과 하나님의 관계를 말할 때만 권위적인 완결성을 가지고 말했다. 그가 처음으로 주님이라 불린 것은 세베데의 일꾼들 사이에서였다. 이 해에 그는 인간 마음의 상승적 숙달에서 큰 진전을 이루었고 조절자와 새로운 수준의 의식적 접촉에 도달했다. 서기 22년 3월 가버나움을 떠나기 전, 그는 요한에게 가족에게 매달 돈을 보내는 일을 맡겼다. 요한과 세베데는 그 돈으로 저당 잡힌 작은 집을 사서 예수를 위해 소유권을 신탁했고, 예수는 그 집의 주인이 되었지만 그 사실을 듣지 못했다. 계약을 몰랐던 나사렛 가족은 도움 없이 지낼 때가 왔다고 믿었고, 야고보가 전적인 책임을 맡았다.</p></div>
+  <div class="panel" id="s6-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수와 세베데가 함께 만든 배는 어떤 점에서 새로웠습니까?</span></button><div class="answer">두 사람은 뛰어난 기법과 판자를 찌는 크게 개선된 방법으로 옛 형태보다 호수를 항해하기에 훨씬 더 안전한 새 형태의 배를 만들었습니다. 주문이 밀려들어 오 년도 되지 않아 세베데의 작업장이 호수의 거의 모든 배를 만들었고, 예수는 갈릴리 어부들에게 새 배의 설계자로 알려졌습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>가버나움에서 예수가 젊은이들과 잘 어울릴 수 있었던 비결은 무엇입니까?</span></button><div class="answer">본문은 두 가지 사실을 듭니다. 그는 그들이 하는 일에 항상 관심이 있었고, 그들이 요청하지 않는 한 조언을 거의 제공하지 않았습니다. 그의 인격에는 늘 젊은이들을 매료시키는 은혜롭고 고무적인 무언가가 있었고, 그는 그들이 자기 앞에서 편안하게 느끼게 해 주었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>요한은 예수에게서 맡은 가족 부양의 일을 어떻게 처리했습니까?</span></button><div class="answer">요한은 맡겨진 돈이 매우 크다는 것을 알고 아버지 세베데와 의논하여, 그 돈을 부동산에 투자하고 그 수입으로 가족을 돕기로 했습니다. 그는 예수의 돈으로 저당 잡힌 가버나움의 작은 집을 사서 소유권을 신탁했고, 집세와 이후의 돈으로 저당을 갚았습니다. 예수는 그 집의 주인이 되었지만 그 사실을 듣지 못했습니다.</div></div></div>
+  <div class="panel" id="s6-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">129:1.2</div><div class="qtext">그는 곧 갈릴리의 수도로서 셉포리스의 뒤를 이을 새로운 도시인 티베리아에서 한 주를 보냈으나, 별다른 흥미를 느끼지 못하고 막달라와 벳세다를 거쳐 가버나움으로 가서 아버지의 친구 세베데를 방문하기 위해 들렀다. 세베데의 아들들은 어부였고, 그 자신은 배를 만드는 사람이었다.</div></div><div class="quote"><div class="ref">129:1.3</div><div class="qtext">예수는 세베데와 일 년 조금 넘게 일을 했고, 그 시간 동안 새로운 형태의 배를 창안했으며 배 만드는 완전히 새로운 방법을 확립했다. 예수와 세베데는 뛰어난 기법과 판자를 찌는 크게 개선된 방법을 통해 매우 뛰어난 형태의 배, 곧 옛 형태보다 호수를 항해하기에 훨씬 더 안전한 배를 만들기 시작했다. 몇 년 동안 세베데에게는 이 새 형태의 배를 만드는 일감이 그의 작은 사업체가 감당할 수 있는 것보다 더 많이 밀려들었고, 오 년도 채 되지 않아 가버나움에 있는 세베데의 작업장에서 호수에 있는 거의 모든 배를 만들었다. 예수는 갈릴리 어부들에게 새 배의 설계자로 잘 알려지게 되었다.</div></div><div class="quote"><div class="ref">129:1.4</div><div class="qtext">예수는 가버나움에 머무는 일 년 남짓한 기간 동안 세베데의 집에서 살았다. 그는 오랫동안 세상에서 혼자, 즉 아버지 없이 일해 왔기에 아버지-동업자와 함께 일하는 이 기간을 매우 즐겼다.</div></div><div class="quote"><div class="ref">129:1.8</div><div class="qtext">세금 납부와 관련하여 예수는 자신을 “가버나움의 숙련된 장인”으로 등록했다. 이날부터 지상 생애가 끝날 때까지 그는 가버나움의 거주자로 알려졌다.</div></div><div class="quote"><div class="ref">129:1.9</div><div class="qtext">예수의 인격에는 항상 젊은이들을 매료시키는 은혜롭고 고무적인 무언가가 있었다. 그는 항상 젊은이들이 그의 앞에서 편안하게 느끼게 해주었다. 아마도 그들과 어울릴 수 있었던 큰 비결은 그들이 하는 일에 항상 관심이 있었고, 그들이 요청하지 않는 한 조언을 거의 제공하지 않았다는 두 가지 사실에 있었을 것이다.</div></div><div class="quote"><div class="ref">129:1.10</div><div class="qtext">이 작은 모임에서 예수는 그들이 이해할 수 있을 만큼 다양하고 수준 높은 가르침을 주었다. 그는 그들과 아주 자유롭게 이야기하면서 정치, 사회학, 과학, 철학에 관한 자신의 생각과 이상을 표현했지만, 종교, 즉 인간과 하나님의 관계에 관해 이야기할 때를 제외하고는 결코 권위적인 완결성을 가지고 말하려고 하지 않았다.</div></div><div class="quote"><div class="ref">129:1.11</div><div class="qtext">그리고 예수가 처음으로 “주님”이라 불린 것은 바로 이 일꾼들 사이에서였다. 그들은 모두 예수를 사랑했다.</div></div><div class="quote"><div class="ref">129:1.14</div><div class="qtext">이 해에 예수는 인간 마음의 상승적 숙달에서 큰 진전을 이루었고, 내주하는 생각 조절자와 새롭고 높은 수준의 의식적 접촉에 도달했다.</div></div><div class="quote"><div class="ref">129:1.15</div><div class="qtext">이 해가 그의 정착된 생애의 마지막 해였다. 예수는 다시는 한 장소나 한 가지 일로 일 년을 통째로 보낸 적이 없다.</div></div><div class="quote"><div class="ref">129:2.4</div><div class="qtext">이렇게 해서 예수는 가버나움에 있는 한 집의 주인이 되었지만, 그는 그 사실을 듣지 못했다.</div></div><div class="quote"><div class="ref">129:2.5</div><div class="qtext">나사렛의 가족들은 예수가 가버나움을 떠났다는 소식을 들었을 때, 요한과 맺은 이 재정적 계약에 대해 알지 못한 채 예수로부터 더 이상의 도움 없이 지내야 할 때가 왔다고 믿었다. 야고보는 예수와의 계약을 기억하고 형제들의 도움을 받아 즉시 가족을 돌보는 일에 전적인 책임을 맡았다.</div></div></div></div>
+</section>
+<section class="part" id="s7" style="--c:var(--sky)">
+  <div class="head"><span class="num">7</span>
+    <div><h2>지중해 여행과 인간 예수</h2><p class="sub">사람들을 알고, 필사자의 삶을 마치다</p></div></div>
+  <p class="summary">예루살렘에서 예수는 인도에서 온 부유한 여행자를 만나 통역이자 그 아들의 가정교사로 지중해 세계를 여행했다. 여행의 진정한 목적은 사람들을 아는 것이었고, 그는 온갖 종류의 사람을 만나고 사랑했다. 이 여행을 통해 그는 그 시대 민족들과의 교육적 접촉 훈련을 사실상 마쳤고, 자신이 우주 아버지의 창조자 아들임을 인간적 확신으로 알게 되었다. 스물아홉째 해가 끝날 무렵 그는 필사자에게 요구되는 삶을 사실상 마쳤다. 그의 삶은 우주 아버지로부터 완전하고 무조건적인 수용을 받았다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-quo">유란시아서 인용 13개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s7-more"><p>예루살렘에서 예수는 두 달 가까이 사원 토론을 듣고 랍비들의 학교를 살폈으며, 안나스와 함께 여러 학원을 방문했지만 공개적으로는 한 번도 질문하지 않았다. 인도 출신 여행자는 그가 가족 때문에 망설이자 일 년 치 임금을 선불하겠다고 제안했고, 예수는 그 돈을 요한에게 넘긴 뒤 여행을 떠났다. 그는 이 여행을 세베데에게만 털어놓았고, 여행 중에는 다마스커스의 서기관이나 유대인 가정교사로 알려졌다. 가족은 그가 알렉산드리아에 있다고 믿었고, 그는 돌아온 뒤에도 그 생각을 바꾸려 하지 않았다. 본문은 그의 겉보기에 이상한 행동들을 이해하려면 증여의 동기를 명심해야 한다고 말한다. 그는 지나치게 매력적인 생애를 쌓지 않으려 했고, 유란시아에서의 삶을 그의 우주 전체를 위해 살았다. 여행 중 조절자는 그가 네바돈에 오기 전 파라다이스에서 아버지와 함께했던 체험의 기억을 조금씩 불러왔고, 그 마지막 기억인 임마누엘과의 고별 회의는 세례 날 그의 의식에서 분명해졌다. 천상 지성들에게 이 여행은 그의 지상 체험 가운데 가장 매혹적인 것이었다. 그는 최고의 기쁨에서 깊은 슬픔까지 인간 감정을 체험했고, 유아기에서 죽음에 이르는 인간의 삶과 인간과 조절자의 화해라는 높은 단계를 살았다. 그의 삶은 동시대인들의 승인을 받지는 못했지만 우주 아버지로부터 완전하고 무조건적인 수용을 받았다. 본문은 그가 모방할 세부적 본보기가 아니라, 같은 방식과 같은 수단으로 우리의 삶을 살도록 하는 새롭고 살아 있는 길이라고 기술한다.</p></div>
+  <div class="panel" id="s7-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수는 어떤 조건으로 인도에서 온 여행자와 함께 떠났으며, 그 사실을 누가 알았습니까?</span></button><div class="answer">여행자는 통역과 아들의 가정교사를 구했고, 예수가 가족을 이유로 망설이자 일 년 치 임금을 선불하여 가족을 궁핍에서 보호하게 해 주겠다고 제안했습니다. 예수는 그 돈을 요한에게 맡기고 떠났으며, 이 여행을 세베데에게만 털어놓았습니다. 가족과 사도들은 끝내 이 여행을 알지 못했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>지중해 여행은 예수의 인간 체험에서 무엇을 완성했습니까?</span></button><div class="answer">여행의 진정한 목적은 사람들을 아는 것이었고, 그는 부유한 자와 가난한 자, 교육받은 자와 못 받은 자, 도덕적인 자와 부도덕한 자 등 온갖 사람을 만나고 사랑했습니다. 이로써 그 시대 민족들과의 교육적 접촉 훈련을 사실상 완료했고, 인간이 어떻게 살고 실존을 이루어 내는지를 거의 다 배웠습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 예수의 삶이 우리에게 어떤 의미의 본보기라고 말합니까?</span></button><div class="answer">그는 모든 인간이 모방할 완벽하고 세부적인 본보기가 되려고 산 것이 아닙니다. 그가 자기 시대에 있는 그대로의 자기로서 필사자의 삶을 살았듯이, 우리도 우리 시대에 있는 그대로의 우리로서 그와 같은 방식과 같은 수단으로 삶을 살도록 본보기를 세웠습니다. 그래서 그는 사람에서 하나님으로 가는 새롭고 살아 있는 길입니다.</div></div></div>
+  <div class="panel" id="s7-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">129:2.7</div><div class="qtext">예수는 이 학교들을 꼼꼼히 살피고 그들의 가르치는 방법을 주의 깊게 관찰했지만, 공개적인 자리에서는 단 한 번도 질문하지 않았다.</div></div><div class="quote"><div class="ref">129:2.9</div><div class="qtext">예수는 그에게 자신의 가족에 대해 이야기하며 거의 이 년 동안 집을 비우는 것은 공평하지 않으며, 그 기간 동안 가족이 어려움에 처할 수도 있다고 말했다. 그러자 동양에서 온 이 여행자는 예수에게 일 년 치 임금을 선불하여, 그 돈을 친구들에게 맡겨 가족을 궁핍으로부터 보호할 수 있게 해주겠다고 제안했다.</div></div><div class="quote"><div class="ref">129:3.2</div><div class="qtext">로마 세계의 이 여행 내내, 여러 가지 이유로, 예수는 다마스커스의 서기관으로 알려졌다. 그러나 귀국 여정의 고린도와 다른 기착지에서는 유대인 가정교사로 알려졌다.</div></div><div class="quote"><div class="ref">129:3.5</div><div class="qtext">그는 지나치게 매력적이고 주목을 끄는 인격적 생애를 쌓지 않으려고 일관되게 조심했다. 그는 동료 인간들에게 비범하거나 압도적인 호소를 하지 않으려 했다. 그는 동료 필사자들에게 하늘 아버지를 계시하는 일에 헌신하였으며, 동시에 같은 파라다이스 아버지의 뜻에 복종하면서 필사자 지상 생애를 사는 숭고한 과업에 봉헌되어 있었다.</div></div><div class="quote"><div class="ref">129:3.6</div><div class="qtext">이 신성한 증여의 모든 필사자 연구자들이, 그가 유란시아에서 육신화의 삶을 살면서 그것을 그의 우주 전체를 위해 살았다는 것을 기억한다면, 지상에서 예수의 삶을 이해하는 데 언제나 도움이 될 것이다.</div></div><div class="quote"><div class="ref">129:3.7</div><div class="qtext">사람의 아들은 로마 세계 여행의 기간과 체험을 통해, 그의 시대와 세대의 세계의 다양한 민족들과의 교육적 접촉 훈련을 사실상 완료했다. 나사렛으로 돌아올 무렵, 이 여행 훈련을 통해 그는 인간이 유란시아에서 어떻게 살고 실존을 이루어 내는지를 거의 다 배웠다.</div></div><div class="quote"><div class="ref">129:3.8</div><div class="qtext">지중해 지역을 돌아다닌 그의 여행의 진정한 목적은 사람들을 아는 것이었다. 그는 이 여행에서 수백 명의 사람들과 매우 가까이 접했다. 그는 부유한 자와 가난한 자, 높은 자와 낮은 자, 흑인과 백인, 교육받은 자와 못 받은 자, 교양 있는 자와 없는 자, 동물적인 자와 영적인 자, 종교적인 자와 비종교적인 자, 도덕적인 자와 부도덕한 자 등 온갖 종류의 사람들을 만나고 사랑했다.</div></div><div class="quote"><div class="ref">129:3.9</div><div class="qtext">이 지중해 여행에서 예수는 물질적이고 필사적인 마음을 숙달하는 인간적 과업에서 큰 진전을 이루었고, 그에게 내주하는 조절자는 이 동일한 인간 지성의 상승과 영적 정복에서 큰 진보를 이루었다. 이 여행이 끝날 무렵, 예수는 인간으로서 가질 수 있는 온갖 확신을 가지고 자신이 하나님의 아들, 우주 아버지의 창조자 아들임을 사실상 알았다.</div></div><div class="quote"><div class="ref">129:4.1</div><div class="qtext">지역 우주의 지켜보는 천상 지성들에게, 이 지중해 여행은 예수의 모든 지상 체험 가운데, 적어도 십자가형과 필사자로서의 죽음이라는 사건에 이르기까지 그의 온 생애 가운데 가장 매혹적인 것이었다.</div></div><div class="quote"><div class="ref">129:4.4</div><div class="qtext">사람의 아들은 최고의 기쁨에서 깊은 슬픔에 이르는 광범위한 인간 감정을 체험했다. 그는 기쁨의 아이였으며 보기 드문 훌륭한 유머의 존재였다. 마찬가지로 그는 “슬픔의 사람이며 비탄을 아는 자”였다.</div></div><div class="quote"><div class="ref">129:4.6</div><div class="qtext">비록 그가 필사 육신의 모양으로 살았던 이 완전한 삶이 동료 필사자들, 즉 지상에서 우연히 그의 동시대인이었던 사람들의 무조건적이고 보편적인 승인을 받지는 못했을지라도, 나사렛 예수가 육신을 입고 유란시아에서 살았던 삶은 우주 아버지로부터 완전하고 무조건적인 수용을 받았다. 곧 영원한 하나님을 필사 사람에게 충만히 계시하는 것과 무한한 창조자를 만족시키는 완성된 인간 인격을 제시하는 것을, 동시에 그리고 하나의 동일한 인격-삶 안에서 이루는 것으로 받아들여진 것이다.</div></div><div class="quote"><div class="ref">129:4.7</div><div class="qtext">너희는 그의 삶을 살기를 열망할 수는 없지만, 그가 살았던 것과 같은 방식으로, 그리고 같은 수단에 의해 너희의 삶을 살기로 결심할 수는 있다. 예수는 이 지역 우주의 모든 영역에 있는 모든 시대의 필사자들에게 기술적이고 세부적인 본보기는 아닐지 모르지만, 그는 우주들의 우주를 거쳐 하보나와 파라다이스에 이르기까지 초기 상승의 세계들로부터 오는 모든 파라다이스 순례자들에게 영원히 영감이자 인도자이다. 예수는 사람에서 하나님으로, 부분적인 것에서 완전한 것으로, 지상적인 것에서 천상적인 것으로, 시간에서 영원으로 가는 새롭고 살아 있는 길이다.</div></div><div class="quote"><div class="ref">129:4.8</div><div class="qtext">스물아홉째 해가 끝날 무렵, 나사렛 예수는 육신에 머무는 나그네로서 필사자들에게 요구되는 삶을 사는 것을 사실상 마쳤다. 그는 사람에게 드러날 하나님의 충만함으로 땅에 왔으며, 이제 하나님께 드러날 기회를 기다리는 사람의 완전함이 거의 되었다. 그리고 그는 서른 살이 되기 전에 이 모든 일을 행했다.</div></div></div></div>
+</section></div></main>
+
+<footer>한국 유란시아서 독자 모임 · 인용문은 유란시아서 한글 본문 그대로이며 절 번호를 함께 표기했습니다.</footer>
+
+<div class="printbar"><button type="button" id="printBtn">PDF로 출력하기</button></div>
+
+<script>
+(function(){
+  function closestEl(el, sel){
+    while(el && el.nodeType === 1){
+      if(el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var tab = closestEl(e.target, "button.tab");
+    if(tab){
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var open = panel.className.indexOf("open") === -1;
+      panel.className = open ? panel.className + " open" : panel.className.replace(/\s*open/, "");
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      var chev = tab.getElementsByClassName("chev")[0];
+      if(chev) chev.innerHTML = open ? "\u25B4" : "\u25BE";
+      return;
+    }
+    var qbtn = closestEl(e.target, ".qa-toggle");
+    if(qbtn){
+      var ans = qbtn.nextElementSibling;
+      var o = ans.className.indexOf("open") === -1;
+      ans.className = o ? ans.className + " open" : ans.className.replace(/\s*open/, "");
+      qbtn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+  });
+  var pb = document.getElementById("printBtn");
+  if(pb) pb.addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

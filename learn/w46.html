@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제46강 유란시아서의 기독론 · 유란시아서 핵심 52주 스터디</title>
+<style>
+:root{
+  --ink:#1B1B1F; --muted:#5F6270; --line:#DCDCE4; --bg:#FBFAF7; --card:#FFFFFF;
+  --indigo:#2B3A8C; --teal:#138A8A; --coral:#C0392B; --gold:#B98314; --plum:#6A3D9A; --green:#3E8E5A; --sky:#2F7FC1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+
+/* ── 머리 ── */
+header.hero{background:var(--indigo);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+  border:3px solid rgba(212,160,23,.55)}
+header.hero::before{content:"";position:absolute;right:20px;top:120px;width:96px;height:96px;border-radius:50%;background:rgba(212,160,23,.35)}
+.eyebrow{letter-spacing:.22em;font-size:12.5px;color:#C9D3F5;font-weight:700;margin:0 0 10px}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.papers{color:#A9BBF0;font-size:15px;margin:0 0 26px}
+.lead{background:rgba(255,255,255,.10);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:1.9;max-width:760px}
+
+/* ── 목차 ── */
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0}
+nav.toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus{border-color:var(--indigo);color:var(--indigo)}
+
+/* ── 절 ── */
+main{padding:34px 0 60px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 22px;
+  border-top:5px solid var(--c)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;font-size:15px;margin-right:12px;flex:none}
+.head{display:flex;align-items:flex-start}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:26px;margin:0;line-height:1.35;color:var(--c);font-weight:800}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.summary{margin:16px 0 18px;font-size:15.8px;line-height:1.95}
+
+/* ── 단추 ── */
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+button.tab{font:inherit;font-size:14px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);
+  border-radius:9px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button.tab:hover{background:var(--c);color:#fff}
+button.tab[aria-expanded="true"]{background:var(--c);color:#fff}
+button.tab .chev{font-size:11px;opacity:.8}
+.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:16px}
+.panel.open{display:block}
+
+.more p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+
+/* 질문 */
+.qa{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;background:#FCFCFE}
+.qa > .qa-toggle{width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;color:var(--ink);
+  background:none;border:0;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qa > .qa-toggle .qmark{color:var(--c);font-weight:800;flex:none}
+.qa .answer{display:none;padding:0 16px 15px 42px;font-size:15px;color:#33343C;line-height:1.9;border-top:1px solid #EFEFF4}
+.qa .answer.open{display:block;padding-top:13px}
+.qa .answer::before{content:"모범답안 ";font-weight:700;color:var(--c);font-size:13px;letter-spacing:.03em}
+
+/* 인용 */
+.quotes{counter-reset:q}
+.quote{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEEEF3;align-items:flex-start}
+.quote:last-child{border-bottom:0}
+.ref{flex:0 0 74px;width:74px;font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;padding-top:2px}
+.qtext{flex:1 1 auto}
+.qtext{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:15.3px;line-height:1.9}
+.qcount{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* 인쇄 단추 */
+.printbar{position:fixed;right:20px;bottom:20px;z-index:30}
+.printbar button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,140,.32)}
+.printbar button:hover{background:#222E70}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 40px}
+
+@media (max-width:560px){
+  .quote{display:block}
+  .ref{width:auto}
+  section.part{padding:20px 16px}
+  h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.printbar,.btns{display:none!important}
+  header.hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:3px solid var(--indigo)}
+  header.hero::after,header.hero::before{display:none}
+  .eyebrow{color:var(--indigo)}
+  .papers{color:#555}
+  .lead{background:#F4F5FA;color:#000;border-left:4px solid var(--gold)}
+  .panel{display:block!important;border-top:1px solid #ddd}
+  .qa .answer{display:block!important}
+  section.part{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .quote{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">유란시아서 핵심 52주 스터디 · 제46강</p>
+    <h1>유란시아서의 기독론</h1>
+    <p class="papers">유란시아서 33편 지역 우주의 행정 · 21편 파라다이스 창조자 아들들 · 120편 미가엘의 유란시아 증여 · 101편 종교의 참된 본질 · 188편 무덤에 있던 시간</p>
+    <div class="lead">유란시아서는 나사렛 예수를 파라다이스 삼위일체의 둘째 위격인 영원 아들과 구별하여, 우리 지역 우주 네바돈을 지은 창조자 아들, 곧 네바돈의 미가엘로 소개한다. 그는 우리 우주와 그 거주 세계들에게 사실상 모든 면에서 하나님이다. 그리스도 미가엘이라는 이름은 유란시아에서의 일곱째이자 마지막 증여와 관련되어 있다. 창조자 아들은 일곱 번 자신의 창조체들의 모습으로 증여하며 주권을 체험으로 획득하는데, 유란시아의 육신 생애는 그 마지막 단계로서 우주 아버지의 뜻에 복종한 증여였다. 이 증여는 주권을 완성하는 동시에 사람에게 하나님을, 하나님께 사람을 계시하는 일이었다. 예수의 신앙은 일곱 가지 구원과 일곱 가지 확신을 함께 제공한 최초의 유란시아 종교를 이루었다. 십자가는 하나님의 진노를 달래는 속죄의 희생이 아니라 사람이 계획하고 실행한 일이었으며, 그 안에서 드러난 것은 미움을 이기는 사랑이었다. 승천 후 그는 진리의 영으로 신자의 심정 안에 현존하며, 이해심 많은 형제요 동정심 많은 친구요 체험 많은 주권자이며 자비로운 아버지로 서술된다.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례"><div class="wrap"><ol><li><a href="#s1">1. 영원 아들이 아닌 창조자 아들</a></li><li><a href="#s2">2. 주권은 어떻게 획득되는가</a></li><li><a href="#s3">3. 일곱째 증여와 그 이중 목적</a></li><li><a href="#s4">4. 하나님이자 사람, 그리고 증여의 완성</a></li><li><a href="#s5">5. 예수의 신앙: 칠중 구원과 최초의 유란시아 종교</a></li><li><a href="#s6">6. 십자가: 속죄가 아니라 사랑의 계시</a></li><li><a href="#s7">7. 형제이자 친구, 그리고 진리의 영</a></li></ol></div></nav>
+
+<main><div class="wrap"><section class="part" id="s1" style="--c:var(--indigo)">
+  <div class="head"><span class="num">1</span>
+    <div><h2>영원 아들이 아닌 창조자 아들</h2><p class="sub">네바돈의 미가엘, 우리 우주에게 사실상 하나님</p></div></div>
+  <p class="summary">유란시아서는 예수를 파라다이스의 영원 아들과 분명히 구별한다. 우리의 창조자 아들은 우주 아버지와 무한 영의 존재적 동료인 영원 아들이 아니며, 파라다이스 삼위일체의 구성원도 아니다. 그는 아버지와 아들에게서 동시에 기원한 무한한 정체성의 한 본래 개념을 인격화한 네바돈의 독생 아들이다. 그러나 그는 영원 아들이 샐빙턴에 현존한다면 나타낼 모든 신성한 속성과 권능을 자기 영역에 소유하며, 아버지의 인격 현존까지 대표한다. 그래서 본문은 그가 우리 우주에게 사실상 모든 면에서 하나님이라고 기술한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-quo">유란시아서 인용 10개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s1-more"><p>33편은 창조자 아들의 신분을 여러 겹으로 정의한다. 첫째, 그는 우주 아버지와 영원 아들에게서 동시에 기원한 무한한 정체성에 대한 한 본래 개념의 인격화이며, 그 개념을 인격화하는 독생 아들이다. 그의 본부가 샐빙턴의 세 겹의 빛의 저택인 것은 그가 지성적 창조체 실존의 영적, 모론시아적, 물질적 세 국면을 모두 살아 보았기 때문이다. 둘째, 그는 영원 아들이 아니다. 그러나 영원 아들이 샐빙턴에 현존한다면 나타낼 모든 신성한 속성과 권능을 소유하고, 그보다 더해 우주 아버지의 인격 현존을 이 지역 우주에 대하여 온전히 대표하며 아버지-아들까지 대표한다. 셋째, 그는 우주 아버지의 대리 통치 인격화이며 영원 아들과 신성에서 동격이고 무한 영의 창조적 동료이다. 본문은 그와 그의 영 동료가 우리의 창조자 부모라고 말하며, 우리에게 창조자 아들 미가엘은 최상 인격이고 영원 아들은 초최상의 무한한 신 인격이라고 구별한다. 넷째, 창조자 아들들은 아버지나 아들 어느 한쪽을 더 닮거나 둘이 혼합된 모습을 보이는데, 우리의 창조자 아들은 영원 아들을 더 닮은 특징을 매우 분명히 나타낸다. 다섯째, 그리스도 미가엘이 유란시아에서의 마지막 증여를 마치고 돌아왔을 때 창조 어머니 영이 그에게 자신을 종속시켰고, 그는 하늘과 땅의 모든 권능에 대한 관할권을 얻었다. 이로써 그는 유한하게 현시될 수 있는 신성의 인격적 저장소가 되었다.</p></div>
+  <div class="panel" id="s1-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>유란시아서는 예수와 영원 아들의 관계를 어떻게 구별합니까?</span></button><div class="answer">본문은 우리의 창조자 아들이 우주 아버지와 무한 영의 존재적 파라다이스 동료인 영원 아들이 아니며, 네바돈의 미가엘은 파라다이스 삼위일체의 구성원이 아니라고 기술합니다. 그는 아버지와 아들에게서 동시에 기원한 한 본래 개념을 인격화한 창조자 아들이며, 영원 아들과는 신성에서 동격인 관계로 서술됩니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>영원 아들이 아닌데도 그가 우리에게 사실상 하나님이라고 불리는 이유는 무엇입니까?</span></button><div class="answer">그는 영원 아들이 샐빙턴에 현존한다면 나타낼 모든 신성한 속성과 권능을 자기 영역에 소유하고, 우주 아버지의 인격 현존까지 대표하기 때문입니다. 또한 진화하는 필사자들이 분별하여 이해할 수 있는 모든 파라다이스 신을 인격화하므로, 우리 우주와 그 거주 세계들에게 그는 사실상 모든 면에서 하나님입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>그리스도 미가엘이라는 이름은 어디에서 왔습니까?</span></button><div class="answer">본문은 유란시아에 대한 그의 일곱째이자 마지막 증여와 관련된 이름 때문에 그가 때때로 그리스도 미가엘이라고 일컬어진다고 설명합니다. 곧 그리스도라는 칭호는 우주의 창조자가 이 행성에서 육신으로 산 증여 생애와 결부된 이름입니다.</div></div></div>
+  <div class="panel" id="s1-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">33:1.1</div><div class="qtext">우리의 창조자 아들은 우주 아버지와 영원 아들에게서 동시에 기원한 무한한 정체성에 대한 611,121번째 본래 개념의 인격화이다. 네바돈의 미가엘은 신성과 무한에 대한 이 611,121번째 우주적 개념을 인격화하는 “독생 아들”이다. 그의 본부는 샐빙턴에 있는 세 겹의 빛의 저택에 있다. 그리고 이 거처가 그렇게 마련된 까닭은, 미가엘이 지성적 창조체 실존의 세 국면, 곧 영적, 모론시아적, 물질적 국면을 모두 살아 보았기 때문이다. 유란시아에 대한 그의 일곱 번째이자 마지막 증여와 관련된 이름 때문에, 그는 때때로 그리스도 미가엘이라고 일컬어진다.</div></div><div class="quote"><div class="ref">33:1.2</div><div class="qtext">우리의 창조자 아들은 우주 아버지와 무한 영의 존재적 파라다이스 동료인 영원 아들이 아니다. 네바돈의 미가엘은 파라다이스 삼위일체의 구성원이 아니다. 그럼에도 불구하고 우리의 주(主) 아들은, 만일 영원 아들이 실제로 샐빙턴에 현존하여 네바돈에서 기능한다면 그가 나타낼 모든 신성한 속성과 권능을 자신의 영역에 소유한다. 미가엘은 그보다 더한 권능과 권위도 지니는데, 영원 아들을 인격화할 뿐 아니라 이 지역 우주에 대하여, 그리고 그 안에서 우주 아버지의 인격 현존을 온전히 대표하고 실제로 구현하기 때문이다. 그는 아버지-아들까지도 대표한다. 이러한 관계로 인해 창조자 아들은, 진화 우주들을 직접 다스리고 미숙한 창조체 존재들과 인격적으로 접촉할 수 있는 모든 신성한 존재 가운데 가장 강력하고 다재다능하며 영향력 있는 존재가 된다.</div></div><div class="quote"><div class="ref">33:1.3</div><div class="qtext">우리의 창조자 아들은 파라다이스의 영원 아들이 샐빙턴에 인격적으로 현존한다면 발휘할 것과 똑같은 영적 인력, 곧 영 인력을 지역 우주 본부에서 발휘하며, 그 이상이다. 이 우주 아들은 네바돈 우주에 대한 우주 아버지의 인격화이기도 하다. 창조자 아들들은 파라다이스 아버지-아들의 영적 힘들의 인격 중심이다. 창조자 아들들은 칠중 하나님의 막강한 시간-공간 속성들의 최종 권능-인격 초점이다.</div></div><div class="quote"><div class="ref">33:1.4</div><div class="qtext">창조자 아들은 우주 아버지의 대리 통치 인격화이며, 영원 아들과 신성에서 동격이고, 무한 영의 창조적 동료이다. 우리 우주와 그 모든 거주 세계에게 주권 아들은 사실상 모든 면에서 하나님이다. 그는 진화하는 필사자들이 분별하여 이해할 수 있는 모든 파라다이스 신을 인격화한다. 이 아들과 그의 영 동료가 너희의 창조자 부모이다. 너희에게 창조자 아들 미가엘은 최상 인격이며, 너희에게 영원 아들은 초최상, 곧 무한한 신 인격이다.</div></div><div class="quote"><div class="ref">33:1.5</div><div class="qtext">창조자 아들의 인격 안에서 우리는, 우주 아버지와 영원 아들이 둘 다 샐빙턴에 현존하여 네바돈 우주의 일을 다스린다면 그러할 것만큼 막강하고 효율적이며 자비로운 통치자이자 신성한 부모를 가진다.</div></div><div class="quote"><div class="ref">33:2.1</div><div class="qtext">창조자 아들들을 관찰하면, 일부는 아버지를, 일부는 아들을 더 닮았고, 다른 일부는 두 무한한 부모가 혼합된 모습임이 드러난다. 우리의 창조자 아들은 영원 아들과 더 닮은 특징과 속성을 매우 분명히 나타낸다.</div></div><div class="quote"><div class="ref">33:2.2</div><div class="qtext">미가엘은 이 지역 우주를 조직하기로 선택했으며, 지금 이곳에서 최상으로 다스린다. 그의 인격적 권능은 파라다이스를 중심으로 하는 선재 중력 회로들과, 초우주 정부의 옛적부터 늘 계신 이들이 인격 소멸에 관한 모든 최종 집행 판결을 유보하는 것으로 제한된다. 인격은 오직 아버지만 수여하지만, 창조자 아들들은 영원 아들의 승인을 받아 새로운 창조체 설계를 실제로 시작하며, 영 동료들의 실무 협력으로 에너지 물질의 새로운 변형을 시도할 수 있다.</div></div><div class="quote"><div class="ref">33:2.3</div><div class="qtext">미가엘은 네바돈 지역 우주에 대한 그리고 그 안에서의 파라다이스 아버지-아들의 인격화이다. 그러므로 무한 영의 지역 우주 대표인 창조 어머니 영이 그리스도 미가엘이 유란시아에서의 마지막 증여를 마치고 돌아왔을 때 그에게 자신을 종속시키자, 주(主) 아들은 그로써 “하늘과 땅의 모든 권능”에 대한 관할권을 얻었다.</div></div><div class="quote"><div class="ref">33:2.4</div><div class="qtext">신성한 사역자들이 지역 우주들의 창조자 아들들에게 이렇게 종속됨으로써, 이 주(主) 아들들은 아버지, 아들, 영의 신성 가운데 유한하게 현시될 수 있는 신성의 인격적 저장소가 되며, 미가엘들의 창조체 증여 체험은 그들에게 최상 존재의 체험적 신성을 그려 보일 자격을 준다. 우주들에서 다른 어떤 존재도 이렇게 현재의 유한한 체험의 잠재력을 인격적으로 다 소진하지 않았으며, 다른 어떤 존재도 단독 주권을 위한 그러한 자격을 갖고 있지 않다.</div></div><div class="quote"><div class="ref">33:2.5</div><div class="qtext">미가엘의 본부는 공식적으로 네바돈의 수도인 샐빙턴에 있지만, 그는 별자리와 체계 본부들, 심지어 개별 행성들을 방문하며 많은 시간을 보낸다. 그는 주기적으로 파라다이스를 여행하고 종종 유버사를 찾아 옛적부터 늘 계신 이들과 협의한다. 그가 샐빙턴을 비울 때, 그의 자리는 가브리엘이 맡으며, 그는 그때 네바돈 우주의 섭정으로 기능한다.</div></div></div></div>
+</section>
+<section class="part" id="s2" style="--c:var(--teal)">
+  <div class="head"><span class="num">2</span>
+    <div><h2>주권은 어떻게 획득되는가</h2><p class="sub">대리 통치에서 왕들의 왕, 주들의 주로</p></div></div>
+  <p class="summary">21편은 창조자 아들이 삼위일체의 동의로 우주를 부여받지만, 증여로 획득한 주권이 달성될 때까지는 우주 아버지의 대리 통치자로 다스린다고 기술한다. 그는 언제든지 완전한 주권을 주장할 수 있었으나 그렇게 하지 않으며, 일곱 창조체 증여가 완료되기까지 최상 주권을 차지하지 않겠다고 맹세한다. 주권은 초기 대리 주권에서 최상 주권을 거쳐 삼위일체 주권에 이르는 단계로 발현되며, 네바돈의 최상 주권은 미가엘의 유란시아 증여가 끝난 때부터 시작되었다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s2-more"><p>창조자 아들이 우주를 부여받는 것은 물리적 소유의 권원, 곧 우주 임대권을 구성한다. 그러나 스스로 획득한 주권의 체험적 최상위성으로 격상되는 것은 우주 창조와 육신화 증여에서 쌓은 인격적 체험의 결과로 온다. 본문은 창조자 아들이 획득하지 않은 최상 주권을 증여 전에 차지했다면 그의 지역 우주에 거주하는 파라다이스 인격들이 철수할 것이지만, 그런 일은 시간과 공간의 모든 창조계를 통틀어 발생한 적이 없다고 말한다. 미가엘들은 주권을 체험적으로 얻기를 선택함으로써 모든 파라다이스 인격들의 전적인 협력을 유지한다. 그리고 그들이 그렇게 할 수도 있었다는 점이 중요하다. 획득하지 않은 주권을 주장할 수 없다면 그렇게 하지 않겠다는 맹세는 아무 의미가 없기 때문이다. 주권의 단계는 초기 대리 주권, 연합 대리 주권, 증대되는 대리 주권, 최상 주권, 강화되는 최상 주권, 삼위일체 주권, 계시되지 않은 주권의 순서로 나타난다. 최상 주권을 얻는 기법은 일곱 창조체 수준을 육신화 증여로 체험하고, 신의 칠중 의지의 각 국면에 헌신하며, 최상 존재와 새롭고 더 높은 관계를 달성하는 일을 포함한다. 증여를 마친 아들은 더는 아버지의 대리 통치자가 아니라 자신의 권리와 이름으로 왕들의 왕, 주들의 주로 통치하며, 별도의 계층인 칠중 주 아들로 간주된다. 본문은 신들조차 동등한 체험을 거쳐야 하는데 인간이 어찌 미천한 기원을 한탄하겠느냐고 묻는다.</p></div>
+  <div class="panel" id="s2-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>창조자 아들은 왜 처음부터 완전한 주권을 주장하지 않습니까?</span></button><div class="answer">그는 언제든지 완전한 주권을 주장할 수 있었지만 현명하게 그렇게 하지 않습니다. 획득하지 않은 주권을 차지하면 지역 우주의 파라다이스 인격들이 철수할 것이기 때문이며, 미가엘들은 주권을 체험적으로 얻기를 선택함으로써 모든 파라다이스 인격들의 전적인 협력을 유지합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>네바돈에서 최상 주권은 언제 시작되었습니까?</span></button><div class="answer">본문은 일곱째 증여를 마친 뒤의 확고한 권위를 최상 주권이라 부르며, 네바돈에서 이 단계가 미가엘의 유란시아 증여가 끝난 때부터 시작되었다고 기술합니다. 그 이후 단계인 강화되는 최상 주권과 삼위일체 주권은 영역들이 빛과 생명 안에 정착하는 미래와 관련됩니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>증여를 마친 창조자 아들은 무엇이 달라집니까?</span></button><div class="answer">그는 창조자로 남지만 자기 본성에 창조체의 체험을 더했기 때문에 칠중 주 아들이라는 체험적 차원으로 올라갑니다. 더는 아버지의 대리 통치자가 아니라 자신의 권리와 이름으로 왕들의 왕, 주들의 주로 다스리며, 그의 지역 우주에 관하여 하늘과 땅의 모든 권능이 그에게 위임됩니다.</div></div></div>
+  <div class="panel" id="s2-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">21:3.1</div><div class="qtext">창조자 아들은 파라다이스 삼위일체의 동의와, 관련된 초우주를 감독하는 주(主) 영의 확인으로 일정한 범위의 우주를 부여받는다. 그러한 행동은 물리적 소유의 권원(權原), 곧 우주 임대권을 구성한다. 그러나 미가엘 아들이 이 초기적이고 자기 제한적인 통치 단계에서 스스로 획득한 주권의 체험적 최상위성으로 격상되는 것은, 우주 창조와 육신화 증여의 작업에서 쌓은 자신의 인격적 체험들의 결과로 온다. 증여로 획득한 주권이 달성될 때까지 그는 우주 아버지의 대리 통치자로서 다스린다.</div></div><div class="quote"><div class="ref">21:3.2</div><div class="qtext">창조자 아들은 언제든지 자신의 인격적 창조계에 대한 완전한 주권을 주장할 수 있었지만, 그는 현명하게 그렇게 하지 않는다. 만약 창조체 증여를 거치기 전에, 그가 획득하지 않은 최상 주권을 차지했다면, 그의 지역 우주에 거주하는 파라다이스 인격들은 철수할 것이다. 그러나 이것은 시간과 공간의 모든 창조계를 통틀어 발생한 적이 없다.</div></div><div class="quote"><div class="ref">21:3.3</div><div class="qtext">창조자직이라는 사실은 완전한 주권을 내포하지만, 미가엘들은 그것을 체험적으로 얻기를 선택하며, 그럼으로써 지역 우주 행정에 소속된 모든 파라다이스 인격들의 전적인 협력을 유지한다. 우리는 달리 행동한 미가엘을 알지 못한다. 그러나 그들 모두 그렇게 할 수도 있었으니, 그들은 참으로 자유 의지를 지닌 아들들이다.</div></div><div class="quote"><div class="ref">21:3.8</div><div class="qtext">4. 최상 주권—일곱째 증여를 마친 뒤의 확고한 권위. 네바돈에서 최상 주권은 미가엘의 유란시아 증여가 끝난 때부터 시작된다. 그것은 너희 행성의 시간으로 단지 천구백 년이 조금 넘게 존재해 왔다.</div></div><div class="quote"><div class="ref">21:3.12</div><div class="qtext">계획된 지역 우주의 초기 대리 주권을 수락할 때, 창조자 미가엘은 일곱 창조체 증여가 완료되어 초우주 통치자들에게 인증받기까지는 최상 주권을 차지하지 않겠다고 삼위일체에게 맹세한다. 그러나 만약 미가엘 아들이 마음대로 그러한 획득하지 않은 주권을 주장할 수 없다면, 그렇게 하지 않겠다고 맹세하는 것은 아무런 의미가 없을 것이다.</div></div><div class="quote"><div class="ref">21:3.15</div><div class="qtext">증여 생애를 마치기 전에 창조자 아들은 주권에 대하여 스스로 부과한 특정 한계들을 가지고 다스리지만, 증여 봉사를 마친 후에는 자신의 다양한 창조체들의 모습과 형상 안에서 쌓은 실제 체험 덕분으로 다스린다. 창조자가 자기 창조체들 사이에서 일곱 번 거주하고, 증여 생애가 완성될 때, 그는 우주 권위에 최상으로 자리 잡는다. 그는 주권자이자 최상 통치자인 주(主) 아들이 되었다.</div></div><div class="quote"><div class="ref">21:3.24</div><div class="qtext">한 지역 우주에서 주권의 문제를 해결하는 데 있어서, 창조자 아들은 자신의 통치 적합성을 입증할 뿐 아니라 파라다이스 신들의 본성을 계시하고 칠중 태도를 묘사한다. 아버지의 수위성에 대한 유한자의 이해와 창조체의 인식은, 창조자 아들이 자신을 낮추어 자기 창조체들의 모습과 체험을 스스로 취하는 모험과 관련된다.</div></div><div class="quote"><div class="ref">21:4.2</div><div class="qtext">아보날 증여는 항상 필사 육체의 모습으로 이루어지지만, 창조자 아들의 일곱 증여는 존재의 일곱 창조체 수준에 나타나는 것을 포함하며, 신의 의지와 본성을 드러내는 일곱 가지 주된 표현과 관련된다. 예외 없이, 모든 창조자 아들은 자신이 창조한 우주에 대한 확고하고 최상인 사법권을 맡기 전에, 자신이 창조한 자녀들에게 자신을 일곱 번 내어주는 이 과정을 거친다.</div></div><div class="quote"><div class="ref">21:4.4</div><div class="qtext">각 증여 이후에 창조자 아들은 “아버지의 오른편”으로 나아가, 거기서 그 증여에 대한 아버지의 인정을 받고 다음 우주 봉사 단계를 준비하는 지시를 받는다. 일곱째이자 마지막 증여 이후에 창조자 아들은 우주 아버지로부터 자기 우주에 대한 최상 권위와 사법권을 받는다.</div></div><div class="quote"><div class="ref">21:4.5</div><div class="qtext">너희의 행성에 마지막으로 나타난 신성한 아들이 자신의 증여 생애의 여섯 단계를 마쳤던 파라다이스 창조자 아들이었음이 기록되어 있다. 따라서 그가 유란시아에서 육신화한 생명에 대한 의식적 붙듦을 놓았을 때, 그는 참으로 “다 이루었다”고 말할 수 있었고, 실제로 그렇게 말했다. 그것은 문자 그대로 끝났다. 유란시아에서의 그의 죽음은 그의 증여 생애를 완성했으며, 그것은 파라다이스 창조자 아들의 신성한 맹세를 이행하는 마지막 단계였다. 그리고 이 체험을 얻었을 때, 그러한 아들들은 최상 우주 주권자들이 된다. 그들은 더는 아버지의 대리 통치자로서가 아니라, 자신의 권리와 이름으로 “왕들의 왕, 주들의 주”로서 통치한다. 명시된 특정 예외들을 제외하고, 이 칠중 증여 아들들은 자신이 거하는 우주에서 무조건적으로 최상이다. 그의 지역 우주에 관하여 “하늘과 땅의 모든 권능”이 이 승리하고 보좌에 앉은 주(主) 아들에게 위임되었다.</div></div><div class="quote"><div class="ref">21:4.6</div><div class="qtext">창조자 아들들은 자신의 증여 생애를 마친 뒤에 별도의 계층인 칠중 주(主) 아들들로 간주된다. 개인으로서 주(主) 아들들은 창조자 아들과 동일하지만, 그들은 매우 독특한 증여 체험을 거쳤기에 보통 다른 계층으로 간주된다. 창조자가 증여를 실행하기로 작정할 때, 실제적이고 영구적인 변화가 일어나도록 정해져 있다.</div></div><div class="quote"><div class="ref">21:5.1</div><div class="qtext">주(主) 미가엘의 권능은 파라다이스 삼위일체와의 체험적 연합에서 비롯되기 때문에 무제한이며, 그러한 권위에 종속되는 바로 그 창조체로서의 실제 체험에서 비롯되기 때문에 의심받지 않는다. 칠중 창조자 아들 주권의 본질이 최상인 이유는 다음 세 가지를 갖추기 때문이다.</div></div></div></div>
+</section>
+<section class="part" id="s3" style="--c:var(--plum)">
+  <div class="head"><span class="num">3</span>
+    <div><h2>일곱째 증여와 그 이중 목적</h2><p class="sub">아버지의 뜻에 복종한 마지막 증여, 주권과 계시</p></div></div>
+  <p class="summary">120편에 따르면 미가엘은 유란시아에 오기 전에 이미 여섯 계층의 창조체 모습으로 여섯 번 증여했고, 각 증여에서 삼위일체 개인들의 서로 다른 연합의 뜻에 자신을 종속시켰다. 일곱째 증여에서 그는 우주 아버지의 뜻에 복종하며, 가장 낮은 지성 의지 창조체인 필사 육신의 모습으로 왔다. 증여에는 창조체 이해의 체험을 완성하는 목적과 삼위일체의 최대 권위를 대표하려는 목적이 있었다. 동시에 임마누엘의 당부는 하나님을 사람에게, 사람을 하나님께 계시하는 사명을 강조한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s3-more"><p>120편의 서두는 자신이 창조한 존재들에게 부과하는 것과 똑같은 생애를 사는 것이 모든 창조자 아들이 완전하고 최상인 주권을 위해 치러야 하는 대가의 일부라고 밝힌다. 미가엘은 언제든 창조자 아들로서 인격적 주권을 주장할 수 있었지만, 단지 고립된 권리만으로 네바돈을 통치하기를 원하지 않았다. 그는 파라다이스 삼위일체에 대한 협력적 종속의 실제 체험을 통해 최상 존재의 지혜로 다스릴 자격을 갖추기를 바랐다. 그래서 첫째 증여에서는 아버지·아들·영의 결합된 뜻에, 둘째에서는 아버지와 아들, 셋째에서는 아버지와 영, 넷째에서는 아들과 영, 다섯째에서는 무한 영, 여섯째에서는 영원 아들의 뜻에, 일곱째에서는 우주 아버지의 뜻에 복종했다. 그 결과 그의 권능은 무제한이고, 권위는 의심할 여지가 없으며, 주권은 최상이다. 임마누엘은 이 증여를 앞두고 몇 가지를 당부했다. 그는 미가엘이 아버지와의 끊어지지 않는 교제에만 관심을 두면 된다고 말했고, 주로 교사의 역할을 하며 인간의 영적 본성을 해방하고 두려움에서 마음을 풀어 주라고 조언했다. 또한 조직화된 종파가 형성되는 것을 피하고 글이나 초상을 남기지 말라고 했다. 무엇보다 큰 임무는 아버지의 뜻을 행하도록 전심으로 동기 부여된 생애를 사는 것이었다. 그렇게 육신의 창조체들에게 아버지를 계시하고, 동시에 하나님께 인간에 대한 새로운 계시를 하는 것이다. 본문은 미가엘 증여의 최상의 영적 목적이 하나님의 계시를 높이는 것이었다는 사실을 잊지 말라고 강조한다.</p></div>
+  <div class="panel" id="s3-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>미가엘의 일곱 증여는 각각 누구의 뜻에 복종한 것이었습니까?</span></button><div class="answer">첫째 증여는 아버지·아들·영의 결합된 뜻, 둘째는 아버지와 아들, 셋째는 아버지와 영, 넷째는 아들과 영, 다섯째는 무한 영, 여섯째는 영원 아들의 뜻이었습니다. 유란시아에서의 일곱째이자 마지막 증여에서 그는 우주 아버지의 뜻에 복종했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>120편이 말하는 일곱 증여의 이중 목적은 무엇입니까?</span></button><div class="answer">첫째는 완전한 주권을 취하기 전에 모든 창조자 아들에게 요구되는 창조체 이해의 체험을 완성하는 것이고, 둘째는 지역 우주의 직접적인 행정에서 행사될 수 있는 파라다이스 삼위일체의 최대 권위를 대표하는 특권을 얻는 것입니다. 그 결과 그의 권능은 무제한이고 권위는 의심할 여지가 없으며 주권은 최상이 됩니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>임마누엘이 말한 유란시아 증여의 큰 임무는 무엇입니까?</span></button><div class="answer">아버지의 뜻을 행하도록 전심으로 동기 부여된 생애를 살아 육신의 창조체들에게 아버지 하나님을 계시하는 것입니다. 동시에 그는 하나님께 인간에 대한 새로운 계시를 하도록 기능하며, 하나님이 사람을 찾고 사람이 하나님을 찾는 일을 짧은 육신의 생애 안에서 보여 주게 됩니다.</div></div></div>
+  <div class="panel" id="s3-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">120:0.1</div><div class="qtext">가브리엘에 의해 유란시아에서 미가엘의 필사 육신의 모습으로의 생애 재진술을 감독하도록 지명된, 이 과제를 위임받은 계시 위원회의 멜기세덱 감독자인 나는, 창조자 아들이 그의 우주 증여 체험의 마지막 단계에 착수하기 위해 유란시아에 도착하기 직전에 있었던 어떤 사건들에 대한 이 서술을 발표할 권한을 부여받았다. 자신이 창조한 지성 존재들에게 부과하는 것과 똑같은 생애를 사는 것, 그리하여 자신이 창조한 존재들의 다양한 계층의 모습으로 자신을 증여하는 것은, 모든 창조자 아들이 스스로 만든 사물과 존재들의 우주의 완전하고 최상의 주권을 위해 치러야 하는 대가의 일부이다.</div></div><div class="quote"><div class="ref">120:0.2</div><div class="qtext">내가 지금 설명하려는 사건들에 앞서, 네바돈의 미가엘은 그의 다양한 지성 존재 창조계의 서로 다른 여섯 계층의 모습으로 자신을 여섯 번 증여하였다. 그런 뒤 그는 그의 지성 의지 창조체들 중 가장 낮은 계층인 필사 육신의 모습으로 유란시아에 내려올 준비를 했고, 물질 영역의 그러한 인간으로서 우주들의 우주의 신성한 파라다이스 통치자들의 명령에 따라 우주 주권을 획득하는 드라마의 마지막 막을 수행하기 위해 그렇게 하였다.</div></div><div class="quote"><div class="ref">120:0.3</div><div class="qtext">그러나 미가엘은 단지 창조자 아들로서 자기의 고립된 권리만으로 네바돈을 통치하기를 원하지 않았다. 그는 파라다이스 삼위일체에 대한 협력적 종속의 실제 체험을 통해, 언젠가 최상 존재의 드높은 통치의 특징이 될 그 완전한 통찰과 실행의 지혜로 자기 우주를 통치하고 그 일들을 관리할 자격을 갖추게 될 우주 지위의 그 높은 자리로 상승하기를 바랐다. 그는 창조자 아들로서의 통치의 완전함이 아니라, 최상 존재의 우주 지혜와 신성한 체험의 구현체로서 행정의 최상위성을 열망했다.</div></div><div class="quote"><div class="ref">120:0.4</div><div class="qtext">그러므로 미가엘이 우주 창조체들의 다양한 계층으로 일곱 증여를 한 데는 이중 목적이 있었다. 첫째, 그는 완전한 주권을 취하기 전에 모든 창조자 아들이 요구받는 창조체 이해에서 요구되는 체험을 완성하고 있었다. 창조자 아들은 언제든지 자기 자신의 권리로 자기 우주를 통치할 수 있지만, 일곱 우주-창조체 증여를 통과한 뒤에만 파라다이스 삼위일체의 최상 대표로서 통치할 수 있다. 둘째, 그는 지역 우주의 직접적이고 인격적인 행정에서 행사될 수 있는 파라다이스 삼위일체의 최대 권위를 대표할 특권을 열망하고 있었다.</div></div><div class="quote"><div class="ref">120:0.4</div><div class="qtext">곧, 첫째 증여에서는 아버지·아들·영의 결합된 뜻에, 둘째 증여에서는 아버지와 아들의 뜻에, 셋째 증여에서는 아버지와 영의 뜻에, 넷째 증여에서는 아들과 영의 뜻에, 다섯째 증여에서는 무한 영의 뜻에, 여섯째 증여에서는 영원 아들의 뜻에, 그리고 유란시아에서의 일곱째이자 마지막 증여에서는 우주 아버지의 뜻에 복종하였다.</div></div><div class="quote"><div class="ref">120:0.5</div><div class="qtext">그러므로 미가엘은 그의 인격적 주권에서 우주 창조자들의 칠중 국면들의 신성한 뜻을 그의 지역 우주 창조체들의 이해 체험과 결합한다. 이렇게 그의 행정은 모든 자의적 가정을 벗어 버렸으면서도 가능한 최대의 권능과 권위를 대표하게 되었다. 그의 권능은 파라다이스 신들과의 체험된 연합에서 나온 것이므로 무제한이며, 그의 권위는 우주 창조체들의 모습에서의 실제 체험을 통해 얻은 것이므로 의심할 여지가 없고, 그의 주권은 파라다이스 신의 칠중 관점과 시간과 공간의 창조체 관점을 동시에 구현하므로 최상이다.</div></div><div class="quote"><div class="ref">120:1.4</div><div class="qtext">“너의 유란시아 증여 내내 너는 오직 한 가지, 곧 너와 너의 파라다이스 아버지 사이의 끊어지지 않는 교제에만 관심을 가지면 된다. 그리고 그러한 관계의 완전함에 의해 네 증여의 세계, 심지어 네 창조의 온 우주가 너의 아버지이자 나의 아버지, 곧 만유의 우주 아버지의 새롭고 더 이해하기 쉬운 계시를 보게 될 것이다.</div></div><div class="quote"><div class="ref">120:2.5</div><div class="qtext">“5. 네 증여의 행성과 네 필사 체류 때 그곳에 사는 당대 세대에 관해서는, 나는 네가 주로 교사의 역할을 하도록 조언한다. 먼저, 인간의 영적 본성을 해방하고 영감을 주는 데 주의를 기울이도록 한다. 다음으로, 어두워진 인간의 지성을 밝히고, 사람들의 혼을 치유하고, 오래 묵은 두려움에서 그들의 마음을 해방시켜라. 그런 다음 네 필사 지혜에 따라 육신의 네 형제들의 신체적 안녕과 물질적 안락을 보살펴라. 네 온 우주의 영감과 교화를 위해 이상적인 종교 생애를 살라.</div></div><div class="quote"><div class="ref">120:2.8</div><div class="qtext">“8. 필사 육신화에서 실현하고 체험해야 할 너의 큰 임무는 네 파라다이스 아버지의 뜻을 행하도록 전심으로 동기 부여된 생애를 살기로 한 네 결정, 그리하여 육신으로 그리고 특히 육신의 창조체들에게 네 아버지 하나님을 계시하기로 한 결정 안에 포함되어 있다. 동시에 너는 또한 새롭게 높여진 방식으로 온 네바돈의 초(超)필사 존재들에게 우리 아버지를 해석해 줄 것이다.</div></div><div class="quote"><div class="ref">120:2.8</div><div class="qtext">너는 필사 육신의 모습으로 유란시아로 내려가서, 네 시대와 세대에 사람으로 살면서, 네 광대한 창조계의 일들에 대한 최상의 관여에서 완전해진 기법의 이상을 네 온 우주에 보여 주도록 기능할 것이다. 하나님이 사람을 찾고 그를 발견하는 성취와 사람이 하나님을 찾고 그를 발견하는 현상.</div></div><div class="quote"><div class="ref">120:3.6</div><div class="qtext">“5. 네가 적합하다고 생각하는 대로, 너는 유란시아에서 발견되는 그대로의 기존 종교 및 영적 운동들과 자신을 동일화해도 된다. 그러나 가능한 모든 방법으로 조직화된 종파, 결정화된 종교, 또는 필사 존재들의 분리된 윤리적 집단이 공식적으로 형성되는 것을 피하도록 힘써라. 너의 삶과 가르침은 모든 종교와 모든 민족의 공동 유산이 되어야 한다.</div></div><div class="quote"><div class="ref">120:4.4</div><div class="qtext">미가엘 증여의 최상의 영적 목적이 하나님의 계시를 높이는 것이었다는 사실을 결코 잊지 말라.</div></div></div></div>
+</section>
+<section class="part" id="s4" style="--c:var(--gold)">
+  <div class="head"><span class="num">4</span>
+    <div><h2>하나님이자 사람, 그리고 증여의 완성</h2><p class="sub">이중 기원의 단일 인격과 증여 생애의 국면</p></div></div>
+  <p class="summary">120편은 그리스도 미가엘이 이중 기원 존재이지만 이중 인격은 아니었다고 기술한다. 그는 인간과 연합한 하나님이 아니라 인간 안에 육신화한 하나님이었고, 점진적으로 하나님이 된 것도, 어떤 순간에 사람이 된 것도 아니었다. 그는 항상 하나님이자 사람이었다. 101편은 그의 생애를 세례 이전, 세례에서 십자가까지, 부활에서 승천까지의 국면으로 나누며, 그의 죽음이 증여 생애를 완성한 마지막 단계였다고 21편은 기술한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s4-more"><p>본문은 하나님과 사람의 이 결합을 설명하면서, 유일하게 진보적인 요소가 그가 하나님이며 인간이라는 사실을 인간 마음이 점진적으로 자의식적으로 깨닫고 인정하는 것이었다고 말한다. 이 하나님과 이 사람은 세 존재로 된 파라다이스 삼위일체가 실제로 하나의 신이듯 하나였고 지금도 하나이다. 임마누엘은 그가 실제로는 평범한 인간이 되겠지만 잠재적으로는 창조자 아들로 남을 것이라고 경고했다. 그래서 그는 어떤 초인간적 성취나 권능의 의지도 형성하기를 삼가야 했으며, 의식적인 전인격 선택이 없는 한 아버지의 뜻과 별개로 어떤 초인간적 반향도 따르지 않을 것이었다. 본문은 파라다이스 아들의 육신화 증여를 지역 우주 시민들이 아는 가장 흥미로운 기적으로 여기지만, 아버지는 그 안에서도 통상적이고 자연스러운 방식으로 자신을 현시했다고 기술한다. 101편은 미가엘이 세례받기 전까지 진화 종교의 지배 아래에서 살았고, 세례부터 십자가까지 진화 종교와 계시 종교의 결합된 인도 아래에서 일했으며, 부활부터 승천까지 모론시아 생명의 단계를 통과했다고 정리한다. 186편은 세례 당시에 그가 일곱째 증여에 필요한 체험을 이미 완료했고, 그 이후의 삶과 죽음의 방식은 순전히 개인적인 사역이었다고 말한다. 129편은 스물아홉째 해가 끝날 무렵 그가 필사자에게 요구되는 삶을 사실상 마쳤다고 기록한다. 그리고 그가 육신의 생명을 놓을 때 다 이루었다고 말한 것은 문자 그대로의 사실이었다.</p></div>
+  <div class="panel" id="s4-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>이중 기원 존재이지만 이중 인격은 아니라는 말은 무슨 뜻입니까?</span></button><div class="answer">그리스도 미가엘은 하나님과 사람이라는 두 기원을 지녔지만, 두 인격이 연합한 존재가 아니라 인간 안에 육신화한 하나님이라는 하나의 인격이었습니다. 본문은 세 존재로 된 삼위일체가 하나의 신이듯 이 하나님과 이 사람도 하나였고 지금도 하나라고 기술합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>본문은 예수가 점진적으로 하나님이 되었다는 견해를 어떻게 다룹니까?</span></button><div class="answer">본문은 그가 점진적으로 하나님이 된 것도, 지상 생애의 어떤 결정적 순간에 하나님이 사람이 된 것도 아니라고 분명히 말합니다. 그는 항상 하나님이자 사람이었고, 진보한 것은 그 사실을 점진적으로 자의식적으로 깨닫고 인정하는 일뿐이었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>유란시아에서의 죽음은 증여 생애에서 어떤 위치를 차지합니까?</span></button><div class="answer">본문은 그의 죽음이 증여 생애를 완성했으며 파라다이스 창조자 아들의 신성한 맹세를 이행하는 마지막 단계였다고 기술합니다. 그래서 그는 참으로 다 이루었다고 말할 수 있었습니다. 다만 186편은 요구된 체험의 기법은 세례 때 이미 완료되었고 그 이후는 개인적 사역이었다고 덧붙입니다.</div></div></div>
+  <div class="panel" id="s4-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">120:4.2</div><div class="qtext">그러나 실수하지 마라. 그리스도 미가엘은 참으로 이중 기원 존재이지만 이중 인격은 아니었다. 그는 인간과 연합한 하나님이 아니라 오히려 인간 안에 육신화한 하나님이었다. 그리고 그는 언제나 바로 그런 결합된 존재였다. 이해할 수 없는 이러한 관계에서 유일하게 진보적인 요소는 하나님이며 인간이라는 이 사실을 (인간 마음이) 점진적으로 자의식적으로 깨닫고 인정하는 것이었다.</div></div><div class="quote"><div class="ref">120:4.3</div><div class="qtext">그리스도 미가엘은 점진적으로 하나님이 된 것이 아니다. 하나님이 예수의 지상 생애의 어떤 결정적 순간에 사람이 되신 것도 아니다. 예수는 항상, 그리고 영원히 하나님이자 사람이었다. 그리고 이 하나님과 이 사람은, 세 존재로 된 파라다이스 삼위일체가 실제로 하나의 신이듯이, 하나였고 지금도 하나이다.</div></div><div class="quote"><div class="ref">120:4.5</div><div class="qtext">유란시아 필사자들은 기적적인 것에 대해 다양한 개념을 가지고 있지만, 지역 우주의 시민으로 사는 우리에게는 기적이 거의 없으며, 그중 단연 가장 흥미로운 것은 파라다이스 아들들의 육신화 증여이다. 겉보기에 자연적인 과정으로 신성한 아들이 너희 세계 안과 위에 나타나는 것을 우리는 기적, 곧 우리의 이해를 넘어서는 우주 법칙의 작용으로 여긴다. 나사렛 예수는 기적적인 개인이었다.</div></div><div class="quote"><div class="ref">120:4.6</div><div class="qtext">이 모든 비범한 체험 안에서 그리고 그것을 통해, 아버지 하나님은 언제나 그러시듯이 통상적인 방식으로, 곧 신성한 행동의 정상적이고 자연스럽고 믿을 만한 방식으로 자신을 현시하기로 선택하셨다.</div></div><div class="quote"><div class="ref">120:2.9</div><div class="qtext">“9. 나는 네가 실제로는 이 영역의 평범한 인간이 되겠지만, 잠재적으로는 파라다이스 아버지의 창조자 아들로 남을 것이라는 것을 항상 명심하라고 경고한다. 이 육신화 기간 내내, 비록 네가 사람의 아들로 살고 행동할지라도, 네 인격적 신성의 창조적 속성은 샐빙턴에서 유란시아에 이르기까지 너를 따라다닐 것이다.</div></div><div class="quote"><div class="ref">101:6.5</div><div class="qtext">그리스도 미가엘은 유란시아에 증여되었을 때, 세례받기 전까지 진화 종교의 지배 아래에서 살았다. 그 순간부터 십자가 처형 사건에 이르기까지, 그 사건을 포함하여 그는 진화 종교와 계시 종교의 결합된 인도 아래에서 자신의 일을 수행했다. 부활의 아침부터 승천에 이르기까지 그는 물질 세계에서 영의 세계로 전환하는 동안 모론시아 생명의 여러 단계를 통과했다. 승천 후 미가엘은 최상위성 체험의 주인, 곧 최상위 실현의 주인이 되었다. 네바돈에서 최상위의 실체를 무제한으로 체험할 수 있는 유일한 인격으로서, 그는 자신의 지역 우주 안에서 그리고 그 지역 우주에 대하여 최상위성 주권의 지위에 즉시 도달했다.</div></div><div class="quote"><div class="ref">186:5.3</div><div class="qtext">주님의 세례 당시에, 그는 그의 일곱째이자 마지막 우주 증여의 완수를 위해 필요했던, 지상에서 그리고 육신으로 된 요구된 체험의 기법을 이미 완료했다. 바로 이 시기에 예수의 지상 의무는 끝났다. 그가 그 이후에 살았던 모든 삶, 그리고 심지어 그의 죽음의 방식조차도, 이 세상과 다른 세상들에 있는 그의 필사 창조체들의 안녕과 고양을 위한, 그로서는 순전히 개인적인 사역이었다.</div></div><div class="quote"><div class="ref">129:4.3</div><div class="qtext">이 수년 동안, 그는 하늘에 계신 아버지와 공식적인 교제의 시간을 많이 갖지는 않은 것처럼 보였지만, 파라다이스 아버지의 내주하는 영 현존과 인격적 소통의 점점 더 효과적인 방법을 완성했다. 그는 육신 안에서 실제적인 삶, 충만한 삶, 그리고 진정으로 정상적이고 자연스러우며 평균적인 삶을 살았다. 그는 시간과 공간의 물질 세계에서 인간 존재들의 삶을 사는 일의 전체 총합과 실질, 그 실제성에 맞먹는 것을 개인적 체험으로 안다.</div></div><div class="quote"><div class="ref">129:4.8</div><div class="qtext">스물아홉째 해가 끝날 무렵, 나사렛 예수는 육신에 머무는 나그네로서 필사자들에게 요구되는 삶을 사는 것을 사실상 마쳤다. 그는 사람에게 드러날 하나님의 충만함으로 땅에 왔으며, 이제 하나님께 드러날 기회를 기다리는 사람의 완전함이 거의 되었다. 그리고 그는 서른 살이 되기 전에 이 모든 일을 행했다.</div></div><div class="quote"><div class="ref">21:4.3</div><div class="qtext">너희에게 베들레헴 아기의 기록이 있듯이, 파라다이스 미가엘은 증여 아들로서의 칠중 생애에서 단 한 번 여인에게서 태어난다. 그는 의지를 가진 진화 창조체들 중 가장 낮은 계층의 일원으로서 단 한 번 살다가 죽는다.</div></div><div class="quote"><div class="ref">21:4.5</div><div class="qtext">너희의 행성에 마지막으로 나타난 신성한 아들이 자신의 증여 생애의 여섯 단계를 마쳤던 파라다이스 창조자 아들이었음이 기록되어 있다. 따라서 그가 유란시아에서 육신화한 생명에 대한 의식적 붙듦을 놓았을 때, 그는 참으로 “다 이루었다”고 말할 수 있었고, 실제로 그렇게 말했다. 그것은 문자 그대로 끝났다. 유란시아에서의 그의 죽음은 그의 증여 생애를 완성했으며, 그것은 파라다이스 창조자 아들의 신성한 맹세를 이행하는 마지막 단계였다.</div></div></div></div>
+</section>
+<section class="part" id="s5" style="--c:var(--coral)">
+  <div class="head"><span class="num">5</span>
+    <div><h2>예수의 신앙: 칠중 구원과 최초의 유란시아 종교</h2><p class="sub">일곱 가지 구원, 일곱 가지 확신, 새로운 살아 있는 길</p></div></div>
+  <p class="summary">101편은 예수의 가르침이 지식, 지혜, 신앙, 진리, 사랑을 조화롭게 조율하여 일시적 평온, 지적 확신, 도덕적 계몽, 철학적 안정성, 윤리적 민감성, 하나님 의식, 인격적 생존의 확신을 동시에 제공한 최초의 유란시아 종교를 이루었다고 기술한다. 예수의 신앙은 물질, 지적 속박, 영적 맹목, 자기 불완전성, 자아, 시간, 유한에서의 일곱 구원을 가리켰다. 그리고 예수는 아버지께 이르는 새로운 살아 있는 길이었고 지금도 그러하다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s5-more"><p>본문이 열거하는 칠중 구원은 아래에서 위로 오르는 순서를 이룬다. 첫째, 영이신 하나님과의 아들됨을 인격적으로 실현함으로써 물질의 속박에서 구원받는다. 둘째, 진리를 알아 지적 속박에서 구원받는다. 셋째, 필사 존재들의 형제 됨을 실현하고 모든 우주 창조체의 형제단을 자각하며 봉사로 영적 실체를 발견함으로써 영적 맹목에서 구원받는다. 넷째, 우주의 영적 수준들과 하보나의 조화와 파라다이스의 완전을 실현하여 자기 불완전성에서 구원받는다. 다섯째, 최상 마음의 우주적 수준을 성취하여 자의식의 한계, 곧 자아에서 구원받는다. 여섯째, 하나님 인식과 하나님 봉사 속에서 끝없이 진보하는 영원한 생명으로 시간에서 구원받는다. 일곱째, 최상위 안에서 그리고 그를 통한 신과의 완성된 하나됨으로 유한에서 구원받는다. 본문은 이 칠중 구원이 우주 아버지의 궁극적 체험의 실현에 상응하며, 모두 잠재적으로 인간의 종교적 체험 안에 담겨 있다고 말한다. 그것이 가능한 까닭은 예수의 신앙이 궁극자를 넘어서는 실체들에 의해 길러지고 그것들을 계시했기 때문이다. 예수의 신앙을 취함으로써 필사 인간은 시간 안에서 영원의 실체들을 미리 체험할 수 있다. 예수는 인간의 체험 속에서 최종의 아버지를 발견했고, 그의 형제들도 지금 있는 그대로 같은 발견과 같은 만족을 얻을 수 있다. 196편은 예수가 제자들에게 자신을 믿으라고 요구하지 않고 자신과 함께 믿으라고 요구한다고 기술한다.</p></div>
+  <div class="panel" id="s5-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수의 가르침이 이룬 종교가 동시에 제공한 일곱 가지는 무엇입니까?</span></button><div class="answer">일시적 평온, 지적 확신, 도덕적 계몽, 철학적 안정성, 윤리적 민감성, 하나님 의식, 그리고 인격적 생존의 확실한 확신입니다. 본문은 이것을 지식·지혜·신앙·진리·사랑의 조화로운 조율에서 나온 것으로 보며, 이 일곱을 완전하고도 동시에 제공한 최초의 유란시아 종교라고 부릅니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>칠중 구원의 첫 단계와 마지막 단계는 무엇입니까?</span></button><div class="answer">첫 단계는 영이신 하나님과의 아들됨을 인격적으로 실현함으로써 물질의 속박에서 구원받는 것입니다. 마지막 단계는 최상위 안에서 그리고 그를 통한 신과의 완성된 하나됨으로 유한에서 구원받는 것으로, 창조체가 궁극위를 초월적으로 발견하려 시도하는 단계입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>예수의 신앙을 취한다는 것은 어떤 의미로 서술됩니까?</span></button><div class="answer">필사 인간이 시간 안에서 영원의 실체들을 미리 체험하고, 예수가 인간의 체험 속에서 발견한 최종의 아버지를 같은 방식으로 발견하는 것입니다. 본문은 예수가 그 신성한 유산에 들어가는 새로운 살아 있는 길이며, 그 길은 물질적 육신으로 사는 필사자도 첫 생애 안에서 따를 수 있다고 기술합니다.</div></div></div>
+  <div class="panel" id="s5-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">101:6.8</div><div class="qtext">예수의 가르침은 지식·지혜·신앙·진리·사랑의 조화로운 조율을 그토록 온전히 품어, 일시적 평온, 지적 확신, 도덕적 계몽, 철학적 안정성, 윤리적 민감성, 하나님 의식, 그리고 인격적 생존의 확실한 확신을 완전하고도 동시에 제공한 최초의 유란시아 종교를 이루었다. 예수의 신앙은 인간 구원의 완성, 필사자의 우주 성취의 궁극에 이르는 길을 가리켰으며, 그것이 제공한 것은 다음과 같다.</div></div><div class="quote"><div class="ref">101:6.9</div><div class="qtext">1. 영이신 하나님과의 아들됨을 인격적으로 실현함으로써 물질의 속박에서 구원받음.</div></div><div class="quote"><div class="ref">101:6.10</div><div class="qtext">2. 지적 속박에서 구원받음. 인간은 진리를 알 것이며, 진리가 그를 자유롭게 할 것이다.</div></div><div class="quote"><div class="ref">101:6.11</div><div class="qtext">3. 영적 맹목에서 구원받음. 필사 존재들의 형제 됨을 인간적으로 실현하고 모든 우주 창조체의 형제단을 모론시아적으로 자각하는 것. 영적 실체를 봉사로 발견하고 영적 가치의 선함을 사역으로 계시함.</div></div><div class="quote"><div class="ref">101:6.12</div><div class="qtext">4. 자기 불완전성에서 구원받음. 우주의 영적 수준들을 성취하고 궁극적으로 하보나의 조화와 파라다이스의 완전을 실현하는 것.</div></div><div class="quote"><div class="ref">101:6.13</div><div class="qtext">5. 자아에서 구원받음. 최상 마음의 우주적 수준들을 성취하고 다른 모든 자의식 존재들의 성취와 조율됨으로써 자의식의 한계에서 벗어남.</div></div><div class="quote"><div class="ref">101:6.14</div><div class="qtext">6. 시간에서 구원받음. 하나님 인식과 하나님 봉사 속에서 끝없이 진보하는 영원한 생명의 성취.</div></div><div class="quote"><div class="ref">101:6.15</div><div class="qtext">7. 유한에서 구원받음. 최상위 안에서 그리고 그를 통한 신과의 완성된 하나됨으로, 창조체가 아절대의 최종자 이후 수준들에서 궁극위를 초월적으로 발견하려 시도하는 것.</div></div><div class="quote"><div class="ref">101:6.16</div><div class="qtext">이러한 칠중 구원은 우주 아버지의 궁극적 체험의 실현의 완전성과 완전함에 상응한다. 그리고 이 모든 것이 잠재적으로 인간의 종교적 체험의 실체 안에 담겨 있다. 예수의 신앙은 궁극자를 넘어서는 실체들에 의해서도 길러지고 그것들을 계시하는 것이었기 때문에 이것이 가능하다. 예수의 신앙은 시공간의 진화하는 우주 속에서 그러한 것이 나타날 수 있는 한, 우주 절대자의 지위에 가까이 다가섰다.</div></div><div class="quote"><div class="ref">101:6.17</div><div class="qtext">예수의 신앙을 취함으로써 필사 인간은 시간 안에서 영원의 실체들을 미리 체험할 수 있다. 예수는 인간의 체험 속에서 최종의 아버지를 발견했고, 필사 생명의 육신 안에 있는 그의 형제들도 이 동일한 아버지 발견의 체험을 따를 수 있다. 그들은 지금 있는 그대로, 예수가 그 모습 그대로 얻었던 것과 동일한 만족을 아버지와의 이 체험에서 얻을 수 있다.</div></div><div class="quote"><div class="ref">101:6.17</div><div class="qtext">예수는 구하기만 하면 인간의 것이 되도록 아버지께서 정하신 신성한 유산에 인간이 들어갈 수 있는 새로운 살아 있는 길이었고 지금도 그러하다. 예수 안에서 인간성의, 심지어 신성한 인간성의 신앙 체험의 시작과 끝이 모두 풍성하게 드러나 있다.</div></div><div class="quote"><div class="ref">196:0.13</div><div class="qtext">예수는 제자들에게 자신을 믿으라고 요구하지 않고, 자신과 함께 믿으라고 요구한다. 하나님 사랑의 실체를 믿고, 하늘 아버지와의 아들됨의 확신이 주는 안전을 완전한 신뢰로 받아들이라고 요구한다.</div></div></div></div>
+</section>
+<section class="part" id="s6" style="--c:var(--green)">
+  <div class="head"><span class="num">6</span>
+    <div><h2>십자가: 속죄가 아니라 사랑의 계시</h2><p class="sub">사람의 행위였던 죽음과 미움을 이긴 사랑</p></div></div>
+  <p class="summary">유란시아서는 예수가 인류의 인종적 죄책을 속죄하거나 하나님의 진노를 달래기 위해 죽지 않았다고 기술한다. 그의 죽음은 몸값도, 인류가 하나님께 진 빚을 갚는 희생도 아니었다. 십자가를 계획하고 실행한 것은 하나님이 아니라 사람이었으며, 아버지는 그것을 명령하거나 요구하지 않았다. 그 대신 십자가는 하나님과 인간의 관계를 가족의 기반 위에 놓고, 사랑이 미움을 이긴 승리와 비이기적 봉사의 영원한 상징이 되었다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-quo">유란시아서 인용 14개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s6-more"><p>4편은 희생 제물이나 피 흘림으로 분노한 하나님을 달래려는 관념을 유치하고 원시적인 종교의 표현으로 보며, 하나님의 호의를 얻으려 죄 없는 피를 흘려야 한다고 가르치는 것을 하나님에 대한 모욕이라고 말한다. 파라다이스 아들의 증여는 행성 시대를 마감하는 상황에 내재된 것이었고, 하나님의 호의를 얻으려고 필요해진 것이 아니었다. 186편은 예수의 죽음과 유월절 희생 사이에 직접적인 관계가 없으며, 그의 죽음은 순전히 자연적이고 인간이 관리한 일이었다고 기술한다. 인류는 하나님 앞에 인종적 죄책을 갖고 있지 않으며, 죄책은 개인의 고의적인 반역의 문제이다. 예수가 무지한 필사자들에게 죽임을 당하지 않았더라도 하나님의 구원은 똑같이 확실했을 것이고, 요구되는 것은 영에서 태어난 신앙 하나뿐이다. 188편은 몸값과 속죄라는 관념 전체가 예수가 가르친 하나님 개념과 양립할 수 없다고 말한다. 중요한 것은 죽음의 사실이 아니라 그가 죽음을 맞이한 탁월한 방식과 비길 데 없는 영이다. 십자가는 죄인을 향한 예수의 태도가 정죄도 묵과도 아니고 영원하고 사랑이 담긴 구원이었음을 보여 준다. 사랑의 용서는 자비의 용서를 초월하여 죄와 그 약점을 파괴한다. 예수는 아버지여 저들을 용서하소서라고 기도하여 십자가를 사랑이 미움을 이긴 승리의 상징으로 만들었다. 그래서 그를 희생을 바치는 자나 몸값을 치르는 자로 부르기보다 구원자라고 부르는 것이 전적으로 옳다.</p></div>
+  <div class="panel" id="s6-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>유란시아서는 십자가에 관한 어떤 해석들을 부정합니까?</span></button><div class="answer">예수가 인류의 인종적 죄책을 속죄하기 위해 죽었다는 해석, 하나님의 진노를 달래려고 자신을 제물로 바쳤다는 해석, 배교한 통치자들에게 몸값을 치렀다는 해석, 인류가 하나님께 진 빚을 갚는 희생이었다는 해석을 부정합니다. 본문은 몸값과 속죄라는 관념 전체가 예수가 가르친 하나님 개념과 양립할 수 없다고 말합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>십자가 죽음이 사람의 행위였다는 말은 구원에 대해 무엇을 뜻합니까?</span></button><div class="answer">아버지는 아들의 죽음을 명령하거나 요구하거나 필요로 하지 않았으므로, 구원은 그 죽음에 의존하지 않는다는 뜻입니다. 본문은 예수가 죽임을 당하지 않았더라도 하나님의 구원은 똑같이 확실했을 것이며, 하나님의 아들임을 체험으로 사실화하는 데 필요한 것은 영에서 태어난 신앙뿐이라고 기술합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>자비의 용서와 사랑의 용서는 어떻게 다릅니까?</span></button><div class="answer">자비는 악행의 죄책을 한쪽으로 치워 두지만, 사랑은 죄와 그로부터 나오는 모든 약점을 영원히 파괴합니다. 예수의 용서는 묵과가 아니라 정죄로부터의 구원이며, 잘못을 가볍게 여기지 않고 올바르게 만듭니다. 그래서 본문은 사랑의 용서가 자비의 용서를 완전히 초월한다고 말합니다.</div></div></div>
+  <div class="panel" id="s6-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">4:5.4</div><div class="qtext">희생 제물, 고행, 심지어 피 흘림으로 분노한 하나님을 달래고, 감정 상한 주님의 비위를 맞추어 신의 호의를 얻으려는 이 야만적 관념은 전적으로 유치하고 원시적인 종교를 대표하며, 과학과 진리의 계몽된 시대에 어울리지 않는 철학이다. 이런 생각은 우주에서 봉사하고 통치하는 하늘 존재들과 신성한 통치자들에게 몹시 혐오스럽다. 하나님의 호의를 얻거나 허구의 신성한 진노를 돌리기 위해 죄 없는 피를 흘려야 한다고 믿거나, 견지하거나, 가르치는 것은 하나님에 대한 모욕이다.</div></div><div class="quote"><div class="ref">4:5.6</div><div class="qtext">너희 세계에 대한 파라다이스 아들의 증여는 행성 시대를 마감하는 상황에 내재된 것이었다. 그것은 피할 수 없었으며, 하나님의 호의를 얻으려는 목적으로 필요해진 것이 아니었다. 이 증여는 또한 창조자 아들이 자기 우주의 체험적 주권을 얻는 긴 모험의 마지막 개인적 행위이기도 했다.</div></div><div class="quote"><div class="ref">186:5.2</div><div class="qtext">십자가에서의 예수의 죽음을 계획하고 실행한 것은 하나님이 아니라 사람이었다. 진실로, 아버지는 유란시아에서 진행되는 인간 사건들에 개입하기를 거부했다.</div></div><div class="quote"><div class="ref">186:5.7</div><div class="qtext">예수는 죄에 대한 희생으로 죽으려는 것이 아니다. 그는 인류의 타고난 도덕적 죄책을 속죄하려는 것이 아니다. 인류는 하나님 앞에서 그러한 인종적 죄책을 가지고 있지 않다. 죄책은 순전히 개인적인 죄와, 아버지의 뜻과 그의 아들들의 행정에 대한 알고 행하는 고의적인 반역의 문제이다.</div></div><div class="quote"><div class="ref">186:5.9</div><div class="qtext">유란시아 필사자들을 위한 하나님의 구원은 예수가 무지한 필사자들의 잔인한 손에 의해 죽임을 당하지 않았더라도 여전히 똑같이 효과적이고 실수 없이 확실했을 것이다.</div></div><div class="quote"><div class="ref">188:4.1</div><div class="qtext">예수는 필사 인간의 인종적 죄책을 속죄하기 위해 죽지 않았고, 그렇지 않았다면 노여워하고 용서하지 않았을 하나님께 다가가는 어떤 효과적인 방법을 제공하기 위해 죽지 않았다. 사람의 아들은 하나님의 진노를 달래고 죄 많은 인간이 구원을 얻도록 길을 열기 위해 자신을 제물로 바치지 않았다.</div></div><div class="quote"><div class="ref">188:4.3</div><div class="qtext">필사자는 결코 으뜸 기만자들의 소유물이 아니었다. 예수는 몸값을 치러 인간을 영역들의 배교한 통치자들과 타락한 영주들의 손아귀에서 구해 내려고 죽은 것이 아니다. 하늘 아버지는 조상의 악행 때문에 필사 혼을 단죄하는 것 같은 그런 노골적인 불의는 결코 품어 본 적이 없다. 또한, 주님의 십자가에서의 죽음은 인류가 하나님께 빚진 빚을 갚기 위한 희생이 아니었다.</div></div><div class="quote"><div class="ref">188:4.7</div><div class="qtext">예수를 희생을 바치는 자, 몸값을 치르는 자, 구속자로 부르는 것은 적절하지 않을지 모르지만, 그를 구원자라고 부르는 것은 전적으로 옳다. 그는 영원히 구원의 길, 즉 생존의 길을 더 분명하고 확실하게 했다. 그는 네바돈 우주의 모든 세계의 모든 필사자를 위하여 구원의 길을 더 훌륭하고 더 확실하게 보여 주었다.</div></div><div class="quote"><div class="ref">188:4.8</div><div class="qtext">몸값과 속죄라는 관념 전체는 나사렛 예수가 가르치고 몸소 보여준 하나님의 개념과 양립할 수 없다. 하나님의 무한한 사랑은 신성한 본성 안에서 그 어떤 것에도 뒤지지 않는다.</div></div><div class="quote"><div class="ref">188:4.12</div><div class="qtext">예수의 죽음이 인간의 체험을 풍요롭게 하고 구원의 길을 확장하는 것과 관련하여 중요한 것은 그의 죽음의 사실이 아니라, 그가 죽음을 맞이한 탁월한 방식과 비길 데 없는 영이다.</div></div><div class="quote"><div class="ref">188:5.1</div><div class="qtext">예수의 십자가는 참된 목자가 자기 양 떼의 합당하지 않은 구성원들에게까지 바치는 최상의 헌신의 온전한 분량을 보여준다. 십자가는 하나님과 인간 사이의 모든 관계를 가족이라는 기반 위에 영원히 올려놓는다. 하나님은 아버지이고 인간은 그의 아들이다. 창조자와 창조체의 우주 관계에서 중심 진리는 아버지가 아들을 사랑하는 사랑이지, 악행을 저지르는 신하의 고통과 벌에서 만족을 찾으려는 왕의 정의가 아니다.</div></div><div class="quote"><div class="ref">188:5.2</div><div class="qtext">신성한 사랑은 단순히 그릇됨을 용서하는 것이 아니라 그것들을 흡수하고 실제적으로 파괴한다. 사랑의 용서는 자비의 용서를 완전히 초월한다. 자비는 악행의 죄책을 한쪽으로 치워 두지만, 사랑은 죄와 그로부터 나오는 모든 약점을 영원히 파괴한다.</div></div><div class="quote"><div class="ref">188:5.6</div><div class="qtext">십자가에서의 죽음의 승리는 예수를 공격한 자들을 향한 예수의 태도의 영에 온전히 요약되어 있다. 그는 “아버지여, 저들을 용서하소서. 저들은 자기들이 하는 일을 알지 못합니다”라고 기도함으로써 십자가를 사랑이 미움을 이긴 승리와 진리가 악을 이긴 승리의 영원한 상징으로 만들었다.</div></div><div class="quote"><div class="ref">188:5.11</div><div class="qtext">십자가는 기꺼이 사랑하는 마음의 헌신과 그러한 선물과 헌신을 기꺼이 받아들이는 자들에게 자발적인 구원의 증여를 보여 준다. 십자가에는 아버지가 요구한 것이 아무것도 없었고, 오직 예수가 그토록 기꺼이 내주었고 피하기를 거부한 것만이 있었다.</div></div></div></div>
+</section>
+<section class="part" id="s7" style="--c:var(--sky)">
+  <div class="head"><span class="num">7</span>
+    <div><h2>형제이자 친구, 그리고 진리의 영</h2><p class="sub">육신의 삶과 오순절 이후의 현존</p></div></div>
+  <p class="summary">127편은 예수가 유란시아에서 온전하고 대표적이며 충만한 삶을 살았고, 그 모든 인간 체험이 우주 주권자의 영원한 소유가 되었다고 기술한다. 그래서 그는 우리의 이해심 많은 형제, 동정심 많은 친구, 체험 많은 주권자, 자비로운 아버지이다. 증여 아들은 새롭고 살아 있는 길을 정립하며, 승천 뒤에는 진리의 영을 부어 준다. 창조자 아들이 육신으로 하나님을 계시했다면, 진리의 영은 심정에서 창조자 아들을 계시한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-quo">유란시아서 인용 14개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s7-more"><p>본문은 나사렛 젊은이가 창조체들이 짧고 힘든 첫 생애 동안 통과하는 체험으로 무르익어 이 세상을 떠났다고 말한다. 그는 기쁨의 아이였으며 동시에 슬픔의 사람이었고, 출생에서 죽음에 이르기까지 진화하는 필사자들의 생각과 느낌, 욕구와 충동을 안다. 이 체험이 형제와 친구라는 관계의 근거이며, 그가 우리 우주의 창조자라는 사실이 주권자와 아버지라는 관계의 근거이다. 52편은 증여 아들이 세상의 필사자 인종들의 영적 고양을 위해 살고 죽으며, 그의 생애가 필사 육신 속 파라다이스 진리의 육신화라고 기술한다. 유란시아에서 새롭고 살아 있는 길의 정립은 진리일 뿐 아니라 사실의 문제였다. 루시퍼 반란 이후 중단되었던 절차가 회복되어, 오순절 이후 유란시아 필사자들은 다시 모론시아 구체로 직접 나아갈 수 있게 되었다. 임마누엘은 미가엘에게 증여의 행성 위에 진리의 영을 부어 주어 모든 정상적인 필사자가 생각 조절자의 봉사에 접근할 수 있게 하라고 당부했다. 21편은 주 아들들이 자신의 영적 현존, 곧 진리의 영으로 세계들과 소통하며 그것을 모든 육신 위에 부어 줄 수 있다고 기술한다. 194편은 이 영이 우주 아버지와 창조자 아들의 영이며, 그 주된 임무가 아버지의 사랑과 아들의 자비라는 진리를 가르치는 것이라고 밝힌다. 오순절 이후 주님은 진리를 배운 모든 신자의 체험 속에서 자기 삶을 새롭게 다시 살 수 있게 되었다. 본문은 이것을 역사의 예수가 살아 있는 체험의 신성한 아들이 된 일로 표현한다.</p></div>
+  <div class="panel" id="s7-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>127편은 예수와 우리의 관계를 어떤 네 가지 표현으로 정리합니까?</span></button><div class="answer">본문은 그를 우리의 이해심 많은 형제, 동정심 많은 친구, 체험 많은 주권자, 자비로운 아버지로 정리합니다. 앞의 둘은 그가 육신의 삶을 온전히 살아 그 체험이 그의 영원한 소유가 되었다는 사실에, 뒤의 둘은 그가 우리 우주의 창조자 아들이라는 사실에 근거합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>유란시아에서 새롭고 살아 있는 길의 정립이 사실의 문제였다는 말은 무슨 뜻입니까?</span></button><div class="answer">루시퍼 반란으로 유란시아가 고립되면서 필사자들이 죽은 뒤 맨션 세계로 직접 옮겨 가는 절차가 중단되었고, 그리스도 미가엘 시대 이전에는 모든 혼이 부활 때까지 잠들었습니다. 그러나 오순절 이후 유란시아 필사자들은 다시 모론시아 구체로 직접 나아갈 수 있게 되었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>진리의 영은 창조자 아들을 어떻게 계시합니까?</span></button><div class="answer">창조자 아들이 육신으로 사람들에게 하나님을 계시했다면, 진리의 영은 심정에서 사람들에게 창조자 아들을 계시합니다. 이 영의 주된 임무는 아버지의 사랑과 아들의 자비라는 진리를 가르치는 것이며, 오순절 이후 주님은 진리를 배운 모든 신자의 체험 속에서 자기 삶을 새롭게 다시 살 수 있게 되었습니다.</div></div></div>
+  <div class="panel" id="s7-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">127:6.13</div><div class="qtext">그리하여 세월이 흐르면서 이 나사렛 젊은이는 시간과 공간의 여러 세계에서 인간의 육신을 입고 살아가는 삶을 계속 체험하고 있다. 그는 유란시아에서 온전하고 대표적이며 충만한 삶을 산다. 그는 창조체들이 짧고 힘든 첫 생애, 즉 육신의 삶 동안 통과하는 체험으로 무르익어서 이 세상을 떠났다. 그리고 이 모든 인간 체험은 우주 주권자의 영원한 소유물이다. 그는 우리의 이해심 많은 형제요, 동정심 많은 친구요, 체험 많은 주권자이며 자비로운 아버지이다.</div></div><div class="quote"><div class="ref">127:6.15</div><div class="qtext">세상에 아기로 태어난 그는 어린 시절의 삶을 살았고, 젊은 시절과 청년기의 연속적인 단계를 통과했으며, 이제 온전한 성년의 문턱에 서 있으며, 인간 생활의 체험이 풍부하고, 인간 본성에 대한 이해가 충만하며, 인간 본성의 연약함에 대한 동정심으로 가득 차 있다. 그는 필사 창조체들의 모든 연령과 단계에 자기 파라다이스 아버지를 계시하는 신성한 기예에 전문가가 되고 있다.</div></div><div class="quote"><div class="ref">129:4.4</div><div class="qtext">사람의 아들은 최고의 기쁨에서 깊은 슬픔에 이르는 광범위한 인간 감정을 체험했다. 그는 기쁨의 아이였으며 보기 드문 훌륭한 유머의 존재였다. 마찬가지로 그는 “슬픔의 사람이며 비탄을 아는 자”였다.</div></div><div class="quote"><div class="ref">129:4.5</div><div class="qtext">예수는 출생에서 죽음에 이르기까지, 영역의 진화하고 상승하는 필사자들의 생각과 느낌, 욕구와 충동에 대해 안다. 그는 신체적, 지적, 영적 자아의 시작부터 유아기, 어린 시절, 젊은 시절, 성년기를 거쳐 죽음의 인간 체험에 이르기까지 인간의 삶을 살았다.</div></div><div class="quote"><div class="ref">52:5.4</div><div class="qtext">증여 아들은 세상의 필사자 인종들의 영적 고양을 위해 살고 죽는다. 그는 “새롭고 살아 있는 길”을 정립한다. 그의 생애는 필사 육신 속 파라다이스 진리의 육신화이며, 바로 그 진리, 곧 진리의 영이니, 그것을 아는 지식 안에서 사람들이 자유롭게 될 진리이다.</div></div><div class="quote"><div class="ref">52:5.5</div><div class="qtext">유란시아에서 이 “새롭고 살아 있는 길”의 정립은 진리뿐만 아니라 사실의 문제였다. 루시퍼 반란으로 유란시아가 고립됨에 따라 필사자들이 죽은 뒤 맨션 세계 기슭으로 직접 옮겨가는 절차가 중단되었다. 유란시아의 그리스도 미가엘 시대 이전에는 모든 혼이 섭리 시대적 혹은 특별 천년 부활이 있을 때까지 잠들었다. 모세조차 특별 부활의 때까지는 저편으로 건너가도록 허락받지 못했는데, 타락한 행성 영주 칼리가스티아가 그러한 구출에 이의를 제기했기 때문이다. 그러나 오순절 이후, 유란시아 필사자들은 다시 모론시아 구체로 직접 나아갈 수 있다.</div></div><div class="quote"><div class="ref">120:2.6</div><div class="qtext">네 증여의 행성 위에 진리의 영을 부어 주어서, 그 고립된 구체에 있는 모든 정상적인 필사자들이 우리 파라다이스 아버지의 분리된 현존, 즉 영역들의 생각 조절자들의 봉사에 즉시 그리고 완전히 접근할 수 있게 하라.</div></div><div class="quote"><div class="ref">21:5.10</div><div class="qtext">주(主) 아들들은 자신이 인격적으로 머물렀던 세계들뿐 아니라, 한 치안 아들이 자신을 증여했던 모든 세계와도 완전하게 소통하는 듯하다. 이 접촉은 그들 자신의 영적 현존, 곧 진리의 영으로 유지되며, 그들은 이를 “모든 육신 위에 부어줄” 수 있다.</div></div><div class="quote"><div class="ref">194:2.16</div><div class="qtext">4. 우주 아버지와 창조자 아들의 영—진리의 영이며, 일반적으로 우주 아들의 영으로 여겨진다.</div></div><div class="quote"><div class="ref">194:3.1</div><div class="qtext">부어진 이 아버지와 아들의 영의 주된 임무는 아버지의 사랑과 아들의 자비라는 진리를 사람들에게 가르치는 것이다.</div></div><div class="quote"><div class="ref">194:3.1</div><div class="qtext">창조자 아들은 육신으로 사람들에게 하나님을 계시했고, 진리의 영은 심정에서 사람들에게 창조자 아들을 계시한다.</div></div><div class="quote"><div class="ref">194:3.1</div><div class="qtext">예수가 지상에 있을 때 그는 하나의 인격, 곧 나사렛 예수로서 자기 삶을 살았다. “새 교사”의 내주하는 영으로서 주님은 오순절 이후로 진리를 배운 모든 신자의 체험 속에서 자기 삶을 새롭게 다시 살 수 있게 되었다.</div></div><div class="quote"><div class="ref">194:3.13</div><div class="qtext">오순절까지 종교는 사람이 하나님을 찾는 것만을 드러냈다. 오순절 이후로 사람은 여전히 하나님을 찾고 있으나, 하나님도 사람을 찾으시고 그를 찾으셨을 때 자기 영을 그 안에 거하도록 보내신다는 광경이 세상 위에 빛난다.</div></div><div class="quote"><div class="ref">194:3.19</div><div class="qtext">진리의 영이 오는 것은 인간의 심정을 정화하고, 받는 이가 하나님의 뜻과 사람들의 안녕에만 한결같은 삶의 목적을 세우도록 이끈다. 이기심이라는 물질적 영은 사심 없음이라는 이 새로운 영적 증여에 삼켜졌다. 오순절은 그때나 지금이나 역사의 예수가 살아 있는 체험의 신성한 아들이 되었음을 뜻한다.</div></div></div></div>
+</section></div></main>
+
+<footer>한국 유란시아서 독자 모임 · 인용문은 유란시아서 한글 본문 그대로이며 절 번호를 함께 표기했습니다.</footer>
+
+<div class="printbar"><button type="button" id="printBtn">PDF로 출력하기</button></div>
+
+<script>
+(function(){
+  function closestEl(el, sel){
+    while(el && el.nodeType === 1){
+      if(el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var tab = closestEl(e.target, "button.tab");
+    if(tab){
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var open = panel.className.indexOf("open") === -1;
+      panel.className = open ? panel.className + " open" : panel.className.replace(/\s*open/, "");
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      var chev = tab.getElementsByClassName("chev")[0];
+      if(chev) chev.innerHTML = open ? "\u25B4" : "\u25BE";
+      return;
+    }
+    var qbtn = closestEl(e.target, ".qa-toggle");
+    if(qbtn){
+      var ans = qbtn.nextElementSibling;
+      var o = ans.className.indexOf("open") === -1;
+      ans.className = o ? ans.className + " open" : ans.className.replace(/\s*open/, "");
+      qbtn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+  });
+  var pb = document.getElementById("printBtn");
+  if(pb) pb.addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

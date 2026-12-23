@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제48강 예수의 세 번의 전도 여행 · 유란시아서 핵심 52주 스터디</title>
+<style>
+:root{
+  --ink:#1B1B1F; --muted:#5F6270; --line:#DCDCE4; --bg:#FBFAF7; --card:#FFFFFF;
+  --indigo:#2B3A8C; --teal:#138A8A; --coral:#C0392B; --gold:#B98314; --plum:#6A3D9A; --green:#3E8E5A; --sky:#2F7FC1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+
+/* ── 머리 ── */
+header.hero{background:var(--indigo);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+  border:3px solid rgba(212,160,23,.55)}
+header.hero::before{content:"";position:absolute;right:20px;top:120px;width:96px;height:96px;border-radius:50%;background:rgba(212,160,23,.35)}
+.eyebrow{letter-spacing:.22em;font-size:12.5px;color:#C9D3F5;font-weight:700;margin:0 0 10px}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.papers{color:#A9BBF0;font-size:15px;margin:0 0 26px}
+.lead{background:rgba(255,255,255,.10);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:1.9;max-width:760px}
+
+/* ── 목차 ── */
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0}
+nav.toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus{border-color:var(--indigo);color:var(--indigo)}
+
+/* ── 절 ── */
+main{padding:34px 0 60px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 22px;
+  border-top:5px solid var(--c)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;font-size:15px;margin-right:12px;flex:none}
+.head{display:flex;align-items:flex-start}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:26px;margin:0;line-height:1.35;color:var(--c);font-weight:800}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.summary{margin:16px 0 18px;font-size:15.8px;line-height:1.95}
+
+/* ── 단추 ── */
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+button.tab{font:inherit;font-size:14px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);
+  border-radius:9px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button.tab:hover{background:var(--c);color:#fff}
+button.tab[aria-expanded="true"]{background:var(--c);color:#fff}
+button.tab .chev{font-size:11px;opacity:.8}
+.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:16px}
+.panel.open{display:block}
+
+.more p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+
+/* 질문 */
+.qa{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;background:#FCFCFE}
+.qa > .qa-toggle{width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;color:var(--ink);
+  background:none;border:0;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qa > .qa-toggle .qmark{color:var(--c);font-weight:800;flex:none}
+.qa .answer{display:none;padding:0 16px 15px 42px;font-size:15px;color:#33343C;line-height:1.9;border-top:1px solid #EFEFF4}
+.qa .answer.open{display:block;padding-top:13px}
+.qa .answer::before{content:"모범답안 ";font-weight:700;color:var(--c);font-size:13px;letter-spacing:.03em}
+
+/* 인용 */
+.quotes{counter-reset:q}
+.quote{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEEEF3;align-items:flex-start}
+.quote:last-child{border-bottom:0}
+.ref{flex:0 0 74px;width:74px;font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;padding-top:2px}
+.qtext{flex:1 1 auto}
+.qtext{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:15.3px;line-height:1.9}
+.qcount{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* 인쇄 단추 */
+.printbar{position:fixed;right:20px;bottom:20px;z-index:30}
+.printbar button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,140,.32)}
+.printbar button:hover{background:#222E70}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 40px}
+
+@media (max-width:560px){
+  .quote{display:block}
+  .ref{width:auto}
+  section.part{padding:20px 16px}
+  h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.printbar,.btns{display:none!important}
+  header.hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:3px solid var(--indigo)}
+  header.hero::after,header.hero::before{display:none}
+  .eyebrow{color:var(--indigo)}
+  .papers{color:#555}
+  .lead{background:#F4F5FA;color:#000;border-left:4px solid var(--gold)}
+  .panel{display:block!important;border-top:1px solid #ddd}
+  .qa .answer{display:block!important}
+  section.part{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .quote{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">유란시아서 핵심 52주 스터디 · 제48강</p>
+    <h1>예수의 세 번의 전도 여행</h1>
+    <p class="papers">유란시아서 146편 갈릴리에서의 첫 전도 여행 · 147편 예루살렘으로의 막간 방문 · 148편 벳세다에서의 전도사 훈련 · 149편 두 번째 전도 여행 · 150편 세 번째 전도 여행 · 196편 예수의 신앙</p>
+    <div class="lead">유란시아서 146편부터 150편은 서기 28년 1월부터 이듬해 3월까지 예수가 열두 사도와 함께 갈릴리에서 벌인 세 번의 공개 전도 여행과 그 사이의 기간을 기록한다. 첫 여행에서 사도들은 처음으로 제한 없이 설교했고, 요타파타에서는 기도에 관한 긴 강론이 있었으며, 이론에서는 예수가 의도적으로 행한 첫 기적이 일어났다. 예루살렘 막간 방문과 벳세다의 다섯 달 동안에는 전도사 학교와 병원이 운영되었고, 악과 죄와 불법의 구별, 고난의 목적, 욥에 대한 강론이 주어졌다. 둘째 여행에는 새로 훈련된 117명의 전도사가 참여했고 설명되지 않은 자발적 치유가 나타났다. 셋째 여행에서는 열 명의 여성이 사역자로 세워졌고, 여행은 고향 나사렛의 거절로 끝났다. 본문은 기적을 통해 예수에게 접근하지 말고 예수를 통해 기적에 접근하라고 권한다. 이 모든 활동의 바탕에는 196편이 기술하는 예수 자신의 살아 있는 신앙이 있었다. 이 페이지는 이 흐름을 일곱 마디로 읽는다.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례"><div class="wrap"><ol><li><a href="#s1">1. 첫 전도 여행과 요타파타의 기도 강론</a></li><li><a href="#s2">2. 이론과 가나, 나인과 엔도르</a></li><li><a href="#s3">3. 예루살렘 막간 방문</a></li><li><a href="#s4">4. 벳세다 훈련 기간의 가르침</a></li><li><a href="#s5">5. 둘째 전도 여행</a></li><li><a href="#s6">6. 셋째 전도 여행</a></li><li><a href="#s7">7. 예수의 신앙</a></li></ol></div></nav>
+
+<main><div class="wrap"><section class="part" id="s1" style="--c:var(--indigo)">
+  <div class="head"><span class="num">1</span>
+    <div><h2>첫 전도 여행과 요타파타의 기도 강론</h2><p class="sub">처음으로 허락된 자유로운 설교와 기도의 원리</p></div></div>
+  <p class="summary">갈릴리에서의 첫 공개 전도 여행은 서기 28년 1월 18일 일요일에 시작되어 약 두 달간 계속되었다. 예수와 열두 사도는 요한의 옛 사도들의 도움을 받아 림몬, 요타파타, 라마, 이론, 가나, 나인, 엔도르 등에서 복음을 전했다. 이것은 예수가 동료들에게 제한 없이 설교하도록 허락한 첫 기회였다. 요타파타에서 예수는 나다니엘의 질문에 답하여 스물네 명에게 기도에 관한 긴 강론을 했고, 본문은 이를 열여섯 가지 요점으로 요약한다. 그 중심에는 용서의 동시성, 기도가 바꾸는 것은 사람의 태도라는 점, 그리고 아버지의 뜻이 이루어지기를 구하는 기도가 있다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s1-more"><p>림몬은 한때 바빌로니아 공기의 신 람만에게 봉헌된 작은 도시였다. 주민들은 바빌로니아와 조로아스터교의 가르침을 여전히 많이 믿고 있었기에, 예수와 스물네 명은 그 오래된 믿음과 새 복음의 차이를 설명하는 데 많은 시간을 들였다. 본문은 자연 숭배자들을 한 생애 동안에 영적 이상을 흠모하는 온전한 교제로 개종시키기는 어렵다고 말한다. 이곳에서 복음을 처음 들은 토단은 나중에 그 소식을 메소포타미아와 그 너머까지 가지고 갔다. 요타파타의 강론은 기도에 관한 유란시아서의 가장 체계적인 가르침 가운데 하나이다. 마음에 의식적이고 끈질기게 불의를 품으면 혼과 창조자 사이의 기도 연결이 점진적으로 끊어진다. 알려진 하나님의 법칙과 일치하지 않는 기도는 신들에게 가증하다. 하늘 아버지는 이미 용서하셨지만, 그 용서는 사람이 동료를 용서할 때에야 개인의 종교 체험에서 실제가 된다. 기도는 시간의 지연을 피하거나 공간의 장애물을 뛰어넘는 수단이 아니며, 자아를 확대하는 기법도 아니다. 기도는 사람을 향한 신성한 태도를 바꾸지 않고, 변하지 않는 아버지를 향한 사람의 태도를 바꾼다. 자기를 위해 많이 기도하기보다 형제들의 영적 진보를 위해 더 많이 기도하라는 권고도 있다. 하나님의 모든 자녀에게 맞는 기도의 형태는 아버지의 뜻이 이루어지기를 구하는 것 하나뿐이다. 예수는 추종자들의 기도에 감사의 영이 너무 적은 것을 애석하게 여겼고, 기도한 뒤에는 잠시 침묵 속에서 기다려 내주하는 영이 말할 기회를 주라고 가르쳤다. 예배는 예배받는 존재를 점점 더 닮게 만드는 체험이다.</p></div>
+  <div class="panel" id="s1-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>첫 전도 여행이 사도들에게 특별했던 이유는 무엇입니까?</span></button><div class="answer">이 여행은 예수가 동료들에게 제한 없이 설교하도록 허락한 첫 기회였습니다. 예수는 나사렛을 피하고 가버나움과 디베랴에서 신중하라는 정도로 단지 세 번만 주의를 주었습니다. 사도들은 자유롭게 설교하고 가르칠 수 있다는 사실에 큰 만족을 느꼈고, 진심과 기쁨으로 복음을 전하고 병자를 돌보며 신자들에게 세례를 주었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>요타파타 강론에서 하나님의 용서와 사람의 용서는 어떤 관계로 설명됩니까?</span></button><div class="answer">하늘 아버지는 사람이 구하기도 전에 이미 용서하셨습니다. 그러나 그 용서는 사람이 동료를 용서하기 전까지는 그의 개인적 종교 체험에서 실제가 되지 않습니다. 하나님의 용서가 사실상 조건에 매인 것은 아니지만 체험상으로는 정확히 그런 조건이 있으며, 이 동시성은 예수가 가르친 기도 안에서 인정되었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>기도가 바꾸는 것은 무엇이라고 본문은 말합니까?</span></button><div class="answer">기도는 사람을 향한 하나님의 태도를 바꾸지 않고, 변하지 않는 아버지를 향한 사람의 태도를 바꿉니다. 또 기도는 내면의 신성한 영의 현존을 받아들이는 능력을 넓히는 중요한 요소이며, 감사를 통해 참된 예배로 이끄는 수단입니다. 그래서 자기중심적 기도보다 영적 선물과 형제들의 진보를 위한 기도가 권고됩니다.</div></div></div>
+  <div class="panel" id="s1-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">146:0.1</div><div class="qtext">갈릴리에서의 첫 공개 전도 여행은 서기 28년 1월 18일 일요일에 시작하였고, 약 두 달간 계속되었으며, 3월 17일에 가버나움으로 돌아오는 것으로 끝이 났다. 이 여행에서 예수와 열두 사도는 요한의 옛 사도들의 도움을 받아, 림몬, 요타파타, 라마, 스불론, 이론, 기스칼라, 고라신, 마돈, 가나, 나인, 엔도르에서 복음을 전하고 신자들에게 세례를 베풀었다. 이 도시들에서 그들은 머물면서 가르쳤고, 지나가는 다른 많은 작은 마을들에서도 하늘 왕국의 복음을 선포하였다.</div></div><div class="quote"><div class="ref">146:0.2</div><div class="qtext">이것은 예수가 그의 동료들에게 제한 없이 설교하도록 허락한 첫 기회였다. 이 여행 동안 그는 단지 세 번만 주의를 주었고, 그들에게 나사렛을 피하고 가버나움과 디베랴를 통과할 때는 신중히 처신하라고 권고하였다. 사도들은 마침내 제한 없이 설교하고 가르칠 수 있다는 사실에 큰 만족감을 느꼈고, 큰 진심과 기쁨으로 복음을 전하고, 병자들을 돌보며, 신자들에게 세례를 주는 일에 전념하였다.</div></div><div class="quote"><div class="ref">146:1.1</div><div class="qtext">작은 도시 림몬은 한때 바빌로니아 공기의 신 람만에게 봉헌되었다. 림몬 사람들은 초기의 바빌로니아 가르침과 후대의 조로아스터교 가르침의 많은 부분을 여전히 믿고 있었기에, 예수와 스물네 명은 이 오래된 믿음과 하늘 왕국의 새로운 복음 사이의 차이점을 명확히 설명하는 데 많은 시간을 할애했다. 이곳에서 베드로는 그의 초기 생애에서 “아론과 황금 송아지”라는 위대한 설교 중 하나를 전했다.</div></div><div class="quote"><div class="ref">146:1.2</div><div class="qtext">림몬 시민 중 많은 이가 예수의 가르침을 받아들였지만, 그들은 나중에 동료들에게 큰 어려움을 일으켰다. 자연 숭배자들을 단 한 번의 생애 동안에 영적 이상을 흠모하는 온전한 교제로 개종시키는 것은 어려운 일이다.</div></div><div class="quote"><div class="ref">146:1.4</div><div class="qtext">림몬에서 토단은 처음으로 하늘 왕국의 복음을 들었고, 그는 후에 이 소식을 메소포타미아와 그 너머까지 가지고 갔다. 그는 유프라테스 강 너머에 사는 사람들에게 기쁜 소식을 전한 최초의 인물 중 하나였다.</div></div><div class="quote"><div class="ref">146:2.2</div><div class="qtext">1. 사람의 마음속에서 의식적이고 끈질기게 불의를 품는 것은 인간 혼과 창조자 사이의 소통을 위한 영 회로의 기도 연결을 점진적으로 끊는다. 하나님은 그의 자녀의 기도를 당연히 들으시지만, 인간의 마음이 고의로 그리고 끈질기게 불의의 관념을 품을 때, 이 땅의 자녀와 하늘 아버지 사이의 인격적 교통을 점진적으로 잃게 된다.</div></div><div class="quote"><div class="ref">146:2.4</div><div class="qtext">3. 인간이 하나님-사람 소통 통로의 인간 쪽 끝을 열 때, 필사자들은 세상의 창조체들에게 끊임없이 흐르는 신성한 사역의 흐름을 즉시 접하게 한다. 인간의 마음속에서 하나님의 영이 말씀하시는 것을 들을 때, 그러한 체험에는 하나님이 그 사람의 기도를 동시에 들으신다는 사실이 내재한다. 죄의 용서조차도 이 동일한 확실한 방식으로 작동한다. 하늘에 계신 아버지께서는 너희가 그분께 구하려는 생각을 하기도 전에 이미 너희를 용서하셨지만, 그러한 용서는 너희가 동료 인간들을 용서하는 때가 되기 전까지는 너희의 개인적인 종교 체험에서 실제가 되지 않는다. 하나님의 용서는 사실상 너희가 동료를 용서하는 것에 조건이 달려 있지 않지만, 체험상으로는 정확히 그러한 조건이 달려 있다. 이 신성한 용서와 인간의 용서의 동시성의 사실은 예수가 사도들에게 가르친 기도 안에서 인정되고 서로 연결되었다.</div></div><div class="quote"><div class="ref">146:2.8</div><div class="qtext">7. 의인의 부르짖음은 하나님의 자녀가 행하는 신앙의 행위이며, 아버지의 선함과 진리와 자비의 보고의 문을 연다. 이 선한 선물들은 아들이 다가와 개인적으로 소유하기를 오래전부터 기다리고 있었다. 기도는 인간을 향한 신성한 태도를 바꾸지 않지만, 기도는 변하지 않는 아버지에 대한 인간의 태도를 변화시킨다. 기도의 동기가 그 기도에 신성한 귀로 가는 우선권을 주는 것이지, 기도하는 자의 사회적·경제적·외형적 종교적 지위가 아니다.</div></div><div class="quote"><div class="ref">146:2.9</div><div class="qtext">기도는 시간의 지연을 피하거나 공간의 장애물을 뛰어넘기 위한 수단으로 사용될 수 없다. 기도는 자아를 확대하거나 동료들에 대한 부당한 이득을 얻기 위한 기법이 되도록 설계된 것이 아니다. 철저히 이기적인 혼은 진정한 의미에서 기도할 수 없다.</div></div><div class="quote"><div class="ref">146:2.12</div><div class="qtext">11. 많은 사람은 어려움이 있을 때만 기도에 의지한다. 그러한 습관은 생각이 없고 그릇된 길로 이끄는 것이다. 참으로, 괴로울 때 기도하는 것이 좋지만, 혼이 평안할 때에도 아들로서 너희 아버지에게 말할 줄 알아야 한다. 너희의 진정한 청원은 항상 은밀하게 이루어져야 한다. 사람들에게 너희 개인적인 기도를 들려주지 말라. 감사의 기도는 예배하는 사람들의 모임에서 적절하지만, 혼의 기도는 개인적인 것이다. 하나님의 모든 자녀에게 적합한 기도의 형태는 단 하나뿐이며, 그것은 “그럼에도, 당신의 뜻이 이루어지기를”이라는 것이다.</div></div><div class="quote"><div class="ref">146:2.14</div><div class="qtext">13. 예수는 지상 생활의 길에 대한 신성한 인도를 위한 기도가 아버지의 뜻을 아는 것에 대한 청원 다음으로 중요하다고 가르쳤다. 실제로 이것은 신성한 지혜를 구하는 기도이다. 예수는 인간의 지식과 특별한 기술이 기도로 얻어질 수 있다고 가르치지 않았다. 그러나 그는 기도가 내면의 신성한 영의 현존을 받아들일 수 있는 능력을 확장하는 데 중요한 요소라고 가르쳤다. 예수는 동료들에게 영과 진리 안에서 기도하라고 가르쳤을 때, 그것은 진실로 그리고 자신의 계몽에 맞추어, 전심으로 그리고 지성적으로, 열렬히 그리고 굳건히 기도하라는 뜻이라고 설명했다.</div></div><div class="quote"><div class="ref">146:2.17</div><div class="qtext">16. 예수는 그의 추종자들에게 그들이 아버지께 기도를 드린 후에 잠시 동안 침묵 속에서 기다리며 내면에 거하는 영이 듣는 혼에게 더 잘 말할 수 있는 더 나은 기회를 제공해야 한다고 가르쳤다. 아버지의 영은 인간의 마음이 참된 예배의 태도를 취할 때 인간에게 가장 잘 말한다. 우리는 아버지의 내주하는 영의 도움과 진리의 사역을 통한 인간의 마음의 조명으로 하나님을 예배한다. 예수는 예배가 예배받는 존재를 점점 더 닮게 만드는 체험이라고 가르쳤다. 예배는 유한자가 점진적으로 접근하여 궁극적으로 무한자의 현존에 이르는, 변모시키는 체험이다.</div></div></div></div>
+</section>
+<section class="part" id="s2" style="--c:var(--teal)">
+  <div class="head"><span class="num">2</span>
+    <div><h2>이론과 가나, 나인과 엔도르</h2><p class="sub">의도적으로 행한 첫 기적과 기적을 추구하는 세대</p></div></div>
+  <p class="summary">이론에서 예수는 광산에서 지하 노동자들과 함께 일했고, 한 나병 환자를 만지며 깨끗해지라고 말해 그를 고쳤다. 본문은 이것을 예수가 의도적으로 행한 첫 소위 기적이라고 기록한다. 가나에서는 귀족 티투스의 아들이 나았지만, 본문은 이것이 자연 법칙의 과정을 미리 안 경우였다고 구별한다. 나인에서는 죽지 않은 소년을 깨웠으나 군중은 죽은 자가 일어났다고 믿었고, 엔도르에서 예수는 죽은 자의 영과의 소통에 관해 가르쳤다. 이 마디는 비슷해 보이는 사건들을 본문이 어떻게 구별하는지에 주목한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s2-more"><p>이론에서 예수는 그때까지 광부의 삶을 함께해 본 적이 없었으므로 머무는 동안 대부분의 시간을 광산에서 보냈다. 셋째 날 오후, 그의 명성을 들은 한 나병 환자가 무릎을 꿇고, 깨끗해질 수만 있다면 하늘 왕국에 들어가고 싶다고 말했다. 당시 나병 환자는 회당과 공공 예배에서 배제되었기 때문이다. 예수는 그의 매달리는 신앙에 감동되어 손을 내밀어 그를 만졌고, 그는 즉시 나았다. 예수는 아무에게도 말하지 말라고 당부했지만 그는 온 마을에 알렸고, 병자들에게 에워싸인 예수는 다음 날 마을을 떠나야 했다. 이어진 고라신과 마돈에서 복음은 거의 받아들여지지 않았고, 사도들은 예수가 다시 권능을 보여 사람들의 주의를 끌기를 원했지만 예수는 흔들리지 않았다. 가나에서는 가버나움의 귀족 티투스가 죽어 가는 아들을 위해 찾아왔다. 예수는 표적과 이적을 보지 않고는 믿지 않는 태도를 지적한 뒤, 네 아들이 살 것이라고 말했다. 열은 바로 그 시각에 떠났고 온 가족이 믿었다. 모두가 기적이라 여겼으나, 본문은 이것이 육체적 질병의 치유에 관한 기적이 아니라 예수가 세례 이후 자주 의지한 미리 아는 지식이었다고 밝힌다. 나인 성문에서 만난 과부의 외아들은 실제로 죽지 않은 상태였다. 예수가 설명했지만 군중은 죽은 자가 살아났다고 주장했고, 그 소문은 갈릴리와 유대에 퍼졌다. 엔도르에서 예수는 방황하고 반항하는 중도자들이 곧 통제될 것이며, 떠난 인간들의 영은 돌아와 살아 있는 동료와 소통하지 않는다고 설명했다.</p></div>
+  <div class="panel" id="s2-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>이론의 나병 환자 치유는 본문에서 어떤 의미를 가집니까?</span></button><div class="answer">본문은 이 정결케 함이 예수가 지금까지 의도적으로 그리고 고의적으로 행한 첫 소위 기적이었으며, 진정한 나병의 사례였다고 기록합니다. 예수는 환자의 매달리는 신앙을 보고 인간적 가슴이 감동되었고 신성한 마음이 긍휼로 움직였습니다. 그러나 그 소문 때문에 예수는 치유자로 에워싸여 마을을 떠나야 했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>가나에서 티투스의 아들이 나은 사건을 본문은 어떻게 구별합니까?</span></button><div class="answer">티투스의 가족과 친구들, 그리고 사도들까지 이 사건을 기적으로 여겼습니다. 그러나 본문은 이것이 적어도 육체적 질병의 치유에 관한 기적은 아니었으며, 자연 법칙의 과정을 미리 아는 경우였다고 말합니다. 그것은 예수가 세례 이후 자주 의지했던 바로 그러한 지식이었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>나인 사건에서 예수의 설명과 군중의 해석은 어떻게 달랐습니까?</span></button><div class="answer">예수는 소년이 실제로 죽지 않았고 깊은 잠에 빠져 있었다고 설명했습니다. 그러나 기적에 대한 기대가 높았던 군중은 죽은 자가 일어났다고 주장했고, 예수의 설명을 겸손하게 기적을 숨기는 말로 받아들였습니다. 예수는 사도들에게조차 이 점을 끝내 온전히 이해시키지 못했지만, 그들이 이 사건을 후속 기록에서 빼도록 설득했습니다.</div></div></div>
+  <div class="panel" id="s2-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">146:4.2</div><div class="qtext">이론은 그 당시 광범위한 광산이 위치한 곳이었으며, 예수는 그때까지 광부의 삶을 함께해 본 적이 없었기에, 이론에 머무르는 동안 대부분의 시간을 광산에서 보냈다. 사도들이 가정을 방문하고 공공장소에서 설교하는 동안, 예수는 광산에서 지하 노동자들과 함께 일했다.</div></div><div class="quote"><div class="ref">146:4.3</div><div class="qtext">이론에서의 셋째 날 오후 늦게, 예수가 광산에서 돌아오던 중 숙소로 가는 길에 좁은 골목길을 지나게 되었다. 그가 어떤 나병 환자의 누추한 집 근처를 지나가고 있을 때, 그 환자는 예수의 치유자로서의 명성을 듣고 있었기에, 그의 집 앞을 지나가는 예수에게 다가가 무릎을 꿇고 이렇게 말했다. “주여, 주님이 원하기만 하시면 저를 깨끗하게 하실 수 있습니다. 저는 주님의 교사들이 전한 소식을 들었고, 제가 깨끗해질 수만 있다면 하늘 왕국에 들어가고 싶습니다.” 유대인들 사이에서는 나병 환자들이 회당에 참석하거나 공공 예배에 참여하는 것이 금지되어 있었기 때문에, 그 나병 환자는 이렇게 말한 것이었다. 이 사람은 자신이 나병을 치료받지 못하면 다가오는 하늘 왕국에 받아들여질 수 없다고 진정으로 믿고 있었다. 예수가 그의 고통 속에 있는 그를 보고 매달리는 신앙의 말을 들었을 때, 그의 인간적 가슴이 감동되었고, 신성한 마음이 긍휼로 움직였다. 예수가 그를 바라보자, 그 사람은 얼굴을 땅에 대고 예배를 드렸다. 그러자 주님은 손을 내밀어 그를 만지며 말했다. “내가 원하노니, 깨끗해지라.” 그리고 즉시 그는 치유되었으며, 나병은 더 이상 그를 괴롭히지 않았다.</div></div><div class="quote"><div class="ref">146:4.5</div><div class="qtext">이 나병 환자의 정결케 함은 예수가 지금까지 의도적으로 그리고 고의적으로 행한 첫 소위 기적이었다. 그리고 이 경우는 진정한 나병의 사례였다.</div></div><div class="quote"><div class="ref">146:4.6</div><div class="qtext">이론에서 그들은 기스칼라로 이동하여 이틀 동안 복음을 전파한 후, 고라신으로 떠났으며, 그곳에서 거의 일주일 동안 기쁜 소식을 전했다. 그러나 고라신에서는 하늘 왕국을 위한 많은 신자들을 얻지 못했다. 예수가 가르친 어느 곳에서도 그의 메시지가 이토록 전반적으로 거부된 적은 없었다.</div></div><div class="quote"><div class="ref">146:5.2</div><div class="qtext">이 귀족이 가나에서 예수를 찾았을 때, 그는 예수에게 가버나움으로 서둘러 가서 그의 병든 아들을 치유해달라고 간청했다. 사도들이 숨죽이며 기대에 차 지켜보는 가운데, 예수는 병든 소년의 아버지를 바라보며 말했다. “언제까지 너희를 참아야 하겠느냐? 하나님의 권능이 너희 가운데 있지만, 너희는 표적과 이적을 보지 않고서는 믿으려 하지 않는다.” 그러나 그 귀족은 예수께 간청하며 말했다.</div></div><div class="quote"><div class="ref">146:5.2</div><div class="qtext">그리하여 티투스는 진심으로 믿게 되었고, 그의 온 가족도 믿게 되었다.</div></div><div class="quote"><div class="ref">146:5.2</div><div class="qtext">티투스의 온 가정과 친구들, 그리고 심지어 사도들까지도 이 사건을 기적이라고 여겼지만, 이것은 기적이 아니었다. 적어도 이것은 육체적 질병의 치유에 관한 기적은 아니었다. 이것은 단지 자연 법칙의 과정을 미리 아는 것에 관한 경우였으며, 예수가 그의 세례 이후 자주 의지했던 바로 그러한 지식이었다.</div></div><div class="quote"><div class="ref">146:6.1</div><div class="qtext">이 사람들은 표적을 믿었고, 그들은 기적을 추구하는 세대였다. 이때까지 갈릴리 중부와 남부의 사람들은 예수와 그의 인격적 사역에 대해 기적을 기대하게 되었다. 수십 명, 수백 명의 순전히 신경질환이나 정서적 장애로 고통받는 정직한 사람들이 예수 앞에 나왔다가 집으로 돌아가, 예수가 자기를 치유했다고 친구들에게 알렸다. 이러한 정신적 치유 사례를 이 무지하고 단순한 사람들은 신체적 치유, 곧 기적적인 치유로 여겼다.</div></div><div class="quote"><div class="ref">146:6.2</div><div class="qtext">그들의 기적에 대한 기대는 극도로 높아져서 예수가 어떤 인간의 질병도 고칠 수 있다고 생각했고, 그런 치유자라면 왜 죽은 자도 살릴 수 없겠는가 생각했다. 예수는 간청을 받으며 앞으로 나아가 상여의 덮개를 들추고 소년을 살펴보았다. 예수는 그 소년이 실제로 죽지 않았다는 것을 발견하고, 그가 있는 것이 비극을 막을 수 있음을 깨달았다.</div></div><div class="quote"><div class="ref">146:6.4</div><div class="qtext">그래서 갈릴리 전역과 유대에 예수가 과부의 아들을 죽음에서 살렸다는 소문이 퍼졌고, 이 보고를 들은 많은 사람들이 그것을 믿었다. 예수가 깨어나 일어나라고 명했을 때 과부의 아들이 실제로 죽은 것이 아니었음을, 예수는 그의 모든 사도에게조차 끝내 온전히 이해시키지 못했다. 그러나 그는 그들에게 이 사건을 후속 기록에서 제외시키도록 충분히 설득했으며, 누가만이 이 사건을 그에게 전해진 대로 기록했다. 그리고 또다시 예수가 의사로서 에워싸였기 때문에 그는 다음 날 일찍 엔도르로 떠났다.</div></div><div class="quote"><div class="ref">146:7.1</div><div class="qtext">엔도르에서 예수는 신체 치유를 구하며 몰려드는 무리로부터 며칠간 벗어날 수 있었다. 이곳에 머무는 동안 주님은 사도들을 가르치려고 사울 왕과 엔도르의 무당에 관한 이야기를 다시 들려주었다. 예수는 사도들에게, 죽은 자들의 영이라고 여겨지던 것을 자주 사칭했던 방황하고 반항하는 중도자들이 곧 통제되어 더 이상 이러한 이상한 일들을 할 수 없게 될 것이라고 분명히 말했다. 그는 추종자들에게, 그가 아버지께 돌아가고 아버지와 그가 모든 육체에 그들의 영을 부은 후에는, 이러한 반쯤 영인 존재들, 곧 이른바 부정한 영들이 더 이상 필사자들 중 약하고 악한 마음을 가진 자들을 사로잡을 수 없을 것이라고 말했다.</div></div><div class="quote"><div class="ref">146:7.2</div><div class="qtext">예수는 사도들에게 더 나아가, 떠난 인간들의 영들은 그들이 기원한 세계로 돌아와 살아 있는 동료들과 소통하지 않는다고 설명했다. 한 섭리 시대가 지나간 후에야 필사 인간의 전진하는 영이 지상으로 돌아오는 것이 가능할 것이며, 그때도 예외적인 경우에만, 그리고 행성의 영적 행정의 일부로서만 가능할 것이었다.</div></div></div></div>
+</section>
+<section class="part" id="s3" style="--c:var(--plum)">
+  <div class="head"><span class="num">3</span>
+    <div><h2>예루살렘 막간 방문</h2><p class="sub">베데스다 연못, 시몬의 집, 그리고 안식일의 주</p></div></div>
+  <p class="summary">첫 여행 뒤 예수와 사도들은 예루살렘을 방문했다. 베데스다 연못에서 요한은 예수가 치유의 기적을 행하기를 기대했지만, 예수는 고통받는 이들에게 격려와 영원한 위로의 말을 전했다. 바리새인 시몬의 집에서는 회개한 여인이 예수의 발에 향유를 부었고, 예수는 많이 용서받은 자가 많이 사랑한다고 설명했다. 가버나움으로 돌아가는 길에 밀밭에서 안식일 논쟁이 일어나자, 예수는 안식일이 사람을 위해 만들어졌다고 선언했다. 이 무렵 예루살렘의 종교 지도자들은 여섯 명의 첩자를 보내 예수의 말과 행동을 살피게 했다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s3-more"><p>베데스다는 붉은 기가 도는 물이 때때로 끓어오르는 온천이었고, 물이 요동친 뒤 가장 먼저 들어가는 사람이 낫는다는 믿음이 널리 퍼져 있었다. 열두 사도 중 가장 어린 요한은 예수가 이곳의 고통받는 사람들을 보고 기적을 행하면 온 예루살렘이 복음을 믿으리라 생각했다. 예수는 왜 자신이 선택한 길에서 벗어나도록 유혹하느냐고 물은 뒤, 모인 사람들에게 너희는 모두 하나님의 자녀이며 영원의 하나님은 너희를 사랑한다고 말했다. 오랜 세월 혼란스러운 마음의 허약함으로 고통받던 한 사람은 그 말을 듣고 침상을 들고 집으로 갔는데, 본문은 침상을 들고 걷는 일이 바로 그가 해야 할 단 한 가지 일이었다고 설명한다. 바리새인 시몬의 집에서는 예루살렘에서 매음굴 주인으로 알려졌던 한 여인이 들어와 감사의 눈물로 예수의 발을 적시고 향유를 발랐다. 시몬이 속으로 그녀를 판단하자 예수는 오백 데나리온과 오십 데나리온을 빚진 두 사람의 비유로 답했고, 그녀의 많은 죄가 용서받았기에 많이 사랑한다고 말했다. 그날 저녁 예수는 중요한 것은 진보의 속도가 아니라 그 확실성이며, 날마다 어떤 존재가 되어 가는지가 오늘 어떤 존재인지보다 무한히 더 중요하다고 가르쳤다. 동시에 그는 아버지를 죄를 눈감아 주는 방임적 부모로 오해하지 말라고 경고했다. 한편 종교 지도자들은 여섯 명의 첩자를 보내 일행을 따르게 했고, 밀밭에서 사도들이 곡식을 비벼 먹자 안식일 위반을 문제 삼았다. 예수는 다윗의 예를 들고, 안식일이 사람을 위해 만들어졌으며 사람의 아들은 안식일의 주이기도 하다고 선언했다.</p></div>
+  <div class="panel" id="s3-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>베데스다 연못에서 예수가 기적을 행하지 않은 이유는 무엇입니까?</span></button><div class="answer">요한은 기적이 온 예루살렘을 놀라게 해 복음을 믿게 하리라 기대했지만, 예수는 영원한 진리의 복음을 선포하는 대신 기적을 일으키는 것은 자신이 선택한 길에서 벗어나는 일이라고 보았습니다. 그래서 그는 병자들에게 그들이 하나님의 자녀이며 영원의 하나님이 그들을 사랑한다는 격려와 위로의 말을 전했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>시몬의 집에서 예수가 든 두 채무자 비유는 무엇을 가르칩니까?</span></button><div class="answer">오백 데나리온과 오십 데나리온을 빚진 두 사람이 모두 탕감을 받았다면 더 많이 탕감받은 자가 더 사랑한다는 것입니다. 예수는 시몬이 베풀지 않은 환대를 여인이 대신했음을 지적하며, 그녀의 많은 죄가 용서받았기에 많이 사랑하며 적게 용서받은 자는 적게 사랑하기도 한다고 설명했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>밀밭의 안식일 논쟁에서 예수는 어떤 원칙을 선언했습니까?</span></button><div class="answer">예수는 다윗과 그 일행이 진설병을 먹은 예와 율법이 안식일에 필요한 일을 허락한다는 점을 들었습니다. 그리고 안식일을 지키는 것은 옳지만 동료들의 건강과 안녕을 돌보는 것이 더 낫다고 말하며, 안식일은 사람을 위해 만들어졌고 사람이 안식일을 위해 만들어진 것이 아니라고 선언했습니다.</div></div></div>
+  <div class="panel" id="s3-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">147:3.2</div><div class="qtext">사도들은 예수가 부과한 제약들에 약간 불안해했으며, 열두 사도 중 가장 어린 요한은 특히 그러했다. 그는 예수를 연못으로 데리고 와서 모여 있는 고통받는 사람들의 모습이 주님의 긍휼에 호소하여 주님이 치유의 기적을 행하시게 되기를 기대했다. 그러면 온 예루살렘이 놀라고 하늘 왕국의 복음을 믿게 되리라고 생각했다.</div></div><div class="quote"><div class="ref">147:3.3</div><div class="qtext">너희는 하늘 아버지의 아들들이다. 시간의 속박이 너희를 괴롭히는 것처럼 보일 수 있지만 영원의 하나님은 너희를 사랑한다. 심판의 때가 오면 두려워하지 마라. 너희는 정의뿐 아니라 넘치는 자비도 발견할 것이다.</div></div><div class="quote"><div class="ref">147:3.5</div><div class="qtext">오랜 세월 낙담하여 혼란스러운 마음의 허약함으로 심하게 고통받던 한 사람이 예수의 말을 듣고 기뻐하여, 안식일임에도 불구하고 침상을 들고 집으로 떠나갔다. 이 고통받던 사람은 오랜 세월 누군가가 자신을 도와주기를 기다렸다. 그는 자신의 무력감에 너무 사로잡혀 있어서, 스스로를 돕는다는 생각을 한 번도 품어 보지 못했는데, 침상을 들고 걷는 바로 그 일이야말로 회복을 이루려면 그가 해야 할 단 한 가지 일이었음이 드러났다.</div></div><div class="quote"><div class="ref">147:5.4</div><div class="qtext">이것이 의미하는 바가 무엇이냐? 그것은 단순히 그녀의 많은 죄가 용서받았고, 이것이 그녀로 하여금 많은 사랑을 하게 했다는 것이다.</div></div><div class="quote"><div class="ref">147:5.6</div><div class="qtext">그 변화는 하늘 왕국의 복음이 초대받지도 환영받지도 못한 너의 손님의 마음속에 이미 이루어 낸 엄청난 변화에 견줄 만한 것이다.</div></div><div class="quote"><div class="ref">147:5.7</div><div class="qtext">중요한 것은 너희의 진보 속도가 아니라 그 확실성이다. 너희의 실제 성취는 너희 진보의 방향이 하나님을 향하고 있다는 사실만큼 중요하지 않다. 너희가 날마다 어떤 존재가 되어가고 있는지는 너희가 오늘 어떤 존재인가보다 무한히 더 중요하다.</div></div><div class="quote"><div class="ref">147:5.8</div><div class="qtext">작은 신앙이지만 살아 있고 성장하는 신앙을 가진 것이, 큰 지성을 가지고 세상 지혜와 영적 불신의 죽은 저장고를 가지는 것보다 훨씬 낫다.”</div></div><div class="quote"><div class="ref">147:5.9</div><div class="qtext">“나의 아버지는 그의 자녀들에게 도덕적 성장과 영적 진보를 파괴하는 자멸적이고 자살적인 행위를 용납하지 않는다. 이러한 악한 행위는 하나님의 눈에 가증한 것이다.”</div></div><div class="quote"><div class="ref">147:6.2</div><div class="qtext">따라서 예수가 가버나움으로 떠나기 전날 열린 회의에서, 그를 종교적 혐의로 체포하여 산헤드린에서 재판해야 한다는 결론을 내렸다. 이에 따라 여섯 명의 비밀 첩자 위원회가 임명되어 예수를 따라다니며 그의 말과 행동을 관찰하고, 법을 어긴 것과 신성모독의 증거를 충분히 모은 뒤 예루살렘으로 돌아가 보고하도록 지시받았다.</div></div><div class="quote"><div class="ref">147:6.4</div><div class="qtext">나의 좋은 사람들아, 안식일을 열심히 지키는 것은 옳지만, 너희 동료들의 건강과 안녕을 돌보는 것이 더 나은 일이다. 나는 안식일이 사람을 위해 만들어졌고, 사람이 안식일을 위해 만들어진 것이 아님을 선언한다.</div></div><div class="quote"><div class="ref">147:6.6</div><div class="qtext">유대 전통과 노예 같은 의식에 대한 예수의 반대는 언제나 긍정적이었다. 그것은 그가 행한 것과 그가 확언한 것에 있었다. 주님은 부정적 비난에 시간을 거의 쓰지 않았다. 그는 하나님을 아는 사람들이 죄를 짓는 방종으로 자신을 기만하지 않고 자유롭게 살아가는 것을 누릴 수 있다고 가르쳤다. 예수는 사도들에게 이렇게 말했다. “사람들아, 너희가 진리로 계몽되고 참으로 자신이 무엇을 하고 있는지 안다면 너희는 복된 자들이다. 그러나 너희가 신성한 길을 알지 못한다면, 너희는 불행한 자들이며 이미 율법을 어긴 자들이다.”</div></div></div></div>
+</section>
+<section class="part" id="s4" style="--c:var(--gold)">
+  <div class="head"><span class="num">4</span>
+    <div><h2>벳세다 훈련 기간의 가르침</h2><p class="sub">학교와 병원, 악과 죄와 불법, 고난과 욥, 그리고 죄 사함</p></div></div>
+  <p class="summary">서기 28년 5월부터 10월까지 다섯 달 동안 벳세다 바닷가에서 전도사 학교와 병원이 운영되었다. 베드로가 학교를 맡았고 시리아인 의사 엘만이 병원을 이끌었다. 예수는 자주 홀로 산에 머물며 아버지의 일을 했다. 정원의 대화에서 그는 도마에게 악과 죄와 불법을 구별해 주었고, 나다니엘과 요한에게는 고난의 원인과 욥의 이야기를 설명했다. 야영의 마지막 주간에는 지붕으로 내려온 중풍병자에게 죄가 용서받았다고 선언했다. 이 사건 뒤 예루살렘에서 온 첩자 가운데 세 명이 예수를 믿고 세례를 받았다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-quo">유란시아서 인용 13개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s4-more"><p>바닷가 야영지에는 진리를 찾는 이들과 치유를 바라는 이들 오백 명에서 천오백 명이 늘 머물렀다. 학생들은 아침에 배운 것을 오후에 회중에게 가르치고 저녁에 토론했다. 사도들은 각자의 관점을 가르쳤으며, 가르침을 통일하거나 신학 교리를 표준화해 신조를 만들려는 시도는 없었다. 이 학교에서 훈련받은 백 명이 넘는 전도사들이 나중에 칠십 인의 기반이 되었다. 엘만의 병원은 하늘 왕국의 첫 병원이라 부를 만했고, 물질적 치료와 기도와 신앙을 함께 사용했다. 본문은 이곳에서 회복된 천 명 가운데 초자연적 기적은 한 번도 없었고, 기적처럼 보인 일들은 자애로운 인격의 영향 아래 일어난 마음과 영의 변화였다고 설명한다. 예수가 아버지의 일을 한다고 말한 시간은 우주 행정의 특정 국면을 이끄는 일로 이해된다. 도마에게 예수는 악은 아버지의 뜻을 무의식적으로 어기는 것, 죄는 알고도 고의로 어기는 것, 불법은 결연하고 지속적으로 어기는 것이라고 정의했다. 인간은 본래 악하지만 반드시 죄인은 아니며, 사람은 완전에서 타락하는 존재가 아니라 신성한 완전함으로 올라가는 존재라는 것이다. 나다니엘에게는 아버지가 고의로 자녀를 고통스럽게 하지 않는다고 답했고, 요한에게는 욥의 이야기를 통해 물질적 번영이 신성한 은총의 표시가 아니며 고통이 언제나 과거 죄의 형벌은 아니라고 설명했다. 마지막 주간, 친구들이 지붕 기와를 걷고 내려보낸 중풍병자에게 예수는 네 죄가 용서받았다고 선언했고, 바리새인들 앞에서 사람의 아들이 땅에서 죄를 용서할 권세를 가졌음을 보이며 그를 일으켰다. 이 일 뒤 첩자 세 명이 예수를 믿고 세례를 받았다.</p></div>
+  <div class="panel" id="s4-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>벳세다의 전도사 학교는 어떤 방식으로 운영되었습니까?</span></button><div class="answer">학생들은 아침에 배우고 오후에 바닷가에서 회중을 가르쳤으며 저녁에는 배운 것과 가르친 것을 자유롭게 토론했습니다. 사도 교사들은 각자 복음에 대한 관점을 가르쳤고, 가르침을 동일하게 만들거나 신조를 만드는 일은 없었습니다. 예수는 매주 질문 시간에 여러 관점을 조화시켰습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수는 악, 죄, 불법을 어떻게 구별했습니까?</span></button><div class="answer">악은 아버지의 뜻을 무의식적으로 또는 의도치 않게 어기는 것으로 순종의 불완전함을 나타냅니다. 죄는 의식적으로 알고도 고의로 어기는 것으로 신성한 인도를 꺼리는 정도를 나타냅니다. 불법은 의도적이고 결연하며 지속적으로 어기는 것으로, 구원 계획을 끝까지 거부하는 정도를 나타냅니다. 자연적 자질의 불완전함은 죄가 아닙니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>욥에 대한 강론에서 예수가 바로잡은 생각은 무엇입니까?</span></button><div class="answer">물질적 번영이 신성한 은총의 증거이고 고난은 언제나 죄의 형벌이라는 생각입니다. 예수는 아버지가 가난한 자를 부유한 자만큼 사랑하시며, 인간은 시간의 사고와 악의 불완전성, 죄의 결과, 반역의 결실로 고통받지만 고통은 신성한 심판의 개인적 방문이 아니라고 설명했습니다. 욥은 잘못 이해된 고난 속에서도 하나님을 보는 비전에 이르렀습니다.</div></div></div>
+  <div class="panel" id="s4-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">148:0.3</div><div class="qtext">안드레가 사도 활동 전반을 총괄한 반면, 베드로는 전도사 학교를 전담했다.</div></div><div class="quote"><div class="ref">148:1.2</div><div class="qtext">가르침을 동일하게 만들려는 시도는 전혀 없었고, 신학 교리를 표준화하여 신조를 만드는 일도 없었다. 모두가 같은 진리를 전했지만, 각 사도는 주님의 가르침에 대한 개인적 해석을 제시했다.</div></div><div class="quote"><div class="ref">148:2.1</div><div class="qtext">우리가 알기로, 이곳에서 회복된 천 명 가운데 초자연적 치유라고 부를 만한 기적은 단 한 번도 일어나지 않았다. 그럼에도 불구하고 대부분의 환자들은 예수가 자신들을 치유했다고 쉬지 않고 선포했다.</div></div><div class="quote"><div class="ref">148:2.2</div><div class="qtext">엘만의 환자들을 위해 예수가 행한 많은 치유 사례들은 실제로 기적으로 보였지만, 우리는 그것들이, 두려움을 몰아내고 불안을 없애는 사역을 베푸는 강하고 긍정적이며 자애로운 인격의 즉각적이고 고무적인 영향 아래에서, 기대와 신앙으로 가득 찬 사람들의 체험 속에서 얼마든지 일어날 수 있는 마음과 영의 변화일 뿐이라는 가르침을 받았다.</div></div><div class="quote"><div class="ref">148:3.4</div><div class="qtext">그의 세례 때부터, 육신화한 이 우리 우주의 주권자는 우주 행정의 특정 국면을 점점 더 의식하며 활동적으로 이끌어 왔다. 우리는 예수가 이 몇 주 동안 지상 일에의 참여를 줄이는 가운데, 직접적인 동료들에게 드러나지 않은 어떤 방식으로, 광대한 우주의 운영을 맡은 높은 영 지성체들을 지도하는 일에 종사했으며, 인간 예수는 그러한 자신의 활동을 “아버지의 일을 하는 것”으로 지칭하기를 선택했다고 늘 생각해 왔다.</div></div><div class="quote"><div class="ref">148:4.3</div><div class="qtext">“악은 신성한 법, 곧 아버지의 뜻을 무의식적으로 또는 의도치 않게 어기는 것이다. 악은 또한 아버지의 뜻에 대한 순종의 불완전함의 척도이다.</div></div><div class="quote"><div class="ref">148:4.4</div><div class="qtext">“죄는 신성한 법, 곧 아버지의 뜻을 의식적으로, 알고도, 고의로 어기는 것이다. 죄는 신성한 인도를 받고 영적으로 인도되기를 꺼리는 정도의 척도이다.</div></div><div class="quote"><div class="ref">148:4.5</div><div class="qtext">“불법은 신성한 법, 곧 아버지의 뜻을 의도적이고, 결연하게, 지속적으로 어기는 것이다. 불법은 아버지께서 인격 생존을 위해 세우신 사랑의 계획과 아들들의 자비로운 구원 사역을 끝까지 거부하는 정도의 척도이다.</div></div><div class="quote"><div class="ref">148:4.8</div><div class="qtext">“인간은 본래 악하다. 그러나 반드시 죄인인 것은 아니다.</div></div><div class="quote"><div class="ref">148:5.3</div><div class="qtext">“그러나, 나의 아들아, 너는 아버지가 고의로 그의 자녀들을 고통스럽게 하지 않는다는 것을 알아야 한다.</div></div><div class="quote"><div class="ref">148:6.2</div><div class="qtext">아브라함의 자손들이 오래도록 전해 온 가르침에 따르면, 그러한 물질적 번영은 신성한 은총을 보여 주는 더없이 충분한 증거였다. 그러나 그러한 물질적 소유와 일시적 번영은 하나님의 은총을 나타내지 않는다.</div></div><div class="quote"><div class="ref">148:6.11</div><div class="qtext">마지막으로, 인간은 지상에서 하늘의 의로운 통치에 대한 반역을 불법적으로 고집한 데 대한 결실을 스스로 거둔다.</div></div><div class="quote"><div class="ref">148:9.2</div><div class="qtext">그러나 중풍병자는 포기하지 않고 친구들에게 사다리를 가져오게 하여, 예수가 말하는 방의 지붕으로 올라가 기와를 걷어낸 뒤, 줄을 사용하여 그를 침대째로 주님 앞에 내려보냈다. 예수가 그들이 한 일을 보고 말씀을 멈추었으며, 방 안에 있던 사람들은 병자와 그의 친구들의 끈기에 감탄했다.</div></div></div></div>
+</section>
+<section class="part" id="s5" style="--c:var(--coral)">
+  <div class="head"><span class="num">5</span>
+    <div><h2>둘째 전도 여행</h2><p class="sub">자발적 치유, 균형 잡힌 성품, 두려움 대신 사랑</p></div></div>
+  <p class="summary">둘째 전도 여행은 서기 28년 10월 3일에 시작되어 거의 석 달 동안 계속되었고, 열두 사도와 새로 훈련된 117명의 전도사가 참여했다. 예수는 의도적으로 기적을 행하지 않았지만, 백 명 이상이 그에 의해 무의식적으로 치유되었다. 본문은 이를 사람의 신앙, 창조자 아들의 연민, 아버지의 뜻이라는 세 영향력의 결과로 본다. 예수는 분노와 균형 잡힌 성품, 그리고 두려움 대신 사랑을 가르쳤고, 종교 지도자들의 적대감은 더 커졌다. 본문은 이 무렵 예수의 명성이 치유자로서의 명성에서 점점 영적 도움을 주는 교사로서의 명성으로 바뀌어 갔다고 기술한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-quo">유란시아서 인용 14개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s5-more"><p>이 여행 동안 베드로와 다른 사도들은 각각 열두 명가량의 전도사들과 다녔고, 예수는 야고보와 요한만 데리고 하루에 두 도시를 방문하며 전도사들의 일을 살폈다. 다윗 세베데는 벳세다에 영구 본부를 두고 사자 봉사를 운영했다. 자발적 치유에 관해 예수는 사도들에게 설명하지 않았고, 몇 차례 내게서 권능이 나간 것을 느낀다고 말했을 뿐이다. 본문은 영적 유익을 위해 치유를 끈질기게 구한 사람의 살아 있는 신앙, 거의 무한한 창조적 치유 권능을 지닌 창조자 아들의 연민, 그리고 아버지의 뜻이 함께할 때 치유가 일어났다고 보며, 그 설명을 창조자 아들이 원하고 영원 아버지가 뜻하시는 것은 존재하게 된다는 법칙에서 찾는다. 한편 두로의 한 부유한 과부처럼 오직 육체적 치료만을 원해 돈으로 하나님의 권능을 사려 한 사람도 있었다. 사람들은 예수가 미신과 종교적 편견에서 자유로우며, 깨끗한 손이 아니라 깨끗한 마음을 참된 종교의 표징으로 삼는다는 것을 보았다. 그는 전투적인 혁명가가 아니라 진보적인 진화론자였다. 저녁 수업에서 예수는 분노가 영적 본성의 지배가 실패한 정도를 나타낸다고 말했고, 어떤 덕목도 극단에 이르면 악덕이 될 수 있다며 절제와 균형을 가르쳤다. 시몬 젤로테스에게는 만족이 신앙의 확신과 아들됨의 보증에서 온다고 답했다. 가말라에서는 빌립에게 주를 두려워함의 의미가 두려움에서 경외로, 이제 사랑으로 자라야 한다고 설명했다. 그가 선언한 왕국에는 높고 강한 왕이 없으며 그것은 신성한 가족이다. 같은 시기 예루살렘의 종교 지도자들은 세 첩자의 이탈로 더욱 불안해져 예수를 종교적 범죄자로 처형해야 한다고 확신하게 되었다.</p></div>
+  <div class="panel" id="s5-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>둘째 여행에서 나타난 자발적 치유를 본문은 어떻게 설명합니까?</span></button><div class="answer">본문은 세 가지 영향력이 함께 있었다고 봅니다. 영적 유익을 위해 치유를 끈질기게 구한 사람의 강력하고 살아 있는 신앙, 육신화한 창조자 아들의 크나큰 공감과 연민, 그리고 아버지가 달리 뜻하지 않으면 필요와 권능이 하나가 되는 아버지의 뜻입니다. 이때 치유는 인간 예수가 의식하지 못한 채 일어났지만 그의 신성한 본성은 즉시 인식했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수가 가르친 균형 잡힌 성품의 요점은 무엇입니까?</span></button><div class="answer">예수는 지나친 전문화로 삶이 편협해지는 것을 비판하고, 어떤 덕목도 극단에 이르면 악덕이 될 수 있다고 지적했습니다. 과도한 연민은 감정적 불안정으로, 열정은 광신으로, 용기와 신앙은 무모함으로, 신중함은 비겁함으로 이어질 수 있다고 경고했습니다. 동료들을 감동시킨 것은 그의 삶 자체가 이 가르침의 실례였다는 점입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>빌립의 질문에 예수는 주를 두려워함을 어떻게 설명했습니까?</span></button><div class="answer">예수는 그 말이 시대마다 다른 의미를 가졌고 두려움에서 고뇌와 공포를 거쳐 경외와 존경에 이르렀다고 설명했습니다. 이제 그는 사람들을 경외에서 인식과 깨달음과 감사를 통해 사랑으로 이끌고자 했습니다. 그는 두려움 대신 사랑, 슬픔 대신 기쁨, 공포 대신 신뢰를 전하러 왔다고 말했습니다.</div></div></div>
+  <div class="panel" id="s5-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">149:0.1</div><div class="qtext">둘째 갈릴리 공개 전도 여행은 서기 28년 10월 3일 일요일에 시작되어 거의 석 달 동안 계속되었고, 12월 30일에 끝났다. 이 노력에 참여한 이들은 예수와 그의 열두 사도였으며, 새로 모집된 117명의 전도사단과 여러 다른 관심 있는 사람들의 도움을 받았다.</div></div><div class="quote"><div class="ref">149:1.1</div><div class="qtext">이번 여행에서 예수는 의도적으로 이른바 기적적인 치유를 행하지 않았다. 그럼에도 불구하고, 많은 사람들이, 치유를 찾아 나서도록 그들을 몰아간 강렬한 신앙의 재생시키는 힘으로 인해 건강과 행복을 되찾았다.</div></div><div class="quote"><div class="ref">149:1.5</div><div class="qtext">1. 치유를 끈질기게 추구하는 인간의 마음속에 강력하고 지배적이며 살아 있는 신앙이 존재했다는 것과, 그러한 치유가 순전히 신체적 회복보다는 영적 유익을 위해 소원되었다는 사실.</div></div><div class="quote"><div class="ref">149:1.6</div><div class="qtext">2. 그러한 인간 신앙과 함께, 육신화하고 자비가 지배하는 창조자 하나님의 아들의 크나큰 공감과 연민이 존재했다는 것. 그는 실제로 자신 안에 거의 무한하고 시간을 초월한 창조적 치유 권능과 특권을 지니고 있었다.</div></div><div class="quote"><div class="ref">149:1.7</div><div class="qtext">만약 인간의 필요와 그것을 충족시킬 수 있는 신성한 권능 사이의 접촉에서 아버지가 달리 뜻하지 않으면, 그 둘은 하나가 되었고, 치유는 인간 예수가 의식하지 못한 채 일어났으나 그의 신성한 본성에 의해 즉시 인식되었다.</div></div><div class="quote"><div class="ref">149:2.7</div><div class="qtext">하지만 너희는 이런 소위 기적적인 사건들을 통해 예수에게 접근해서는 안 된다. 기적을 통해 예수에게 접근하는 실수를 범하지 말고, 예수를 통해 기적에 접근하는 법을 배워야 한다.</div></div><div class="quote"><div class="ref">149:2.10</div><div class="qtext">예수가 사람들과 어울렸을 때, 그들은 그가 그 시대의 미신으로부터 완전히 자유롭다는 것을 발견했다. 그는 종교적 편견에서 자유로웠으며, 결코 편협하지 않았다. 그는 마음속에 사회적 적대감과 같은 것을 가진 적이 없었다.</div></div><div class="quote"><div class="ref">149:2.11</div><div class="qtext">예수는 깨끗한 손이 아닌 깨끗한 마음을 참된 종교의 표징으로 대담하게 대체함으로써 모든 조상의 가르침을 초월했다. 그는 전통 대신 실체를 두었고, 모든 허영과 위선의 가식을 쓸어버렸다.</div></div><div class="quote"><div class="ref">149:2.11</div><div class="qtext">그는 전투적인 혁명가가 아니라, 진보적인 진화론자였다. 그는 마땅히 있어야 할 우월한 것을 동료들에게 동시에 제공할 때에만, 기존의 것을 허무는 일에 나섰다.</div></div><div class="quote"><div class="ref">149:4.2</div><div class="qtext">“분노는 물질적 나타남으로서, 영적 본성이 지적 본성과 육체 본성을 합한 것을 지배하는 데 실패한 정도를 대체로 나타낸다. 분노는 관용하는 형제 사랑이 부족하고, 그에 더하여 자기 존중과 자기 통제가 부족함을 드러낸다.</div></div><div class="quote"><div class="ref">149:4.3</div><div class="qtext">예수는 어떤 덕목도 극단에 이르면 악덕이 될 수 있음을 지적하며, 언제나 절제와 일관성을 설파하고, 인생 문제의 균형 잡힌 조정을 가르쳤다.</div></div><div class="quote"><div class="ref">149:6.3</div><div class="qtext">“‘주를 두려워하라’는 말은 시대마다 다른 의미를 가졌으며, 두려움에서 시작하여 고뇌와 공포를 거쳐 경외와 존경에 이르렀다. 이제 나는 너희를 경외에서 인식과 깨달음과 감사를 통해 사랑으로 이끌고자 한다.</div></div><div class="quote"><div class="ref">149:6.5</div><div class="qtext">나는 두려움 대신 사랑을, 슬픔 대신 기쁨을, 공포 대신 신뢰를, 억지 섬김과 무의미한 의식 대신 사랑과 감사의 예배를 세상에 전하기 위해 왔다.</div></div><div class="quote"><div class="ref">149:3.3</div><div class="qtext">그들은 예수를 종교적 범죄자이자 유대인의 신성한 율법의 핵심 가르침을 위반한 자로 체포하고, 유죄 판결을 내려 처형해야 한다고 확신했다.</div></div></div></div>
+</section>
+<section class="part" id="s6" style="--c:var(--green)">
+  <div class="head"><span class="num">6</span>
+    <div><h2>셋째 전도 여행</h2><p class="sub">여성 전도단, 미신의 반박, 구원의 선물, 나사렛의 거절</p></div></div>
+  <p class="summary">셋째 전도 여행은 서기 29년 1월에 시작되어 칠 주 동안 계속되었다. 그 직전 예수는 열 명의 여성을 하늘 왕국의 사역자로 세웠고, 본문은 이를 모든 여성을 영원히 해방시키는 선언이라 부른다. 디베랴에서 예수는 점성술과 부적, 꿈 해석 같은 미신을 조목조목 반박했고, 수넴에서는 구원이 하나님의 선물이라고 가르쳤다. 사도들을 둘씩 보낸 뒤 일행은 나사렛에 모였으나, 고향 사람들은 예수를 거절하고 절벽에서 밀어 죽이려 했다. 이 일로 사도들은 하늘 왕국이 고통과 실망을 통해서만 이루어진다는 것을 깨닫기 시작했다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-quo">유란시아서 인용 13개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s6-more"><p>예수가 세운 열 명은 나사렛 회당 차잔의 딸 수산나, 헤롯의 청지기 쿠자의 아내 요안나, 안드레와 베드로의 큰누나 마르다, 엘만의 딸 나산타 등이었고, 뒤에 마리아 막달레나와 레베카가 더해졌다. 그들은 수산나를 지도자로, 요안나를 회계로 뽑고 스스로 자금을 조달했다. 여성이 회당의 주요 층에도 들어가지 못하던 시대에 이것은 사도들에게도 큰 충격이었고 온 나라가 술렁였다. 막달라에서 이 여성들은 악한 장소에 자유롭게 들어가 복음을 전했고, 그 결과 마리아 막달레나가 하늘 왕국에 귀의해 가장 효과적인 복음 교사가 되었다. 예수의 생애 마지막 비극의 날, 사도 한 명을 빼고 모두 도망갔을 때에도 이 여성들은 모두 그 자리에 있었다. 디베랴의 안식일 저녁, 밝은 새 별에 관한 안드레의 질문에 예수는 인간 미신 전체를 논의했다. 별들의 경로는 인간사와 무관하고, 죽은 자의 영은 돌아오지 않으며, 부적과 성물과 제비뽑기와 꿈 해석과 우상은 영적 세계에 영향을 주지 못한다. 영적 세계와 소통하는 유일한 길은 아버지의 내주하는 영, 아들의 부어진 영, 무한 영의 영향력이라는 영 부여물이다. 수넴에서 라헬의 질문에 예수는 복음을 믿고 신성한 용서를 받아들이며 신앙으로 내주하는 영을 인식하라고 답했다. 의로운 삶은 구원의 조건이 아니라 이미 구원받은 아들됨의 자연스러운 열매이다. 사도들은 둘씩 짝지어 이스라엘 집의 잃어버린 양들에게 보내졌다. 나사렛 회당에서 예수는 신명기와 이사야를 읽고 이 성서 구절들이 오늘 성취되었다고 말했지만, 사람들은 그를 요셉의 아들이라 조롱했다. 시몬 젤로테스의 전술적 실수로 폭도 심리가 일어났고, 무리는 예수를 절벽으로 끌고 갔으나 그가 돌아서서 걷자 길을 비켰다. 사도들은 환상이 깨진 진지한 설교자로 벳세다에 다시 모였다.</p></div>
+  <div class="panel" id="s6-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>여성 전도단의 임명이 당시에 놀라운 일이었던 이유는 무엇입니까?</span></button><div class="answer">당시 여성은 회당의 주요 층에 들어가지 못하고 여성 갤러리에만 머물렀으며, 율법의 말씀을 여성에게 전하느니 불태우는 것이 낫다는 랍비의 가르침도 있었습니다. 그런 시대에 예수는 열 명의 여성을 복음의 권한 있는 교사로 공식 임명했습니다. 본문은 이를 모든 여성을 영원히 해방시키는 선언으로 보며, 더 이상 남성이 여성을 영적 열등자로 볼 수 없게 되었다고 기술합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수는 무엇을 해야 구원을 받느냐는 질문에 어떻게 답하라고 했습니까?</span></button><div class="answer">하늘 왕국의 복음을 믿고, 신성한 용서를 받아들이고, 신앙을 통해 내주하는 하나님의 영을 인식하라고 답하라 했습니다. 그 수용이 사람을 하나님의 아들로 만듭니다. 구원은 하나님의 선물이며, 의로운 삶은 구원받기 위한 조건이 아니라 영으로 거듭난 아들됨의 삶이 맺는 자연스러운 열매입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>나사렛의 거절에서 셋째 여행은 어떤 교훈을 남겼습니까?</span></button><div class="answer">예수는 은혜의 변화가 그 혜택을 받는 자들의 살아 있는 신앙에 대한 응답으로 이루어진다고 말했고, 기적 요구에 응하지 않았습니다. 사도들의 분노 섞인 대응은 폭도 심리를 부추겼습니다. 이 일로 사도들은 하늘 왕국이 많은 고통과 쓰라린 실망을 통해서만 이루어진다는 것을 깨닫기 시작했고, 개선 십자군이 아니라 침착하고 진지한 설교자로 다시 모였습니다.</div></div></div>
+  <div class="panel" id="s6-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">150:1.1</div><div class="qtext">예수가 그의 지상 생애와 관련하여 행한 모든 대담한 일들 중에서 가장 놀라운 것은 1월 16일 저녁에 갑작스럽게 한 다음과 같은 발표였다.</div></div><div class="quote"><div class="ref">150:1.2</div><div class="qtext">이 열 명은 수산나를 그들의 지도자로, 요안나를 회계로 선출했다. 이때부터 그들은 스스로 자금을 조달했으며, 다시는 유다에게서 지원을 받지 않았다.</div></div><div class="quote"><div class="ref">150:1.3</div><div class="qtext">그 당시, 여성들이 회당의 주요 층에 들어가는 것이 허락되지 않고 여성 갤러리에만 국한되었던 시대에, 그들이 새로운 하늘 왕국 복음의 권한 있는 교사로 인정받는 것을 보는 것은 매우 놀라운 일이었다.</div></div><div class="quote"><div class="ref">150:1.3</div><div class="qtext">예수가 이 열 명의 여성을 복음을 가르치고 섬기는 일에 따로 세우면서 내린 훈시는 모든 여성을, 그리고 영원히, 해방시키는 해방 선언이었다. 이제 더 이상 남성은 여성을 자신의 영적 열등자로 볼 수 없었다.</div></div><div class="quote"><div class="ref">150:2.3</div><div class="qtext">마리아 막달레나는 이 열두 명의 여성 전도사 가운데 가장 효과적인 복음 교사가 되었다. 그녀는 회심한 지 약 사 주 후 요타파타에서 레베카와 함께 그러한 봉사를 위해 따로 세워졌다. 마리아와 레베카는 이 무리의 다른 이들과 함께 예수의 지상 생애의 남은 기간 동안, 억압받는 자매들의 계몽과 고양을 위해 충실하고 효과적으로 일했다. 그리고 예수의 생애의 마지막 비극적인 사건이 벌어졌을 때, 사도들 중 한 명을 제외한 모두가 도망갔지만, 이 여성들은 모두 그곳에 있었고, 한 명도 예수를 부인하거나 배신하지 않았다.</div></div><div class="quote"><div class="ref">150:3.3</div><div class="qtext">1. 하늘의 별들이 움직이는 경로는 지구에서 인간 생활의 사건과 아무런 관련이 없다. 천문학은 과학의 정당한 추구이지만, 점성술은 미신적인 오류의 덩어리로, 하늘 왕국의 복음에서 설 자리가 없다.</div></div><div class="quote"><div class="ref">150:3.7</div><div class="qtext">5. 제비뽑기는 여러 사소한 문제를 해결하는 데 편리할 수 있지만, 신성한 뜻을 드러내는 방법으로 설계된 것은 아니다. 그러한 결과는 순전히 물질적 우연의 문제이다. 영적 세계와 소통하는 유일한 방법은 인류에게 주어진 영 부여물, 즉 아버지의 내주하는 영과, 아들의 부어진 영, 그리고 무한 영의 전재하는 영향력 안에 포함되어 있다.</div></div><div class="quote"><div class="ref">150:3.10</div><div class="qtext">8. 선한 영이나 악한 영은 흙, 나무, 금속의 물질적 상징 안에 거할 수 없다. 우상은 그것들이 만들어진 물질 그 이상도 이하도 아니다.</div></div><div class="quote"><div class="ref">150:5.3</div><div class="qtext">“구원은 아버지의 선물이며, 그의 아들들에 의해 계시된다. 너희가 신앙으로 받아들이면, 너희는 신성한 본성에 참여하게 되며, 하나님의 아들이나 딸이 된다.</div></div><div class="quote"><div class="ref">150:5.5</div><div class="qtext">“너희는 구원을 살 수도 없고, 의로움을 얻을 수도 없다. 구원은 하나님의 선물이며, 의로움은 하늘 왕국에서 아들됨이라는 영으로 거듭난 삶의 자연스러운 열매이다.</div></div><div class="quote"><div class="ref">150:9.2</div><div class="qtext">“나는 내가 자란 이 도시의 사람들을 사랑하며, 너희 모두가 하늘 왕국에 들어가는 것을 기뻐할 것이다. 그러나 하나님의 일을 행하는 것은 내가 결정할 수 있는 것이 아니다. 은혜의 변화는 그 혜택을 받는 자들의 살아 있는 신앙에 대한 응답으로 이루어진다.”</div></div><div class="quote"><div class="ref">150:9.4</div><div class="qtext">이처럼 격렬하게 끝난 셋째 공개 전도 여행은 예수를 따르는 모든 이들에게 숙연하게 하는 영향을 미쳤다. 그들은 주님의 가르침 가운데 일부가 뜻하는 바를 깨닫기 시작했으며, 하늘 왕국이 많은 고통과 쓰라린 실망을 통해서만 이루어질 것이라는 사실을 점점 깨달아 갔다.</div></div><div class="quote"><div class="ref">150:9.5</div><div class="qtext">그들은 이 일요일 아침에 나사렛을 떠났고, 각기 다른 길로 여행하다가 결국 모두 3월 10일 목요일 정오까지 벳세다에 모였다. 그들은 열정에 넘쳐 모든 것을 정복하는 개선 십자군 무리가 아니라, 환상이 깨진 채 진리의 복음을 전하는 침착하고 진지한 설교자들로서 모였다.</div></div></div></div>
+</section>
+<section class="part" id="s7" style="--c:var(--sky)">
+  <div class="head"><span class="num">7</span>
+    <div><h2>예수의 신앙</h2><p class="sub">예수에 대한 종교가 아니라 예수의 종교</p></div></div>
+  <p class="summary">196편은 세 번의 여행에서 드러난 가르침의 바탕을 예수 자신의 신앙에서 찾는다. 그의 신앙은 전통적이지도 단순히 지적이지도 않고 전적으로 개인적이며 순전히 영적이었다. 그는 아이가 부모를 신뢰하듯 하나님을 신뢰했고, 그것을 성숙한 성인의 지적 용기와 결합했다. 예수는 제자들에게 자신을 믿으라고 요구하지 않고 자신과 함께 믿으라고 요구한다. 본문은 예수에 대한 종교를 설교할 수 있지만 반드시 예수의 종교를 살아야 한다고 말한다. 세 번의 여행에서 드러난 가르침은 이 신앙이 밖으로 나타난 모습으로 읽을 수 있다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s7-more"><p>예수는 필사 존재의 기복을 모두 겪었지만 하나님의 보살핌과 인도의 확실성을 종교적으로 의심한 적이 없었다. 그의 신앙은 내주하는 조절자의 활동에서 태어난 통찰의 산물이었다. 그는 하나님을 거룩하고 공정하며 위대할 뿐 아니라 참되고 아름답고 선한 분으로 보았고, 이 속성들을 하늘 아버지의 뜻으로 통합했다. 그는 적대적인 세상과 싸우는 혼처럼 신앙에 매달리지 않았고, 신앙을 어려움 속의 위로나 절망 속의 보상으로 삼지도 않았다. 본문은 예수의 위대한 공헌이 새로운 관념을 많이 계시한 데보다 하나님을 향한 새롭고 더 높은 유형의 살아 있는 신앙을 인간적으로 보여 준 데 있다고 평가한다. 강한 신앙이 흔히 광신으로 기우는 것과 달리, 그의 신앙은 균형 잡힌 지적 판단을 결코 끌고 가지 않았다. 그의 기도는 종교적 의무가 아니라 영적 태도의 진실한 표현이었다. 그의 신앙은 아이의 신뢰와 같은 순수함에 이르렀지만 결코 유치하지 않았다. 예수를 따른다는 것은 그의 종교적 신앙을 개인적으로 공유하고, 인간을 위한 비이기적 봉사라는 그의 삶의 영에 참여하는 것이다. 본문은 예수가 하나님의 뜻을 행하고 인간 형제단을 섬기는 개인적 체험의 종교를 창시했지만, 후대의 종교는 영화롭게 된 그리스도에 대한 숭배를 세우면서 분투하는 갈릴리의 인간 예수를 거의 놓쳤다고 기술한다. 예수의 생애는 가장 낮은 영 수준에서 가장 높은 신성 가치로 나아가는 새롭고 살아 있는 길이다. 현대인에게 가장 큰 도전은 마음에 내주하는 신성한 관찰자와 더 나은 교통을 이루는 일이며, 그러한 체험이 하나님 의식을 이룬다.</p></div>
+  <div class="panel" id="s7-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수의 신앙은 어떤 성격을 가졌습니까?</span></button><div class="answer">그의 신앙은 전통적이지도 단순히 지적이지도 않고 전적으로 개인적이며 순전히 영적이었습니다. 내주하는 조절자의 활동에서 태어난 통찰의 산물이었고, 어려움 속의 위로나 보상이 아니라 하늘 아버지의 현존 안에서 사는 살아 있는 체험이었습니다. 아이 같은 신뢰와 성인의 지적 용기가 결합되어 있었기에 아이 같았지만 결코 유치하지 않았습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수를 믿는 것과 예수와 함께 믿는 것은 어떻게 다릅니까?</span></button><div class="answer">본문은 예수가 제자들에게 자신을 믿으라고 요구하지 않고 자신과 함께 믿으라고 요구한다고 기술합니다. 곧 하나님 사랑의 실체를 믿고 하늘 아버지와의 아들됨이 주는 안전을 완전한 신뢰로 받아들이는 것입니다. 그가 믿은 것을 믿을 뿐 아니라 그가 믿은 대로 믿는 것이 나를 따르라는 요구의 완전한 의미입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>예수에 대한 종교와 예수의 종교를 본문은 어떻게 구별합니까?</span></button><div class="answer">예수의 종교는 하나님의 뜻을 행하고 인간 형제단을 섬기는 개인적 체험으로 이루어진 종교입니다. 예수에 대한 종교는 영화롭게 된 예수가 예배의 대상이 되고 신성한 그리스도를 믿는 신자들로 형제단이 구성되는 종교입니다. 본문은 후자를 설교할 수는 있지만 반드시 전자를 살아야 한다고 말하며, 두 개념을 통합하지 못한 것을 유감으로 여깁니다.</div></div></div>
+  <div class="panel" id="s7-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">196:0.1</div><div class="qtext">예수는 하나님에 대한 숭고하고 전심의 신앙을 누렸다. 그는 필사 존재가 겪는 일상의 기복을 모두 체험했으나, 하나님의 보살핌과 인도의 확실성을 종교적으로 의심한 적은 없었다. 그의 신앙은 신성한 현존, 곧 내주하는 조절자의 활동에서 태어난 통찰의 산물이었다. 그의 신앙은 전통적이지도, 단순히 지적이지도 않았고, 전적으로 개인적이며 순전히 영적이었다.</div></div><div class="quote"><div class="ref">196:0.2</div><div class="qtext">인간 예수는 하나님을 거룩하고 공정하며 위대할 뿐 아니라, 참되고 아름답고 선한 분으로 보았다. 그는 이 모든 신성한 속성을 마음속에서 “하늘 아버지의 뜻”으로 통합했다.</div></div><div class="quote"><div class="ref">196:0.3</div><div class="qtext">예수가 인간 체험의 가치에 기여한 위대한 공헌은 그가 하늘 아버지에 대해 새로운 관념을 많이 계시한 데 있지 않고, 오히려 그가 하나님을 향한 새롭고 더 높은 유형의 살아 있는 신앙을 이토록 웅장하고 인간적으로 보여준 데 있었다. 이 우주의 모든 세계에서, 어느 한 필사자의 생애에서도 하나님이 나사렛 예수의 인간 체험 안에서처럼 이렇게 살아 있는 실체가 된 적은 없다.</div></div><div class="quote"><div class="ref">196:0.11</div><div class="qtext">예수는 아이가 부모를 신뢰하듯 하나님을 신뢰했다.</div></div><div class="quote"><div class="ref">196:0.12</div><div class="qtext">그가 한때 “너희가 어린아이와 같이 되지 않으면 왕국에 들어갈 수 없다”고 말한 것은 이상한 일이 아니다.</div></div><div class="quote"><div class="ref">196:0.13</div><div class="qtext">예수는 제자들에게 자신을 믿으라고 요구하지 않고, 자신과 함께 믿으라고 요구한다. 하나님 사랑의 실체를 믿고, 하늘 아버지와의 아들됨의 확신이 주는 안전을 완전한 신뢰로 받아들이라고 요구한다. 주님은 모든 추종자가 그의 초월적 신앙을 완전히 함께 나누기를 원한다. 예수는 추종자들에게 그가 믿은 것을 믿을 뿐 아니라 그가 믿은 대로 믿도록 아주 감동적으로 도전했다. 이것이 그의 단 하나의 최고 요구인 “나를 따르라”의 완전한 의미이다.</div></div><div class="quote"><div class="ref">196:1.3</div><div class="qtext">“예수를 따른다”는 것은 그의 종교적 신앙을 개인적으로 공유하고, 인간을 위한 비이기적 봉사라는 주님의 삶의 영에 참여하는 것을 의미한다. 인간 생활에서 가장 중요한 것 중 하나는 예수가 무엇을 믿었는지를 찾아내고, 그의 이상을 발견하며, 그의 숭고한 삶 목적의 성취를 위해 노력하는 것이다. 모든 인간 지식 중 가장 가치 있는 것은 예수의 종교적 삶과 그가 그것을 어떻게 살았는지를 아는 것이다.</div></div><div class="quote"><div class="ref">196:1.5</div><div class="qtext">왕국 신자들의 목표는 육신 안에서 예수의 외적 삶을 문자 그대로 모방하는 것이 아니라, 그의 신앙을 공유하는 것이어야 한다. 그가 하나님을 신뢰했듯이 하나님을 신뢰하고, 그가 인간을 믿었듯이 인간을 믿어야 한다.</div></div><div class="quote"><div class="ref">196:2.1</div><div class="qtext">예수에 대한 종교를 설교할 수는 있지만, 반드시 예수의 종교를 살아야 한다.</div></div><div class="quote"><div class="ref">196:2.4</div><div class="qtext">그는 이렇게 하여 모든 필사자가 그와 같이 인간에서 신성으로 상승할 수 있는 새롭고 살아 있는 길이 되었다.</div></div><div class="quote"><div class="ref">196:2.6</div><div class="qtext">예수는 하나님의 뜻을 행하고 인간 형제단을 섬기는 개인적 체험으로 이루어진 종교를 창시했다. 바울은 영화롭게 된 예수가 예배의 대상이 되고 형제단이 신성한 그리스도를 믿는 동료 신자들로 구성된 종교를 창시했다.</div></div><div class="quote"><div class="ref">196:3.34</div><div class="qtext">현대인에게 가장 큰 도전은 인간 마음에 내주하는 신성한 관찰자와 더 나은 교통을 이루는 일이다. 육신 안에서 인간의 가장 큰 모험은 자기 의식의 경계를 배아 상태인 혼 의식의 희미한 영역을 통해 앞으로 나아가, 영 의식의 경계, 곧 신성한 현존과의 접촉에 이르려는 균형 잡히고 건전한 노력에 있다.</div></div></div></div>
+</section></div></main>
+
+<footer>한국 유란시아서 독자 모임 · 인용문은 유란시아서 한글 본문 그대로이며 절 번호를 함께 표기했습니다.</footer>
+
+<div class="printbar"><button type="button" id="printBtn">PDF로 출력하기</button></div>
+
+<script>
+(function(){
+  function closestEl(el, sel){
+    while(el && el.nodeType === 1){
+      if(el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var tab = closestEl(e.target, "button.tab");
+    if(tab){
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var open = panel.className.indexOf("open") === -1;
+      panel.className = open ? panel.className + " open" : panel.className.replace(/\s*open/, "");
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      var chev = tab.getElementsByClassName("chev")[0];
+      if(chev) chev.innerHTML = open ? "\u25B4" : "\u25BE";
+      return;
+    }
+    var qbtn = closestEl(e.target, ".qa-toggle");
+    if(qbtn){
+      var ans = qbtn.nextElementSibling;
+      var o = ans.className.indexOf("open") === -1;
+      ans.className = o ? ans.className + " open" : ans.className.replace(/\s*open/, "");
+      qbtn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+  });
+  var pb = document.getElementById("printBtn");
+  if(pb) pb.addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

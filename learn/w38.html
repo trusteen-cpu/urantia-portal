@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제38강 최종자 기원, 구성, 그리고 우주적 운명 · 유란시아서 핵심 52주 스터디</title>
+<style>
+:root{
+  --ink:#1B1B1F; --muted:#5F6270; --line:#DCDCE4; --bg:#FBFAF7; --card:#FFFFFF;
+  --indigo:#2B3A8C; --teal:#138A8A; --coral:#C0392B; --gold:#B98314; --plum:#6A3D9A; --green:#3E8E5A; --sky:#2F7FC1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+
+/* ── 머리 ── */
+header.hero{background:var(--indigo);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+  border:3px solid rgba(212,160,23,.55)}
+header.hero::before{content:"";position:absolute;right:20px;top:120px;width:96px;height:96px;border-radius:50%;background:rgba(212,160,23,.35)}
+.eyebrow{letter-spacing:.22em;font-size:12.5px;color:#C9D3F5;font-weight:700;margin:0 0 10px}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.papers{color:#A9BBF0;font-size:15px;margin:0 0 26px}
+.lead{background:rgba(255,255,255,.10);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:1.9;max-width:760px}
+
+/* ── 목차 ── */
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0}
+nav.toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus{border-color:var(--indigo);color:var(--indigo)}
+
+/* ── 절 ── */
+main{padding:34px 0 60px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 22px;
+  border-top:5px solid var(--c)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;font-size:15px;margin-right:12px;flex:none}
+.head{display:flex;align-items:flex-start}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:26px;margin:0;line-height:1.35;color:var(--c);font-weight:800}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.summary{margin:16px 0 18px;font-size:15.8px;line-height:1.95}
+
+/* ── 단추 ── */
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+button.tab{font:inherit;font-size:14px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);
+  border-radius:9px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button.tab:hover{background:var(--c);color:#fff}
+button.tab[aria-expanded="true"]{background:var(--c);color:#fff}
+button.tab .chev{font-size:11px;opacity:.8}
+.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:16px}
+.panel.open{display:block}
+
+.more p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+
+/* 질문 */
+.qa{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;background:#FCFCFE}
+.qa > .qa-toggle{width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;color:var(--ink);
+  background:none;border:0;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qa > .qa-toggle .qmark{color:var(--c);font-weight:800;flex:none}
+.qa .answer{display:none;padding:0 16px 15px 42px;font-size:15px;color:#33343C;line-height:1.9;border-top:1px solid #EFEFF4}
+.qa .answer.open{display:block;padding-top:13px}
+.qa .answer::before{content:"모범답안 ";font-weight:700;color:var(--c);font-size:13px;letter-spacing:.03em}
+
+/* 인용 */
+.quotes{counter-reset:q}
+.quote{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEEEF3;align-items:flex-start}
+.quote:last-child{border-bottom:0}
+.ref{flex:0 0 74px;width:74px;font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;padding-top:2px}
+.qtext{flex:1 1 auto}
+.qtext{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:15.3px;line-height:1.9}
+.qcount{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* 인쇄 단추 */
+.printbar{position:fixed;right:20px;bottom:20px;z-index:30}
+.printbar button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,140,.32)}
+.printbar button:hover{background:#222E70}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 40px}
+
+@media (max-width:560px){
+  .quote{display:block}
+  .ref{width:auto}
+  section.part{padding:20px 16px}
+  h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.printbar,.btns{display:none!important}
+  header.hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:3px solid var(--indigo)}
+  header.hero::after,header.hero::before{display:none}
+  .eyebrow{color:var(--indigo)}
+  .papers{color:#555}
+  .lead{background:#F4F5FA;color:#000;border-left:4px solid var(--gold)}
+  .panel{display:block!important;border-top:1px solid #ddd}
+  .qa .answer{display:block!important}
+  section.part{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .quote{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">유란시아서 핵심 52주 스터디 · 제38강</p>
+    <h1>최종자 기원, 구성, 그리고 우주적 운명</h1>
+    <p class="papers">유란시아서 31편 최종자 군단 · 112편 인격의 생존 · 113편 운명의 세라핌 수호자 · 117편 최상 하나님</p>
+    <div class="lead">유란시아서 31편은 필사 최종자 군단을 시간의 상승하는 조절자 융합 필사자들의 현재 알려진 목적지라고 소개하고, 112편은 유란시아에서 일시적으로 결합한 필사자와 생각 조절자가 어떻게 영원히 하나가 되는지를 설명한다. 최종자는 시간과 공간에서 시험받고 참됨이 입증된 혼들, 곧 우주의 진화적 소금이며, 오직 파라다이스 삼위일체에게만 충성을 서약하는 자치 단체를 이룬다. 1차 최종자 군단은 하보나 원주민, 중력 사자, 영화롭게 된 필사자, 입양된 세라핌, 영화롭게 된 물질 아들, 영화롭게 된 중도 창조체의 여섯 집단으로 이루어지고, 선임 주 건축자는 이를 포함한 일곱 최종성 군단을 감독한다. 필사자는 최종적 선택과 하나됨의 인가를 거쳐 조절자와 융합하고, 영 실존의 여섯째 단계에 이르지만 일곱째 단계는 아직 남아 있다. 최종자는 최상위의 체험적 자녀로서 지금 시간의 우주들에서 봉사하며, 본문은 그들이 바깥 공간의 우주들에서 행정을 맡을 운명이라고 믿는다. 이 페이지는 일곱 마디로 그 흐름을 정리한다.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례"><div class="wrap"><ol><li><a href="#s1">1. 최종자의 기원: 조절자 융합</a></li><li><a href="#s2">2. 최종자의 본질과 군단의 결성 목적</a></li><li><a href="#s3">3. 하보나 원주민과 중력 사자</a></li><li><a href="#s4">4. 필사자, 세라핌, 물질 아들, 중도 창조체</a></li><li><a href="#s5">5. 초월자와 일곱 최종성 군단</a></li><li><a href="#s6">6. 최종자의 형성 과정</a></li><li><a href="#s7">7. 최종자의 역할과 우주적 운명</a></li></ol></div></nav>
+
+<main><div class="wrap"><section class="part" id="s1" style="--c:var(--indigo)">
+  <div class="head"><span class="num">1</span>
+    <div><h2>최종자의 기원: 조절자 융합</h2><p class="sub">유란시아에서 시작해 하나님과 인간이 하나가 되기까지</p></div></div>
+  <p class="summary">112편은 진화 행성을 인간이 기원하는 구체이자 상승 생애가 시작되는 첫 세계로 소개하며, 유란시아가 그 출발점이라고 말한다. 이곳에서 필사자와 생각 조절자는 일시적으로 결합하고, 필사자가 성실히 시간의 경주를 달려 신앙의 최종 목표에 이르면 둘은 영원히 결합한다. 본문은 이 융합을 하나님과 인간을 하나로 만드는 신비라고 부른다. 융합한 순간부터 상승자는 진화적 창조체의 지위를 가지며, 인격에 관한 모든 문제에서 인간이 조절자를 능가한다. 그리고 그 운명은 파라다이스 최종자 군단이다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s1-more"><p>112편 서두는 필사자에게 완전한 안내자가 주어졌다고 말한다. 내주하는 조절자와 영원히 결합하는 것이 시대들의 보상이며, 그때 비로소 현재의 필사 상태가 단지 입구에 불과한 진정한 삶, 곧 상승하는 생애가 시작된다. 이 모든 시대와 성장 단계를 통해 변하지 않는 한 부분이 있는데, 그것이 변화 가운데서도 영속하는 인격이다. 7장은 융합이 이전에는 잠재적이기만 했던 영원한 실제성들, 곧 신성의 특질 고정, 과거 영원의 체험과 기억, 불멸성, 제한된 잠재적 절대성의 한 국면을 인격에 부여한다고 기술한다. 융합은 대개 상승자가 지역 체계에 있을 때 이루어지며, 맨션 세계나 체계 본부에서, 때로는 별자리나 지역 우주 수도에서 일어난다. 본문은 조절자가 인격을 얻은 것인지 인간이 불멸성을 얻은 것인지 묻고, 둘 다 아니라고 답한다. 그들은 함께 최상위의 상승하는 인격들의 독특한 계층의 구성원을 이루었다는 것이다. 이 결합된 존재의 파라다이스 본부는 디비닝턴이 아니라 어쎈딩톤이며, 최종자 군단에 이르는 모든 여정에서 상승 필사자로 분류된다. 조절자도 필사자도 서로의 완전한 협력 없이는 그 목표에 이를 수 없으며, 본문은 이 동반 관계를 이 우주 시대의 가장 매혹적인 현상 가운데 하나로 평가한다. 그리고 필사자의 몸이 실로 흙이라는 사실을 인정하면서도, 참으로 원한다면 체험의 최상 하나님의 자녀요 파라다이스 아버지의 신성한 아들로서 봉사하게 된다고 말한다.</p></div>
+  <div class="panel" id="s1-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>112편은 필사자의 상승 생애가 어디에서 시작되며 무엇이 그 연속성을 보장한다고 말합니까?</span></button><div class="answer">진화 행성들이 인간이 기원하는 구체이며 유란시아가 그 출발점입니다. 이곳에서 필사자와 생각 조절자가 일시적으로 결합합니다. 수많은 시대와 성장 단계를 지나는 동안에도 절대적으로 변하지 않는 한 부분, 곧 변화 가운데서도 영속하는 인격이 있어서 이 생애의 연속성을 보장합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>조절자와 융합한 존재는 조절자가 인격을 얻은 것입니까, 인간이 불멸성을 얻은 것입니까?</span></button><div class="answer">본문은 둘 다 아니라고 답합니다. 그들은 함께 최상위의 상승하는 인격들의 독특한 계층의 구성원을 이룹니다. 다만 인간 쪽이 인격을 처음 누렸기 때문에 인격에 관한 모든 문제에서는 인간이 조절자를 능가하며, 이 결합된 존재는 최종자 군단에 이를 때까지 상승 필사자로 분류됩니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>필사자의 동물적 기원과 최종자의 운명은 본문에서 어떻게 연결됩니까?</span></button><div class="answer">본문은 필사자가 지상의 동물적 기원을 지녔고 몸이 실로 흙이라는 사실을 인정합니다. 그러나 참으로 뜻하고 원한다면 시대들의 유산이 그들의 것이 되며, 언젠가 체험의 최상 하나님의 자녀요 모든 인격의 파라다이스 아버지의 신성한 아들로서 온 우주에서 봉사하게 된다고 말합니다. 기원의 낮음이 운명의 높이를 막지 않는다는 것입니다.</div></div></div>
+  <div class="panel" id="s1-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">112:0.1</div><div class="qtext">진화 행성들은 인간이 기원하는 구체들이며, 상승하는 필사자의 생애가 시작되는 첫 세계들이다. 유란시아는 너희의 출발점이다. 여기서 너희와 너희의 신성한 생각 조절자가 일시적으로 하나로 결합한다. 너희는 완전한 안내자를 부여받았다. 그러므로 너희가 성실히 시간의 경주를 달려 신앙의 최종 목표에 도달한다면, 시대들의 보상은 너희의 것이 될 것이다. 너희는 내주하는 조절자와 영원히 결합될 것이다. 그때 너희는 진정한 삶, 곧 현재의 필사 상태가 단지 그 입구에 불과한 상승하는 생애를 시작할 것이다. 그리고 너희 앞에 펼쳐진 영원 속에서 최종자로서 숭고하고 진보적인 사명을 시작할 것이다. 그리고 이 모든 연속된 시대들과 진화적 성장의 단계들을 통하여, 너희 안에는 절대적으로 변하지 않는 한 부분이 있다. 그것은 변화 가운데서도 영속하는 인격이다.</div></div><div class="quote"><div class="ref">112:7.1</div><div class="qtext">생각 조절자와의 융합은 이전에는 잠재적이기만 했던 영원한 실제성들을 인격에 부여한다. 이러한 새로운 부여물 중에는 신성의 특질 고정, 과거 영원의 체험과 기억, 불멸성, 그리고 제한된 잠재적 절대성의 한 국면이 포함될 수 있다.</div></div><div class="quote"><div class="ref">112:7.2</div><div class="qtext">너희가 일시적 형태로 지상 여정을 다 마치면, 더 나은 세계의 해안에서 깨어나게 될 것이며, 결국 신실한 조절자와 영원한 포옹 속에서 하나가 될 것이다. 이 융합은 하나님과 인간을 하나로 만드는 신비, 유한한 창조체 진화의 신비를 이루지만, 그것은 영원히 진실하다. 융합은 어쎈딩톤의 신성한 구체의 비밀이며, 신의 영과 융합을 체험한 존재들 외에는 어떤 창조체도 시간의 창조체가 파라다이스 신의 영과 영원히 하나가 되었을 때 결합되는 실제 가치를 이해할 수 없다.</div></div><div class="quote"><div class="ref">112:7.3</div><div class="qtext">조절자와의 융합은 대개 상승자가 자신의 지역 체계에 거주하고 있을 때 이루어진다. 그것은 본래의 행성에서 자연사를 초월하며 발생할 수 있고, 맨션 세계들 중 어느 곳에서나, 또는 체계의 본부에서 일어날 수 있다. 때로는 별자리에 머무르는 시기까지 지연될 수 있으며, 특별한 경우에는 지역 우주의 수도에 있을 때까지 이루어지지 않을 수도 있다.</div></div><div class="quote"><div class="ref">112:7.9</div><div class="qtext">승리한 조절자가 인류에 대한 장엄한 봉사를 통해 인격을 획득했는가, 아니면 용감한 인간이 조절자를 닮고자 하는 성실한 노력으로 불멸성을 얻었는가? 둘 다 아니다. 그들은 함께 최상위의 상승하는 인격들의 독특한 계층 중 하나의 구성원 진화를 이루었다. 그 인격은 언제나 봉사할 수 있고, 신실하며, 효율적인 존재로, 더 큰 성장과 발달의 후보자가 된다. 그는 끊임없이 위로 올라가며 결코 그치지 않는 최상의 상승을 계속하게 될 것이다. 하보나의 일곱 회로를 모두 지나, 한때 지상에서 시작된 혼이 파라다이스에서 아버지의 실제 인격을 예배하는 자세로 인정하는 순간까지 계속된다.</div></div><div class="quote"><div class="ref">112:7.10</div><div class="qtext">이 모든 장엄한 상승 동안, 생각 조절자는 상승 필사자의 미래와 완전한 영적 안정의 신성한 보증이다. 동시에 필사자의 자유 의지의 현존은 조절자에게 신성하고 무한한 본성을 해방할 영원한 통로를 제공한다. 이제 이 두 정체성은 하나가 되었으며, 시간이나 영원의 어떤 사건도 인간과 조절자를 다시 분리할 수 없다. 그들은 영원히 융합되었으며, 분리될 수 없다.</div></div><div class="quote"><div class="ref">112:7.11</div><div class="qtext">조절자 융합 세계들에서 신비의 관찰자의 운명은 상승 필사자와 동일하다. 곧 파라다이스 최종자 군단이다. 조절자도 필사자도 서로의 완전한 협력과 신실한 도움이 없이는 그 독특한 목표에 도달할 수 없다. 이 놀라운 동반 관계는 이 우주 시대의 모든 우주적 현상 중에서 가장 매혹적이고 놀라운 것 중 하나이다.</div></div><div class="quote"><div class="ref">112:7.12</div><div class="qtext">조절자와 융합한 순간부터 상승자의 지위는 진화적 창조체로서의 지위를 가진다. 인간 구성원이 인격을 처음으로 누렸기 때문에, 인격에 대한 모든 문제에서 인간이 조절자를 능가한다. 이 융합된 존재의 파라다이스 본부는 디비닝턴이 아닌 어쎈딩톤이며, 이 독특한 하나님과 인간의 결합은 최종자 군단에 이르는 모든 여정에서 상승 필사자로서 분류된다.</div></div><div class="quote"><div class="ref">112:7.15</div><div class="qtext">살아남은 필사자들의 현재 알려진 운명은 파라다이스 최종자 군단이다. 이것은 또한 그들의 필사자 동반자와 영원한 연합을 이루는 모든 생각 조절자들의 운명 목표이기도 하다. 현재 파라다이스 최종자들은 대우주 전역에서 여러 사업을 수행하고 있지만, 우리는 일곱 초우주가 빛과 생명 속에 정착하고, 유한 하나님이 지금 이 최상 신을 둘러싸고 있는 신비에서 마침내 나왔을 때, 그들이 더욱 최상의 다른 과업들을 맡게 될 것이라고 추측한다.</div></div><div class="quote"><div class="ref">112:7.19</div><div class="qtext">참으로 너희 필사자들은 지상의 동물적 기원을 지녔으며, 너희의 몸은 실로 흙이다. 그러나 너희가 실제로 뜻한다면, 너희가 참으로 원한다면, 시대들의 유산이 분명 너희의 것이 될 것이며, 너희는 언젠가 온 우주에서 너희의 참된 성품, 곧 체험의 최상 하나님의 자녀요 모든 인격의 파라다이스 아버지의 신성한 아들로서 봉사할 것이다.</div></div><div class="quote"><div class="ref">31:0.1</div><div class="qtext">필사 최종자 군단은 시간의 상승하는 조절자 융합 필사자들의 현재 알려진 목적지이다. 그러나 이 군단에 배정된 다른 집단들도 있다. 1차 최종자 군단은 다음 존재들로 이루어진다.</div></div></div></div>
+</section>
+<section class="part" id="s2" style="--c:var(--teal)">
+  <div class="head"><span class="num">2</span>
+    <div><h2>최종자의 본질과 군단의 결성 목적</h2><p class="sub">우주의 진화적 소금, 자치하는 단체, 아버지의 약속</p></div></div>
+  <p class="summary">31편은 최종자들을 진화적 창조계의 별개 계층으로 보고, 시간과 공간에서 시험받고 참됨이 입증되어 쌓여 가는 혼들, 곧 우주의 진화적 소금이라고 부른다. 그들은 영원히 악에 굴하지 않고 죄로부터 안전하다. 군단은 상승 생애의 연합 체험에 맞추어 조직되며, 모든 단원은 평등하게 받아들여지지만 개체성은 사라지지 않는다. 최종자들은 지도자를 스스로 뽑는 자치 단체이며, 충성 서약은 오직 파라다이스 삼위일체에게만 바친다. 112편은 융합으로 아버지가 인간에게 신성을 부여하겠다는 약속을 완성했다고 말한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-quo">유란시아서 인용 10개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s2-more"><p>최종자 군단은 공간 세계들의 작업 연합에 따라, 그리고 길고 파란 많은 상승 생애 내내 얻은 연합 체험에 맞추어 조직된다. 이 군단에 받아들여진 모든 상승 창조체는 평등하게 받아들여지지만, 그 높여진 평등이 개체성을 없애거나 인격적 정체성을 파괴하는 일은 없다. 그래서 유버사의 저자들은 최종자와 소통할 때 그가 상승 필사자인지, 하보나 원주민인지, 입양된 세라핌인지, 중도 창조체인지, 물질 아들인지 곧바로 분별할 수 있다고 말한다. 본문은 이 집단의 미래 조직이 어떤 성질일지 전혀 모른다고 하면서도 현재의 모습은 분명히 기술한다. 최종자들은 영구 지도자, 주기 지도자, 임무 지도자와 감독자를 스스로 뽑으며, 어떤 외부 영향도 그들의 방침에 미칠 수 없다. 유버사의 존재들은 그들을 직접 관리하거나 통제하지 않지만, 최종자들은 절대적으로 충성하며 모든 계획에 언제나 협조한다. 군단이 결성되는 이유에 대해 본문은 여러 방향에서 말한다. 112편은 조절자와의 융합으로 우주 아버지가 물질적 창조체에게 자신을 선물하겠다는 약속을 완성했고, 이제 인간은 하나님과의 동반 관계에 내재하는 한계 없는 가능성을 실현하기 시작한다고 기술한다. 31편은 엄청난 상승 훈련과 긴 우주 수련이 더 큰 신뢰의 시험과 더 숭고한 책임의 봉사를 감당하게 하려고 계획된 것임이 틀림없다고 추론한다. 40편은 이 필사자들이 아버지로부터 완전하라는 명령을 받았으며, 조절자 융합 필사자에게 우주적 봉사의 생애가 활짝 열려 있다고 말한다.</p></div>
+  <div class="panel" id="s2-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>31편이 최종자를 우주의 진화적 소금이라고 부르는 근거는 무엇입니까?</span></button><div class="answer">최종자들은 시간과 공간에서 시험받고 참됨이 입증되어 쌓여 가는 혼들이기 때문입니다. 그들의 안정성은 처음부터 주어진 것이 아니라 진화적 체험과 시험을 거쳐 입증된 것이며, 그 결과 그들은 영원히 악에 굴하지 않고 죄로부터 안전합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>최종자 군단 안에서 평등과 개체성은 어떤 관계에 있습니까?</span></button><div class="answer">군단에 받아들여진 모든 상승 창조체는 평등하게 받아들여집니다. 그러나 이 높여진 평등이 개체성을 없애거나 인격적 정체성을 파괴하는 일은 결코 없습니다. 그래서 유버사의 저자들은 최종자와 소통할 때 그가 상승 필사자인지, 하보나 원주민인지, 세라핌인지 곧바로 분별할 수 있다고 말합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 최종자 군단이 결성되는 이유를 어떻게 설명합니까?</span></button><div class="answer">112편은 융합으로 우주 아버지가 인간에게 신성을 영원히 부여하겠다는 약속을 성취했다고 말하고, 최종자 군단이 필사자와 조절자 모두의 운명 목표라고 기술합니다. 31편은 그토록 긴 상승 훈련이 더 큰 신뢰의 시험과 더 숭고한 책임의 봉사를 위해 계획된 것임이 틀림없다고 추론합니다.</div></div></div>
+  <div class="panel" id="s2-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">31:0.8</div><div class="qtext">영화롭게 된 존재들의 이 여섯 집단이 영원한 운명을 지닌 이 독특한 단체를 이룬다. 우리는 그들의 미래 일을 안다고 생각하지만 확실하지는 않다. 필사 최종자 군단은 파라다이스에서 동원되고 있고, 지금은 공간의 우주들에 그토록 널리 사역하며 빛과 생명에 정착한 세계들을 다스리고 있지만, 그들의 미래 목적지는 지금 조직되고 있는 바깥 공간의 우주들임이 틀림없다. 적어도 유버사에서는 그렇게 추측한다.</div></div><div class="quote"><div class="ref">31:0.9</div><div class="qtext">이 군단은 공간 세계들의 작업 연합에 따라, 그리고 길고 파란 많은 상승 생애 내내 얻은 연합 체험에 맞추어 조직된다. 이 군단에 받아들여진 모든 상승 창조체는 평등하게 받아들여지지만, 이 높여진 평등이 개체성을 없애거나 인격적 정체성을 파괴하는 일은 결코 없다. 우리는 최종자와 소통할 때 그가 상승 필사자인지, 하보나 원주민인지, 입양된 세라핌인지, 중도 창조체인지, 물질 아들인지 곧바로 분별할 수 있다.</div></div><div class="quote"><div class="ref">31:0.12</div><div class="qtext">이 비범한 집단의 미래 조직이 어떤 성질일지 우리는 전혀 모르지만, 최종자들은 지금 전적으로 자치하는 단체이다. 그들은 자기들의 영구 지도자, 주기 지도자, 임무 지도자와 감독자를 스스로 뽑는다. 어떤 외부 영향도 결코 그들의 방침에 미칠 수 없으며, 그들의 충성 서약은 오직 파라다이스 삼위일체에게만 바쳐진다.</div></div><div class="quote"><div class="ref">31:0.13</div><div class="qtext">최종자들은 파라다이스, 초우주들, 지역 우주들, 그리고 모든 부문 수도에 자기들의 본부를 둔다. 그들은 진화적 창조계의 별개 계층이다. 우리는 그들을 직접 관리하거나 통제하지 않지만, 그들은 절대적으로 충성하며 우리의 모든 계획에 언제나 협조한다. 그들은 참으로 시간과 공간에서 시험받고 참됨이 입증되어 쌓여 가는 혼들, 곧 우주의 진화적 소금이며, 영원히 악에 굴하지 않고 죄로부터 안전하다.</div></div><div class="quote"><div class="ref">31:3.2</div><div class="qtext">우리 유버사의 존재들은 시간의 상승 필사자들의 “최종성 운명”을 알지 못한다. 현재 그들은 파라다이스에 거주하며 빛과 생명의 군단에서 임시로 봉사하지만, 그토록 엄청난 상승 훈련 과정과 그토록 긴 우주 수련은 그들이 훨씬 더 큰 신뢰의 시험과 더 숭고한 책임의 봉사를 감당할 자격을 갖추게 하려고 계획된 것임이 틀림없다.</div></div><div class="quote"><div class="ref">112:7.7</div><div class="qtext">이러한 융합된 존재들은 두 가지 형태로 우주에 반응한다. 그들은 세라핌과 완전히 다르지 않은 분리된 모론시아 개인들이면서, 또한 파라다이스 최종자 계층의 잠재적 존재이기도 하다.</div></div><div class="quote"><div class="ref">112:7.13</div><div class="qtext">조절자가 상승 필사자와 융합하게 되면, 그 조절자의 번호는 초우주 기록에서 말소된다. 디비닝턴의 기록에서는 무엇이 일어나는지 나는 알지 못하지만, 그 조절자의 등록부가 최종자 군단의 우두머리 대행인 그랜드판다의 안쪽 궁정의 비밀 원으로 옮겨진다고 추측한다.</div></div><div class="quote"><div class="ref">112:7.14</div><div class="qtext">조절자와의 융합으로, 우주 아버지는 물질적 창조체에게 자신을 선물하겠다는 약속을 완성했다. 그는 인간에게 신성을 영원히 부여하겠다는 약속을 성취하고 계획을 완성했다. 이제 인간은 하나님과의 이 최상의 동반 관계에 내재하는 한계 없는 가능성을 실현하고 실제화하려는 시도를 시작하게 된다.</div></div><div class="quote"><div class="ref">40:7.4</div><div class="qtext">이들은 우주 아버지로부터 “내가 완전한 것 같이 너희도 완전하라”는 명령을 받은 필사자들이다. 아버지는 너희에게 자신을 증여하고 너희 안에 자신의 영을 두었다. 그러므로 그는 너희에게 궁극적 완전을 요구한다. 시간의 필사 구체들로부터 영원의 신성한 영역들로 인간이 상승하는 서술은 나의 임무에 포함되지 않은 흥미로운 이야기이지만, 이 숭고한 모험은 필사 인간의 최상의 연구가 되어야 한다.</div></div><div class="quote"><div class="ref">40:7.5</div><div class="qtext">우주 아버지의 단편과 융합하는 것은 궁극적인 파라다이스 도달에 대한 신성한 보증에 해당하며, 그러한 조절자 융합 필사자들은 모두 하보나 회로들을 통과하고 파라다이스에서 하나님을 발견하는 유일한 인간 계층이다. 조절자 융합 필사자에게는 우주적 봉사의 생애가 활짝 열려 있다. 어떤 운명의 존엄과 성취의 영광이 너희 각자를 기다리고 있는가! 너희를 위해 무엇이 이루어졌는지 너희는 온전히 인식하는가? 너희 앞에 펼쳐진 영원한 성취의 높은 정상들의 웅대함을 이해하는가? 이른바 “눈물의 골짜기”를 지나 미천한 인생길을 지금 터벅터벅 걷고 있는 너희조차도?</div></div></div></div>
+</section>
+<section class="part" id="s3" style="--c:var(--plum)">
+  <div class="head"><span class="num">3</span>
+    <div><h2>하보나 원주민과 중력 사자</h2><p class="sub">완전하게 태어난 자와 인격화된 조절자</p></div></div>
+  <p class="summary">1차 최종자 군단은 여섯 집단으로 이루어진다. 그 가운데 하보나 원주민은 직접적이고 신성한 창조로 생긴 완전한 존재로서, 천으로 된 중대마다 한 명씩 받아들여져 완전함 속에 태어난 자의 관점을 제공한다. 그리하여 최종자들은 완전한 것과 완전해진 것을 모두 포함한다. 중력 사자는 디비닝턴 출신의 변형되고 인격화된 조절자로, 그랜드판다의 관할 아래 1차 최종자 군단에만 배정되며 최종자의 지휘를 받는다. 두 존재 모두 상승 필사자와 깊은 유대를 맺는다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s3-more"><p>중앙 우주의 순례자 훈련 학교에서 교사로 봉사하는 하보나 원주민 가운데 많은 이가 상승 필사자들에게 크게 애착을 갖게 되고, 필사 최종자 군단의 미래 일과 운명에 큰 흥미를 느낀다. 파라다이스의 행정 본부에는 그랜드판다의 동료가 주재하는 하보나 지원자 등록부가 있으며, 그 대기 명단은 매우 길다. 하보나 원주민들은 진화 존재들과 연계하여 체험적 발달을 이루어야 하는데, 이 발달이 우주 아버지의 영의 단편을 수여받을 수용 능력을 만든다. 군단은 일시적 봉사를 위해 천으로 된 중대 단위로 조직되며, 하보나 원주민 하나와 중력 사자 하나에 상승 창조체 997이 함께한다. 동원은 중대 단위로 하지만 최종성 서약은 개별적으로 하며, 하보나 원주민도 똑같은 서약을 하고 영원히 소속된다. 본문은 최종자가 될 가능성을 이 완전한 종족들의 최상의 모험 가운데 하나라고 기술한다. 중력 사자들에 대해서는 유버사의 누구도 그 본성을 설명하려 들지 않는다. 다만 그들이 고도로 인격적이고 신성하며 감동적일 만큼 이해심이 많다는 것, 그리고 모든 에너지와 회로와 중력까지 활용하는 초시간적 기법을 지닌 것 같다는 것을 말한다. 필사 최종자들은 시간과 공간을 거스를 수 없지만, 그렇게 할 수 있는 존재들이 그들과 연합하여 지휘를 받는다. 각 중대에는 우두머리 사자 하나가 소집되고, 그에게 동료 사자 999로 된 영구 참모진이 배정된다. 하나는 아버지의 단편이 직접 인격화된 것이고 다른 하나는 아버지의 단편과 융합한 창조체 인격이므로, 둘은 서로에게 깊은 애정을 품게 된다.</p></div>
+  <div class="panel" id="s3-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>하보나 원주민이 최종자 군단에 가져오는 고유한 기여는 무엇입니까?</span></button><div class="answer">그들은 직접적이고 신성한 창조로 생긴 완전한 존재로서, 완전함과 신성한 충만함 속에 태어난 자의 관점을 제공합니다. 그래서 최종자 군단은 진화를 거쳐 완전해진 상승자와 처음부터 완전한 하보나 원주민을 함께 품어, 체험적 실존의 두 국면인 완전한 것과 완전해진 것을 모두 포함하게 됩니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>최종자 중대는 어떻게 구성됩니까?</span></button><div class="answer">군단은 천으로 된 중대 단위로 조직되며, 하보나 원주민 하나와 중력 사자 하나에 상승 창조체 997이 함께합니다. 동원은 중대 단위로 이루어지지만 최종성 서약은 개별적으로 행해지며, 그것은 광범위한 함축과 영원한 의의를 지닌 서약입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>중력 사자와 영화롭게 된 필사 최종자는 왜 깊은 애정을 나눕니까?</span></button><div class="answer">둘에게 공통점이 많기 때문입니다. 중력 사자는 우주 아버지의 단편이 직접 인격화된 존재이고, 필사 최종자는 같은 우주 아버지의 단편인 생각 조절자와 융합한, 생존한 불멸의 혼 안에 실존하는 창조체 인격입니다.</div></div></div>
+  <div class="panel" id="s3-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">31:0.2</div><div class="qtext">1. 하보나 원주민들.</div></div><div class="quote"><div class="ref">31:0.3</div><div class="qtext">2. 중력 사자들.</div></div><div class="quote"><div class="ref">31:1.1</div><div class="qtext">중앙 우주의 순례자 훈련 학교에서 교사로 봉사하는 하보나 원주민 가운데 많은 이들이 상승 필사자들에게 크게 애착을 갖게 되고, 필사 최종자 군단의 미래 일과 운명에 더욱 큰 흥미를 느낀다. 파라다이스에 있는 이 군단의 행정 본부에는 그랜드판다의 동료가 주재하는 하보나 지원자 등록부가 있다. 오늘날 이 대기 명단에는 수백만에 수백만을 더하는 하보나 원주민이 올라 있다. 직접적이고 신성한 창조로 생긴 이 완전한 존재들은 필사 최종자 군단에 큰 도움이 되며, 아득한 미래에는 의심할 여지 없이 더욱 큰 봉사를 할 것이다. 그들은 완전함과 신성한 충만함 속에 태어난 자의 관점을 제공한다. 이렇게 최종자들은 체험적 실존의 두 국면, 곧 완전한 것과 완전해진 것을 모두 포함한다.</div></div><div class="quote"><div class="ref">31:1.2</div><div class="qtext">하보나 원주민들은 진화 존재들과 연계하여 어떤 체험적 발달을 이루어야 하는데, 이 발달이 우주 아버지의 영의 단편을 수여받을 수용 능력을 만든다. 필사 최종자 군단은 첫째 근원이며 중심의 영과 융합한 존재들, 또는 중력 사자들처럼 아버지 하나님의 이 영을 본래 구현하는 존재들만을 영구 단원으로 둔다.</div></div><div class="quote"><div class="ref">31:1.3</div><div class="qtext">중앙 우주의 거주민들은 천에 하나, 곧 최종자 중대 하나에 한 명의 비율로 이 군단에 받아들여진다. 이 군단은 일시적 봉사를 위해 천으로 된 중대 단위로 조직되며, 하보나 원주민 하나와 중력 사자 하나에 상승 창조체가 997이다. 이렇게 최종자들은 중대 단위로 동원되지만, 최종성 서약은 개별적으로 행해진다. 그것은 광범위한 함축과 영원한 의의를 지닌 서약이다. 하보나 원주민도 똑같은 서약을 하고 영원히 이 군단에 소속된다.</div></div><div class="quote"><div class="ref">31:1.4</div><div class="qtext">하보나 신입 단원들은 배정된 중대를 따라간다. 그 집단이 어디로 가든 그들도 간다. 그리고 최종자들의 새 일에 대한 그들의 열정을 너희가 보아야 한다. 최종자 군단에 이를 가능성은 하보나의 가장 뛰어난 전율 가운데 하나이며, 최종자가 될 가능성은 이 완전한 종족들의 최상의 모험 가운데 하나이다.</div></div><div class="quote"><div class="ref">31:1.5</div><div class="qtext">하보나 원주민들은 같은 비율로 비세게링턴의 공동 삼위일체화 최종자 군단과 파라다이스의 초월 최종자 군단에도 받아들여진다. 하보나 시민들은 하보나 최종자 군단에 받아들여질 가능성과 더불어, 이 세 운명을 자기들의 천상 생애의 최상 목표로 여긴다.</div></div><div class="quote"><div class="ref">31:2.1</div><div class="qtext">중력 사자가 기능하는 곳이면 어디서든, 언제든 최종자가 지휘한다. 모든 중력 사자들은 그랜드판다의 독점적 관할 아래 있으며, 그들은 1차 최종자 군단에만 배정된다. 그들은 지금도 최종자들에게 매우 귀중하며, 영원한 미래에는 모든 면에서 쓸모가 있을 것이다. 다른 어떤 지성적 창조체 집단도 시간과 공간을 초월할 수 있는 그러한 인격화된 사자 군단을 갖고 있지 않다. 다른 최종자 군단에 배속된 유사한 유형의 사자-기록자는 인격화되지 않고, 아절대화된다.</div></div><div class="quote"><div class="ref">31:2.2</div><div class="qtext">중력 사자들은 디비닝턴 출신이며, 그들은 변형되고 인격화된 조절자들이지만, 우리 유버사 집단의 누구도 이 사자들 가운데 하나의 본성을 설명하려 들지 않는다. 우리는 그들이 고도로 인격적인 존재이며, 신성하고, 지성적이며, 감동적일 만큼 이해심이 많다는 것을 알지만, 공간을 건너는 그들의 초시간적 기법은 이해하지 못한다. 그들은 모든 에너지와 회로, 심지어 중력까지 활용할 수 있는 것 같다. 필사 군단의 최종자들은 시간과 공간을 거스를 수 없지만, 그렇게 할 수 있는 거의 무한한 영 인격들이 그들과 연합하여 그들의 지휘를 받는다. 우리는 감히 중력 사자들을 인격이라 부르지만, 실제로 그들은 초영(超靈) 존재, 곧 무제한이고 끝없는 인격들이다. 그들은 단독 사자들과 비교하면 전혀 다른 인격 계층이다.</div></div><div class="quote"><div class="ref">31:2.3</div><div class="qtext">중력 사자들은 무제한으로 최종자 중대에 소속될 수 있지만, 동료들의 우두머리인 단 한 사자만이 필사 최종자 군단에 소집된다. 그러나 이 우두머리에게는 동료 사자 999로 된 영구 참모진이 배정되며, 필요하면 그는 그 계층의 예비대에서 조수를 무제한으로 불러 쓸 수 있다.</div></div><div class="quote"><div class="ref">31:2.4</div><div class="qtext">중력 사자들과 영화롭게 된 필사 최종자들은 서로에게 감동적이고 깊은 애정을 품게 된다. 그들에게는 공통점이 많다. 하나는 우주 아버지의 단편이 직접 인격화된 것이고, 다른 하나는 같은 우주 아버지의 단편인 영 생각 조절자와 융합한, 생존한 불멸의 혼 안에 실존하는 창조체 인격이다.</div></div></div></div>
+</section>
+<section class="part" id="s4" style="--c:var(--gold)">
+  <div class="head"><span class="num">4</span>
+    <div><h2>필사자, 세라핌, 물질 아들, 중도 창조체</h2><p class="sub">기원이 다른 존재들이 한 운명에 모이다</p></div></div>
+  <p class="summary">상승한 조절자 융합 필사자들은 1차 최종자 군단의 대부분을 이루며, 입양된 세라핌과 함께 각 중대에서 보통 990을 차지한다. 충실한 수호천사 가운데 많은 이가 피보호자와 함께 상승하여 영원의 최종자 서약을 하는데, 113편은 이 가운데 운명의 수호자들만이 필사 최종자 군단에 편입된다고 말한다. 물질 아들은 인간화하거나, 사명에 실패한 경우 죽음과 신앙의 길로 상승한다. 중도 창조체는 고향 세계가 빛과 생명에 정착한 뒤 상승하며, 빈자리 하나는 빛의 전도자가 임시로 채운다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s4-more"><p>필사자와 천사의 비율은 집단마다 다르지만 필사자들이 세라핌보다 훨씬 많다. 하보나 원주민, 물질 아들, 중도 창조체, 중력 사자, 그리고 알려지지 않고 빠져 있는 단원은 군단의 1퍼센트만을 차지하며, 천 최종자로 된 각 중대에는 이들을 위한 자리가 꼭 열뿐이다. 필사 존재들의 상승 체험을 거치는 천사들은 인간 본성의 운명을 함께할 수 있다. 113편은 세라핌에게 파라다이스 신들에 이르는 가장 확실한 길이 진화적 기원의 한 혼을 파라다이스의 문까지 인도하는 것이라고 말하고, 운명의 수호자 쌍은 최종자 군단에 들어가기 전에 세라핑톤에서 영적 양자 통일을 이룬다고 기술한다. 이로써 두 천사 본성은 아버지의 비조절자 단편을 받아들이고 융합할 새로운 능력을 얻으며, 시간 속의 세라핌 동료가 영원 속의 최종자 동료가 된다. 물질 아들의 경우, 행성 배정이 오래 늦어지면 영구 시민권 지위에서 풀어 달라고 청원할 수 있고, 진보한 세계가 빛과 생명의 후기에 이르면 행성 아담과 이브는 인간화하여 조절자를 받는 길을 선택할 수 있다. 유란시아의 아담처럼 사명에서 부분적으로 실패한 이들은 영역의 민족들과 같은 자연적 과정을 밟아 조절자를 받고 죽음을 거쳐 신앙으로 상승한다. 이들이 있는 중대는 많지 않지만, 그들은 언제나 집단의 지도자로 뽑힌다. 중도 창조체들은 모론시아 세계와 초우주와 하보나를 필사자와 함께 거치며, 2차 중도자는 모두 조절자와 융합하여 필사 군단에 편입된다. 현재 각 중대의 영구 단원은 999이며, 일곱째 집단의 정체는 아직 알려지지 않았다.</p></div>
+  <div class="panel" id="s4-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>모든 수호천사가 필사 최종자 군단에 들어갈 수 있습니까?</span></button><div class="answer">113편에 따르면 오직 운명의 수호자들만이 필사 최종자 군단에 편입됩니다. 그 쌍은 군단에 들어가기 전에 세라핑톤에서 영적 양자 통일을 이루고, 그 결과 파라다이스 아버지의 비조절자 단편을 받아들여 융합할 새로운 능력을 얻습니다. 그리하여 시간 속의 세라핌 동료가 영원 속의 최종자 동료가 됩니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>사명에 실패한 물질 아들은 어떤 길로 최종자 군단에 이릅니까?</span></button><div class="answer">유란시아의 아담처럼 생물학적 촉진자로서의 사명에서 부분적으로 실패한 물질 아들은 영역의 민족들이 밟는 자연적 과정을 밟아야 합니다. 그들은 조절자를 받고, 죽음을 거치고, 신앙으로 상승 체제를 통과하여 마침내 파라다이스와 최종자 군단에 이릅니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>빛의 전도자는 최종자 군단에서 어떤 위치에 있습니까?</span></button><div class="answer">현재 각 중대에는 서약한 영구 단원이 999뿐이며, 빈자리 하나를 빛의 전도자들의 우두머리가 차지합니다. 빛의 전도자는 최종자 군단의 봉사에 배정된 천상 인격으로, 최종자 서약을 하지 않으며 소속 기간이 끝나면 이전 지위로 돌아가는 일시적 단원입니다.</div></div></div>
+  <div class="panel" id="s4-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">31:3.1</div><div class="qtext">상승한 조절자 융합 필사자들이 1차 최종자 군단의 대부분을 이룬다. 그들은 입양되고 영화롭게 된 세라핌과 함께 보통 각 최종자 중대에서 990을 이룬다. 어느 한 집단의 필사자와 천사의 비율은 다양하지만, 필사자들이 세라핌보다 훨씬 수가 많다. 하보나 원주민, 영화롭게 된 물질 아들, 영화롭게 된 중도 창조체, 중력 사자, 그리고 알려지지 않고 빠져 있는 단원은 군단의 1퍼센트만을 차지한다. 천 최종자로 된 각 중대에는 필사자도 세라핌도 아닌 이 인격들을 위한 자리가 꼭 열뿐이다.</div></div><div class="quote"><div class="ref">31:4.1</div><div class="qtext">필사자들의 충실한 세라핌 수호자 가운데 많은 이가 인간 피보호자들과 함께 상승 생애를 거치도록 허락받으며, 이 수호천사들 가운데 많은 이가 아버지 융합된 뒤 맡은 이들과 함께 영원의 최종자 서약을 하고 필사 동료들의 운명을 영원히 받아들인다. 필사 존재들의 상승 체험을 거치는 천사들은 인간 본성의 운명을 함께할 수 있으며, 똑같이 그리고 영원히 이 최종자 군단에 편입될 수 있다. 입양되고 영화롭게 된 세라핌 가운데 많은 수가 필사자 아닌 여러 최종자 군단에 배속된다.</div></div><div class="quote"><div class="ref">113:7.7</div><div class="qtext">세라핌에게 파라다이스 신들에 도달하는 가장 확실한 길은 진화적 기원의 한 혼을 파라다이스의 문까지 성공적으로 인도하는 것이다. 그러므로 운명의 수호자라는 배정은 세라핌에게 가장 높이 평가되는 임무이다.</div></div><div class="quote"><div class="ref">113:7.8</div><div class="qtext">오직 운명의 수호자들만이 1차 곧 필사 최종자 군단에 편입되며, 그러한 쌍들은 정체성 하나됨의 최상의 모험에 참여해 왔다. 이 두 존재는 최종자 군단에 들어가기 전에 세라핑톤에서 영적 양자 통일을 이룬다. 이 체험에서, 모든 우주 기능에서 그토록 서로 보완적인 두 천사 본성은 궁극적 영 둘-이-하나됨을 이루며, 이는 파라다이스 아버지의 비(非)조절자 단편을 받아들이고 그와 융합할 새로운 능력으로 반향한다. 그리하여 시간 속 너희의 사랑하는 세라핌 동료들 중 일부는 영원 속에서 너희의 최종자 동료가 되며, 최상위의 자녀요 파라다이스 아버지의 완전해진 아들이 된다.</div></div><div class="quote"><div class="ref">31:5.1</div><div class="qtext">시간과 공간의 우주들에는, 지역 체계들의 아담 시민들이 행성 배정을 받는 일이 오래 늦어질 때 영구 시민권 지위에서 풀어 달라는 청원을 낼 수 있는 규정이 있다. 그리고 허락되면 그들은 우주 수도들에서 상승 순례자들과 합류하여, 거기서 파라다이스와 최종자 군단으로 계속 나아간다.</div></div><div class="quote"><div class="ref">31:5.2</div><div class="qtext">진보한 진화 세계가 빛과 생명의 시대의 후기에 이르면, 물질 아들들, 곧 행성 아담과 이브는 인간화하여 조절자를 받고 필사 최종자 군단으로 이어지는 우주 상승의 진화 과정에 나서기로 선택할 수 있다. 이 물질 아들들 가운데 어떤 이들은 유란시아의 아담처럼 생물학적 촉진자로서의 사명에서 부분적으로 실패하거나 형식상 불이행하였는데, 그러면 그들은 영역의 민족들이 밟는 자연적 과정을 밟아야 하며, 조절자를 받고, 죽음을 거치고, 신앙으로 상승 체제를 통과하여 나아가 마침내 파라다이스와 최종자 군단에 이른다.</div></div><div class="quote"><div class="ref">31:5.3</div><div class="qtext">이 물질 아들들이 있는 최종자 중대는 많지 않다. 그들이 있으면 그러한 집단의 높은 봉사 가능성에 큰 잠재력이 더해지며, 그들은 언제나 그 집단의 지도자로 뽑힌다. 에덴 쌍이 둘 다 같은 집단에 배속되면, 그들은 보통 한 인격처럼 함께 기능하도록 허락받는다. 그러한 상승 쌍은 삼위일체화 모험에서 상승 필사자들보다 훨씬 더 성공적이다.</div></div><div class="quote"><div class="ref">31:6.1</div><div class="qtext">많은 행성에서 중도 창조체들이 대량으로 생겨나지만, 그들은 고향 세계가 빛과 생명에 정착한 뒤에는 좀처럼 그곳에 머물지 않는다. 그때나 그 직후에 그들은 영구 시민권 지위에서 풀려나 파라다이스를 향한 상승을 시작하며, 시간과 공간의 필사자들과 함께 모론시아 세계들, 초우주, 하보나를 거쳐 간다.</div></div><div class="quote"><div class="ref">31:6.2</div><div class="qtext">여러 우주에서 온 중도 창조체들은 기원과 본성이 매우 다르지만, 모두 파라다이스 최종성 군단 가운데 어느 하나로 갈 운명이다. 2차 중도자들은 모두 결국 조절자와 융합하여 필사 군단에 편입된다. 많은 최종자 중대의 집단에 이 영화롭게 된 존재가 하나씩 있다.</div></div><div class="quote"><div class="ref">31:7.1</div><div class="qtext">현재 모든 최종자 중대에는 서약 지위의 인격, 곧 영구 단원이 999 있다. 빈자리는 어느 한 임무에 배정되어 배속된 빛의 전도자들의 우두머리가 차지한다. 그러나 이 존재들은 군단의 일시적인 단원일 뿐이다.</div></div><div class="quote"><div class="ref">31:7.2</div><div class="qtext">어느 최종자 군단의 봉사에 배정된 천상 인격은 누구든지 빛의 전도자라 불린다. 이 존재들은 최종자 서약을 하지 않으며, 군단 조직에 따르지만 영구히 배속되지는 않는다. 이 집단에는 단독 사자, 수퍼나핌, 세코나핌, 파라다이스 시민, 또는 그들의 삼위일체화된 자손, 곧 일시적 최종자 임무를 수행하는 데 필요한 어떤 존재든 포함될 수 있다. 군단의 영원한 사명에 이 존재들이 배속될지 여부는 우리가 알지 못한다. 소속 기간이 끝나면 이 빛의 전도자들은 이전의 지위로 돌아간다.</div></div><div class="quote"><div class="ref">31:7.5</div><div class="qtext">우리 중 하나는 군단의 이 빈자리가 그들의 미래 봉사의 새로운 우주에서 기원한 어떤 유형의 존재로 채워질 것이라는 의견을 가지고 있다. 다른 하나는 이 자리가 아직 창조되거나, 창발되거나, 삼위일체화되지 않은 어떤 유형의 파라다이스 인격에 의해 차지될 것이라고 믿는 경향이 있다. 그러나 우리는 아마도 최종자들이 영 달성의 일곱째 단계에 들어설 때까지 기다린 뒤에야 참으로 알게 될 것이다.</div></div></div></div>
+</section>
+<section class="part" id="s5" style="--c:var(--coral)">
+  <div class="head"><span class="num">5</span>
+    <div><h2>초월자와 일곱 최종성 군단</h2><p class="sub">선임 주 건축자가 감독하는 운명의 군단들</p></div></div>
+  <p class="summary">파라다이스에 이른 최종자는 창조자도 창조체도 아닌 초월자들의 본성을 이해하려 애쓰며, 최종자 서약은 초월자들의 우두머리가 집행한다. 주 우주 건축자들은 초월자들의 통치 군단이며, 그 우두머리인 선임 주 건축자가 일곱 최종성 군단을 감독한다. 그 일곱은 필사, 파라다이스, 삼위일체화, 공동 삼위일체화, 하보나, 초월 최종자 군단과 계시되지 않은 운명의 아들들의 군단이다. 본문은 이 일곱 군단의 결집을 바깥 우주들의 미래 필요에 대한 대우주의 신성 응답으로 본다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s5-more"><p>31편 8장과 9장은 최종자가 파라다이스에서 만나는 존재들을 소개한다. 최종자로서 완전해진 필사자는 파라다이스의 초월적 초시민들, 곧 아절대 속성을 지닌 창발된 존재들의 본성과 기능을 이해하려 노력한다. 초월자들은 어떤 존재도 창조하지 않으며 그들 자신도 창조된 적이 없어서, 본문은 그들이 그저 창발한다고 말하는 것이 가장 좋다고 여긴다. 필사 상승자가 초월자와 처음으로 진지하게 접촉하는 것은 새 최종자 집단의 일원으로서 최종자 영접 원에 서서, 초월자들의 우두머리가 영원의 삼위일체 서약을 집행할 때이다. 주 우주 건축자들은 파라다이스 초월자들의 통치 군단으로, 아절대의 일곱 수준에 실존하며, 그 가운데 1차부터 4차 공간 수준의 건축자들은 바깥 공간의 우주들에 관여하는 것으로 추측된다. 최종자들과 파라다이스 시민들의 삼위일체화된 자손처럼 시간의 자녀와 영원의 자녀가 결합하여 생겨난 존재들은 주 건축자들의 피보호자가 된다. 31편 10장은 선임 주 건축자가 감독하는 일곱 최종성 군단을 열거하고, 각 군단의 우두머리 일곱이 파라다이스의 최상 운명 평의회를 이루며 현 우주 시대에는 그랜드판다가 그 우두머리라고 기술한다. 본문은 이 일곱 군단이 모이는 것이 최상 존재의 미래 주 우주 기능까지도 초월하는 잠재태와 인격과 실체의 결집을 뜻하며, 파라다이스 삼위일체가 일곱 초우주의 통치자들을 임관한 이래 이와 같은 결집은 일어난 적이 없다고 말한다.</p></div>
+  <div class="panel" id="s5-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>필사 상승자가 초월자와 처음으로 진지하게 접촉하는 때는 언제입니까?</span></button><div class="answer">필사 상승자가 새 최종자 집단의 일원으로서 최종자 영접 원에 서서, 주 우주 건축자들을 주재하는 초월자들의 우두머리가 영원의 삼위일체 서약을 집행할 때입니다. 그 전에도 파라다이스의 필사자들은 초월자들과 형제답게 사귀지만, 이때가 처음의 진지한 접촉으로 기술됩니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>일곱 최종성 군단은 무엇이며 누가 감독합니까?</span></button><div class="answer">필사 최종자 군단, 파라다이스 최종자 군단, 삼위일체화 최종자 군단, 공동 삼위일체화 최종자 군단, 하보나 최종자 군단, 초월 최종자 군단, 그리고 계시되지 않은 운명의 아들들의 군단입니다. 선임 주 건축자가 이들을 감독하며, 각 군단의 우두머리들이 최상 운명 평의회를 이루고 현재는 그랜드판다가 그 우두머리입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 일곱 최종자 군단의 결집을 어떻게 해석합니까?</span></button><div class="answer">본문은 이 결집이 아마도 최상 존재의 미래 주 우주 기능까지도 초월하는 실체의 결집을 뜻하며, 바깥 공간 우주들의 발전에 대비하는 궁극 삼위일체의 활동을 나타낼 것이라고 봅니다. 그리고 이 군단들이 바깥 우주들의 개발되지 않은 잠재태의 미래 필요에 대한 대우주의 신성 응답을 나타낸다고 기술합니다.</div></div></div>
+  <div class="panel" id="s5-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">31:8.1</div><div class="qtext">최종자로서 완전해진 필사자가 파라다이스에서 하는 체험의 일부는, 파라다이스의 초월적 초시민들, 곧 아절대 속성을 지닌 창발된 존재들의 천이 넘는 집단의 본성과 기능을 이해하려는 노력이다. 이 초인격들과 교제할 때, 상승한 최종자들은 진화한 최종자들을 새 파라다이스 형제들에게 소개하는 일을 맡은 수많은 계층의 초월적 사역자들의 유익한 안내에서 큰 도움을 받는다. 초월자 계층 전체는 파라다이스 서쪽의 광대한 지역에 살며, 그곳은 그들만이 차지하고 있다.</div></div><div class="quote"><div class="ref">31:8.3</div><div class="qtext">창조체인 너희는 창조자를 떠올릴 수는 있지만, 창조자도 창조체도 아닌 지성적 존재들의 거대하고 다양한 집합이 실존한다는 것은 거의 이해할 수 없다. 이 초월자들은 어떤 존재도 창조하지 않으며, 그들 자신도 창조된 적이 없다. 그들의 기원을 말할 때, 새 용어, 곧 임의적이고 무의미한 명칭을 쓰지 않기 위해, 우리는 초월자들이 그저 창발한다고 말하는 것이 가장 좋다고 여긴다. 신 절대자가 그들의 기원에 관여했을 수 있으며 그들의 운명에 연루될 수도 있지만, 이 독특한 존재들은 현재 신 절대자의 지배를 받지 않는다. 그들은 궁극 하나님에게 복종하며, 그들의 현재 파라다이스 체류는 모든 면에서 삼위일체의 감독과 지휘를 받는다.</div></div><div class="quote"><div class="ref">31:8.4</div><div class="qtext">파라다이스에 이른 모든 필사자는 파라다이스 시민들과 사귀듯이 초월자들과도 자주 형제답게 사귀지만, 사람이 초월자와 처음으로 진지하게 접촉하는 것은 그 뜻깊은 때, 곧 필사 상승자가 새 최종자 집단의 일원으로서 최종자 영접 원에 서서, 주(主) 우주 건축자들을 주재하는 우두머리인 초월자들의 우두머리가 영원의 삼위일체 서약을 집행할 때임이 드러난다.</div></div><div class="quote"><div class="ref">31:9.1</div><div class="qtext">주(主) 우주 건축자들은 파라다이스 초월자들의 통치 군단이다. 이 통치 군단은 주(主) 마음과 뛰어난 영과 천상의 아절대성을 지닌 28,011 인격으로 이루어진다. 이 장엄한 집단을 주재하는 이, 곧 선임 주(主) 건축자는 신 수준 아래에 있는 모든 파라다이스 지성체의 조율 우두머리이다.</div></div><div class="quote"><div class="ref">31:9.13</div><div class="qtext">최종자들과 파라다이스 시민들의 삼위일체화된 자손처럼 시간의 자녀들과 영원의 자녀들의 결합으로 생겨난 모든 존재는 주(主) 건축자들의 피보호자가 된다. 그러나 현재 조직된 우주들에서 기능한다고 계시된 다른 모든 창조체나 실체 가운데, 초월자들 및 주(主) 우주 건축자들과 어떤 유기적 연합이라도 유지하는 것은 단독 사자들과 영감 받은 삼위일체 영들뿐이다.</div></div><div class="quote"><div class="ref">31:10.1</div><div class="qtext">선임 주(主) 건축자는 일곱 최종성 군단을 감독하는데, 그것은 다음과 같다.</div></div><div class="quote"><div class="ref">31:10.2</div><div class="qtext">1. 필사 최종자 군단.</div></div><div class="quote"><div class="ref">31:10.3</div><div class="qtext">2. 파라다이스 최종자 군단.</div></div><div class="quote"><div class="ref">31:10.8</div><div class="qtext">7. 계시되지 않은 운명의 아들들의 군단.</div></div><div class="quote"><div class="ref">31:10.9</div><div class="qtext">이 운명 군단마다 주재하는 우두머리가 있으며, 이 일곱이 파라다이스의 최상 운명 평의회를 이룬다. 그리고 현 우주 시대에는 그랜드판다가 궁극적 운명의 자녀들에게 우주 임무를 배정하는 이 최상 기구의 우두머리이다.</div></div><div class="quote"><div class="ref">31:10.10</div><div class="qtext">이 일곱 최종자 군단이 모이는 것은, 아마도 최상 존재의 미래 주(主) 우주 기능까지도 초월하는 잠재태, 인격, 마음, 영, 아절대적 존재, 체험적 실재의 실체 결집을 뜻한다. 이 일곱 최종자 군단은 아마도 바깥 공간 우주들의 상상할 수 없는 발전에 대비하여 유한한 것과 아절대적인 것의 힘들을 불러 모으는 궁극 삼위일체의 현재 활동을 나타낼 것이다. 영원에 가까운 옛날, 파라다이스 삼위일체가 당시 실존하던 파라다이스와 하보나의 인격들을 이처럼 결집하여 계획된 시간과 공간의 일곱 초우주의 행정가와 통치자로 임관한 이래로, 이와 같은 결집은 일어난 적이 없다. 일곱 최종자 군단은 미래 영원의 활동이 펼쳐질 바깥 우주들의 개발되지 않은 잠재태의 미래 필요에 대한 대우주의 신성 응답을 나타낸다.</div></div></div></div>
+</section>
+<section class="part" id="s6" style="--c:var(--green)">
+  <div class="head"><span class="num">6</span>
+    <div><h2>최종자의 형성 과정</h2><p class="sub">선택과 인가, 영의 여섯 단계, 그리고 훈련</p></div></div>
+  <p class="summary">112편은 모든 의지 창조체가 최종적 선택을 할 진정한 기회를 체험하며, 조절자 융합은 초우주의 명령이 그 선택을 돌이킬 수 없다고 선언한 뒤에만 일어난다고 말한다. 이것이 하나됨의 인가이다. 융합 뒤에는 영원한 생애에 더 이상 위험이 없다. 31편은 필사자가 영으로서 여섯 단계를 거쳐 최종자 서약에 이른다고 기술하면서도, 그들이 여섯째 단계로만 기록되어 있어 한 단계가 더 남아 있다고 말한다. 최종자는 창조체 완전함의 현재 한계에 이르렀으나 최종성에는 이르지 않았으며, 우주 경영을 철저히 훈련받았다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s6-more"><p>112편은 첫째 기회를 거부한 사람이 둘째 기회를 누린다는 뜻이 아니라, 모든 의지 창조체가 의심할 여지 없는 최종적 선택을 할 한 번의 진정한 기회를 체험한다고 말한다. 인간의 혼은 자신의 진정한 의도와 실제 목적을 드러낼 충분한 기회를 가진다. 진화적 세계에서 자아는 물질적이고 생존을 위한 결정은 여기서 이루어져야 하며, 모론시아 상태에서 그 결정이 확증되고, 자아가 영적 수준에 이르면 우주에서 안전한 가치가 된다. 융합은 초우주의 명령이 최종적이고 돌이킬 수 없는 선택을 선언한 뒤에만 일어나며, 이 하나됨의 인가는 지역 우주를 떠나 초우주 본부로 나아가는 통행 권한이 된다. 융합된 존재는 하나의 인격으로서 누구도 인간과 조절자를 분리하여 식별할 수 없다. 31편은 영의 단계를 기록에 근거해 제시한다. 필사자는 소구역에서 첫째 계층, 대구역에서 둘째 계층, 초우주의 중앙 훈련 세계에서 셋째 계층의 영이 되고, 하보나의 여섯째 회로에 이른 뒤 졸업 영이 되며, 우주 아버지를 찾으면 다섯째 계층, 최종자 서약을 하면 여섯째 단계에 이른다. 저자들은 일곱째 영 분류가 계시되지 않은 구체에서의 영원한 임무와 최상 하나님의 달성과 함께 올 것이라고 추측한다. 최종자는 영 진보와 창조체 완전함의 현재 한계에 이르고 신 예배의 충만함을 체험했지만, 궁극적 영 지위와 창조체 봉사와 체험적 신 달성의 최종성에는 이르지 않았다. 또한 그들은 우주 창조계를 공의롭고 효율적으로, 자비롭고 참을성 있게 운영하는 원리를 역량이 닿는 한까지 훈련받았다.</p></div>
+  <div class="panel" id="s6-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>하나됨의 인가란 무엇이며 언제 주어집니까?</span></button><div class="answer">조절자 융합은 인간 본성이 영원한 생애를 위해 최종적이고 돌이킬 수 없는 선택을 했다고 초우주의 명령이 선언하기 전에는 일어나지 않습니다. 이 선언이 하나됨의 인가이며, 이것이 발부되면 융합된 인격은 지역 우주의 경계를 떠나 초우주 본부로 나아갈 수 있는 통행 권한을 얻습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>필사 최종자들이 여섯째 단계의 영으로만 기록되어 있다는 사실은 무엇을 뜻합니까?</span></button><div class="answer">본문은 이를 근거로 필사 최종자 군단의 생애에 한 단계가 더 남아 있다고 봅니다. 저자들은 일곱째 영 분류가 그들이 계시되지 않은 구체들에서 봉사하는 영원한 임무로 나아갈 때, 그리고 최상 하나님을 달성할 때 함께 주어질 것이라고 추측하지만, 그 이상은 알지 못한다고 밝힙니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>최종자는 이미 완전함의 끝에 이른 존재입니까?</span></button><div class="answer">아닙니다. 본문에 따르면 그들은 영 진보와 창조체 완전함의 현재 한계에 이르렀고 신 예배의 충만함을 체험했지만, 궁극적 영 지위의 최종성, 창조체 봉사의 최종성, 체험적 신 달성의 최종성에는 아직 이르지 않았습니다. 최종자라는 이름은 현재 우주 시대의 한계에 이르렀다는 뜻입니다.</div></div></div>
+  <div class="panel" id="s6-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">112:5.9</div><div class="qtext">이는 인간이 첫째 기회를 거부한 후 둘째 기회를 누리게 된다는 의미는 전혀 아니다. 그러나 이는 모든 의지 창조체가 의심할 여지 없는, 자의식적이며 최종적인 선택을 할 수 있는 한 번의 진정한 기회를 체험하게 된다는 것을 의미한다. 우주의 주권 재판관들은 영원한 선택을 최종적으로 그리고 완전히 하지 않은 존재에게서 인격적 지위를 박탈하지 않을 것이다. 인간의 혼은 자신의 진정한 의도와 실제 목적을 드러낼 충분한 기회를 가져야 하며, 또 그렇게 될 것이다.</div></div><div class="quote"><div class="ref">112:7.4</div><div class="qtext">조절자와의 융합이 이루어지면 그러한 인격의 영원한 생애에 더 이상 위험은 없다. 천상의 존재들은 긴 체험 동안 시험을 받지만, 필사자들은 진화적 세계와 모론시아 세계에서 비교적 짧고 강도 높은 시험을 거친다.</div></div><div class="quote"><div class="ref">112:7.5</div><div class="qtext">조절자와의 융합은 인간 본성이 영원한 생애를 위해 최종적이고 돌이킬 수 없는 선택을 했다고 초우주의 명령이 선언하기 전에는 결코 일어나지 않는다. 이것이 하나됨의 인가이며, 이것이 발부되면 융합된 인격이 마침내 지역 우주의 경계를 떠나 언젠가 초우주 본부로 나아갈 수 있는 통행 권한이 된다. 그 지점에서 시간의 순례자는 먼 미래에 중앙 우주 하보나와 신 모험을 향한 긴 비행을 위해 세코나핌에 감싸일 것이다.</div></div><div class="quote"><div class="ref">112:7.6</div><div class="qtext">진화적 세계에서는 자아가 물질적이다. 그것은 우주의 한 존재로서 물질적 존재의 법칙에 종속된다. 그것은 시간 속의 사실이며, 시간의 변동성에 반응한다. 생존을 위한 결정은 이곳에서 이루어져야 한다. 모론시아 상태에서는 자아가 새로운 보다 지속적인 우주 실체로 변하며, 그것의 지속적인 성장은 우주들의 마음 회로와 영 회로에 점점 더 조율되는 데 달려 있다. 이제 생존을 위한 결정이 확증된다. 자아가 영적 수준에 도달하면, 그것은 우주에서 안전한 가치가 된다. 이 새로운 가치는 생존 결정이 내려졌다는 사실에 기반하며, 이 사실은 생각 조절자와의 영원한 융합으로 증명된다. 그리고 진정한 우주적 가치의 지위를 달성한 창조체는 가장 높은 우주 가치인 하나님을 추구하도록 잠재성에서 해방된다.</div></div><div class="quote"><div class="ref">112:7.8</div><div class="qtext">그러나 융합된 개체는 실제로 하나의 인격, 하나의 존재로서 그 통일성은 우주의 어떤 지성으로도 분석할 수 없다. 따라서 지역 우주의 낮은 단계부터 높은 단계까지 재판소를 통과하며, 어느 누구도 인간과 조절자를 서로 분리하여 식별할 수 없을 때, 마침내 너희는 네바돈의 주권자, 너희의 지역 우주의 아버지 앞에 서게 될 것이다. 그리고 바로 이 시간 속 우주에서 너희 생명을 가능하게 한 창조적 부성의 존재로부터, 너희는 결국 우주 아버지를 찾아 초우주 생애를 시작할 자격을 주는 증명서를 받게 될 것이다.</div></div><div class="quote"><div class="ref">31:3.3</div><div class="qtext">이 상승 필사자들이 파라다이스에 이르렀고, 최종자 군단에 편입되었으며, 지역 우주들의 운영에 참여하고 초우주 일의 행정을 돕도록 대거 돌려보내졌지만, 겉보기의 이러한 운명에도 불구하고, 그들이 여섯째 단계의 영으로만 기록되어 있다는 의미 있는 사실이 남아 있다. 필사 최종자 군단의 생애에는 의심할 여지 없이 한 단계가 더 남아 있다. 우리는 그 단계의 본성을 알지 못하지만, 다음 세 가지 사실에 주목했으며 여기서 그것에 주의를 환기한다.</div></div><div class="quote"><div class="ref">31:3.4</div><div class="qtext">1. 우리는 기록을 통해, 필사자들이 소구역에 머무는 동안 첫째 계층의 영이며, 대구역들로 변환될 때 둘째 계층으로, 초우주의 중앙 훈련 세계들로 나아갈 때 셋째 계층으로 올라감을 안다. 필사자들은 하보나의 여섯째 회로에 이른 뒤 넷째 계층, 곧 졸업 영이 되고, 우주 아버지를 찾으면 다섯째 계층의 영이 된다. 그 뒤 그들은 필사 최종성 군단의 영원 임무에 자기들을 영원히 편입시키는 서약을 할 때 영 실존의 여섯째 단계에 이른다.</div></div><div class="quote"><div class="ref">31:3.5</div><div class="qtext">우리는 영의 분류, 곧 호칭이 우주 봉사의 한 영역에서 다른 영역으로, 또는 한 우주에서 다른 우주로 실제로 나아가는 데 따라 정해져 왔음을 본다. 그리고 우리는 필사 최종자 군단에게 일곱째 영 분류가 수여되는 것은, 그들이 지금까지 기록되지 않고 계시되지 않은 구체들에서 봉사하는 영원한 임무로 나아가는 것과 동시에 일어나며, 그들이 최상 하나님을 달성하는 것과 함께 일어날 것이라고 추측한다. 그러나 이 대담한 추측 외에는, 우리도 이 모든 것에 대해 너희보다 더 아는 것이 없다. 필사자 생애에 대한 우리의 지식은 현재의 파라다이스 운명을 넘어가지 않는다.</div></div><div class="quote"><div class="ref">31:3.6</div><div class="qtext">2. 필사 최종자들은 “너희는 완전하라”는 여러 시대의 명령을 온전히 따랐다. 그들은 필사자 달성의 우주적 길을 올랐고, 하나님을 찾았으며, 정식으로 최종자 군단에 편입되었다. 그러한 존재들은 영 진보의 현재 한계에는 이르렀지만, 궁극적 영 지위의 최종성에는 이르지 않았다. 그들은 창조체 완전함의 현재 한계에는 이르렀지만, 창조체 봉사의 최종성에는 이르지 않았다. 그들은 신 예배의 충만함을 체험했지만, 체험적 신 달성의 최종성에는 이르지 않았다.</div></div><div class="quote"><div class="ref">31:3.7</div><div class="qtext">3. 파라다이스 최종자 군단의 영화롭게 된 필사자들은 지성적 실존의 가능한 가장 충만한 삶의 실제성과 철학의 모든 단계에 대한 체험적 지식을 지닌 상승 존재들이며, 가장 낮은 물질 세계에서 파라다이스의 영적 정상까지 오르는 이 여러 시대 동안, 이 생존 창조체들은 시간과 공간의 온 우주 창조계를 공의롭고 효율적으로, 또한 자비롭고 참을성 있게 운영하는 모든 신성한 원리의 모든 세부에 관하여 그들의 역량이 닿는 한까지 훈련받았다.</div></div><div class="quote"><div class="ref">31:3.8</div><div class="qtext">우리는 인간도 우리의 견해를 함께할 자격이 있으며, 너희도 파라다이스 최종자 군단의 궁극적 운명의 신비에 관해 우리와 함께 자유롭게 추측할 수 있다고 생각한다. 완전해진 진화 창조체들의 현재 임무가 우주 이해와 초우주 행정에서의 대학원 과정의 성격을 띤다는 것은 우리에게 분명해 보인다. 그리고 우리는 모두 이렇게 묻는다. “신들은 왜 생존한 필사자들을 우주 경영의 기법으로 그토록 철저히 훈련시키는 데 그토록 관심을 두시는가?”</div></div><div class="quote"><div class="ref">30:4.24</div><div class="qtext">초우주를 떠나 하보나로 가기 전에, 이 상승하는 영들은 모론시아 체험 동안 지역 우주 감독에 관해 받은 것과 똑같이 철저한 초우주 경영 과정을 받는다. 영 필사자들이 하보나에 이르기 전까지, 그들의 주된 공부는, 유일한 일은 아니지만, 지역 우주와 초우주 행정의 숙달이다. 이 모든 체험의 이유는 지금 온전히 드러나 있지 않지만, 최종자 군단의 구성원으로서 그들이 맞을 수 있는 미래 운명을 생각하면, 그러한 훈련은 의심할 여지 없이 지혜롭고 필요하다.</div></div></div></div>
+</section>
+<section class="part" id="s7" style="--c:var(--sky)">
+  <div class="head"><span class="num">7</span>
+    <div><h2>최종자의 역할과 우주적 운명</h2><p class="sub">최상위의 체험적 자녀, 바깥 공간의 행정가</p></div></div>
+  <p class="summary">최종자들은 지금 파라다이스와 초우주와 지역 우주와 부문 수도에 본부를 두고 시간의 우주들에서 봉사하며, 한 중대 이상이 늘 유란시아에서 일한다. 그들은 최상위의 체험적 자녀로서, 최상 존재의 진화에 참여한 독특한 체험을 지닌다. 본문은 최상 신의 진화가 완결된 뒤에 생겨날 바깥 우주들이 이 체험을 갖지 못할 것이며, 최종자들이 그 체험적 결핍을 보상하는 일을 맡을지도 모른다고 추측한다. 유버사에서는 최종자 군단이 바깥 공간의 우주들에서 봉사할 운명이라는 믿음이 점점 강해진다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s7-more"><p>현재 우주 시대에 최종자는 여러 초우주에서 차례로 일하도록 배정되며, 다른 여섯 초창조계 모두에서 봉사하기 전에는 태어난 초우주에 배정되지 않는다. 이렇게 하여 그들은 최상 존재에 대한 칠중 개념을 얻을 수 있다. 112편은 그들이 지금 대우주 전역에서 여러 사업을 수행하지만, 일곱 초우주가 빛과 생명 속에 정착하고 유한 하나님이 신비에서 나왔을 때 더욱 최상의 다른 과업들을 맡게 될 것이라고 추측한다. 117편은 인간이 최상위와 통일되어도 인격적 정체성을 잠기게 하지 않으며, 모든 인간 체험의 반향이 최상위의 신성한 체험의 일부를 이룬다고 말한다. 또한 조절자들이 미래의 일곱째 단계 최종자들에게 최상 하나님의 신성과 본성을 계시할 것이라고 짐작한다. 31편은 현 우주 시대에 우리가 그분 안에서 진화하고 그분이 우리 안에서 진화한다고 표현하며, 이 체험에 참여할 기회가 언젠가 지나가 버릴 것이라고 말한다. 미래의 바깥 우주들은 최상위의 진화에 참여하는 일을 빼앗긴 채 생겨날 것이고, 최종자 군단은 다른 여섯 군단과 연합하여 그 체험적 결핍을 보상하려는 노력으로 그 우주들을 다스릴지도 모른다. 본문은 바깥 공간에 조직되어 가는 새 우주 체계, 최종자들의 신비한 결집, 최상 인격의 권능화라는 세 가지를 확신하며, 이를 연관 지어 최종자 군단의 미래 봉사를 내다본다. 112편은 조절자 융합 필사자들이 첫째 외부 공간 수준의 우주들에서 행정적 기능을 수행할 운명이며, 그곳에 생겨날 지성적 생명의 뛰어난 통치자, 비할 데 없는 행정가가 되리라고 기술한다.</p></div>
+  <div class="panel" id="s7-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>최종자들은 현재 어디에서 어떻게 봉사합니까?</span></button><div class="answer">그들은 파라다이스, 초우주들, 지역 우주들, 모든 부문 수도에 본부를 두고 시간의 우주들에서 봉사하기 위해 돌아옵니다. 배정되지 않는 우주 봉사 영역은 없으며, 배정된 임무와 자유 봉사를 같은 기간씩 번갈아 하고, 유란시아에도 한 중대 이상이 늘 봉사하고 있습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>바깥 우주들의 체험적 결핍이란 무엇이며 최종자와 어떤 관계가 있습니까?</span></button><div class="answer">미래의 바깥 우주들은 최상 존재의 진화가 완결된 뒤에 생겨나므로 그 진화에 참여하는 체험을 갖지 못합니다. 본문은 현 우주 시대에 그 진화에 참여한 최종자들이 다른 여섯 군단과 연합하여 이 결핍을 보상하는 노력으로 그 우주들을 다스리는 것이 그들의 사명일지도 모른다고 추측합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>유버사에서 점점 강해지는 믿음은 무엇이며 어떤 근거에서 나옵니까?</span></button><div class="answer">모여드는 최종자 군단이 바깥 공간의 우주들에서 미래 봉사를 할 운명이라는 믿음입니다. 그 근거는 바깥 공간에 조직되어 가는 새 우주 체계, 일곱 최종자 군단의 신비한 결집, 그리고 최상 인격의 권능화라는 세 겹의 발전이며, 그곳에는 이미 적어도 칠만 개의 물질 집합체가 식별됩니다.</div></div></div>
+  <div class="panel" id="s7-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">31:0.10</div><div class="qtext">현재 우주 시대에 최종자는 시간의 우주들에서 봉사하기 위해 돌아온다. 그들은 여러 초우주에서 차례로 일하도록 배정되며, 다른 여섯 초창조계 모두에서 봉사하기 전에는 결코 태어난 초우주에 배정되지 않는다. 이렇게 하여 그들은 최상 존재에 대한 칠중 개념을 얻을 수 있다.</div></div><div class="quote"><div class="ref">31:0.11</div><div class="qtext">필사 최종자들의 한 중대 이상이 늘 유란시아에서 봉사하고 있다. 그들이 배정되지 않는 우주 봉사 영역은 없다. 그들은 어디에서나 기능하며, 배정된 임무와 자유 봉사를 같은 기간씩 번갈아 한다.</div></div><div class="quote"><div class="ref">112:7.16</div><div class="qtext">중앙 우주, 초우주, 지역 우주의 조직과 인격들에 대해 너희는 어느 정도 가르침을 받았고, 이 널리 뻗은 창조계들을 다스리는 다양한 인격들의 성품과 기원에 대해 일부 설명을 들었다. 또한 대우주의 주변 훨씬 너머, 첫째 외부 공간 수준에 우주들의 거대한 은하들이 조직 중이라는 사실도 알려졌다. 이 이야기들 속에서 최상 존재가 지금은 알려지지 않은 그의 3차 기능을 이 외부 공간의 미지의 영역에서 드러낼 것이라는 암시도 받았다. 그리고 파라다이스 군단의 최종자들은 최상위의 체험적 자녀들임이 또한 밝혀졌다.</div></div><div class="quote"><div class="ref">112:7.17</div><div class="qtext">우리는 조절자 융합 필사자들이 그들의 최종자 동료들과 함께 첫째 외부 공간 수준의 우주들에서 행정적 기능을 수행하게 될 운명이라고 믿는다. 이 거대한 은하들이 때가 되면 거주 가능 우주가 될 것이라는 점에 대해 우리는 의심의 여지가 없다. 그리고 그 행정가들 중에는 창조체와 창조주의 융합의 우주적 결과인 파라다이스 최종자들이 있을 것이라고 확신한다.</div></div><div class="quote"><div class="ref">112:7.18</div><div class="qtext">얼마나 놀라운 모험인가! 얼마나 놀라운 이야기인가! 최상위의 자녀들, 곧 인격화되고 인간화된 이 조절자들, 조절자화되고 영원화된 이 필사자들, 첫째 근원이며 중심의 본질에 대해 알려진 가장 높은 현시와 우주 아버지를 이해하고 그에게 도달할 수 있는 지성적 생명의 가장 낮은 형태의 이 신비로운 결합과 영원한 연합이 다스릴 거대한 창조계! 우리는 그러한 융합된 존재들, 그러한 창조주와 창조체의 동반 관계가, 첫째 외부 공간 수준의 이 미래 우주들에 생겨날 수 있는 모든 형태의 지성적 생명에 대한 뛰어난 통치자, 비할 데 없는 행정가, 이해하고 공감하는 감독자가 되리라고 생각한다.</div></div><div class="quote"><div class="ref">117:5.5</div><div class="qtext">인간은 최상위와 통일되어 자신의 인격적 정체성을 잠기게 하지 않지만, 모든 인간의 체험이 우주에 미치는 반향은 최상위의 신성한 체험의 일부를 형성하게 된다. “행동은 우리의 것이고, 결과는 하나님의 것이다.”</div></div><div class="quote"><div class="ref">117:6.18</div><div class="qtext">인간이 최상위를 성취하는 것은 파라다이스 신의 영과 융합한 결과이다. 유란시아인들에게 이 영은 우주 아버지의 조절자 현존이며, 비록 신비의 관찰자가 아버지로부터 왔고 아버지와 같지만, 우리는 이러한 신성한 선물조차도 무한 하나님을 유한 창조체에게 계시하는 불가능한 과업을 성취할 수 있을 것이라고는 생각하지 않는다. 우리는 조절자들이 미래의 일곱째 단계 최종자들에게 최상 하나님의 신성과 본성을 계시할 것이라고 짐작한다. 그리고 이 계시는 유한 창조체에게는 무한의 계시가 절대 존재에게 하는 것과 같은 역할을 할 것이다.</div></div><div class="quote"><div class="ref">31:10.11</div><div class="qtext">우리는 감히 이렇게 내다본다. 거주 세계들로 이루어진 미래의 더 큰 바깥 우주들, 절묘하고 독특한 존재들의 새 계층이 사는 새 구체들, 궁극위성에서 숭고한 물질 우주, 곧 단 하나의 중요한 세부, 곧 상승 실존의 우주적 생명 안에 실제 유한 체험이 현존하는 것만이 빠진 방대한 창조계가 올 것이다. 그러한 우주는 엄청난 체험적 불리함, 곧 전능 최상위의 진화에 참여하는 일을 빼앗긴 채 생겨날 것이다. 이 바깥 우주들은 모두 최상 존재의 비할 데 없는 사역과 천상의 상위통제를 누릴 것이지만, 바로 그가 활동적으로 현존한다는 사실 때문에 그들은 최상 신의 실현에 참여할 수 없다.</div></div><div class="quote"><div class="ref">31:10.12</div><div class="qtext">현 우주 시대에 대우주의 진화하는 인격들은 최상 하나님의 주권이 불완전하게 실현된 탓에 많은 어려움을 겪지만, 우리는 모두 그분의 진화라는 독특한 체험을 함께하고 있다. 우리는 그분 안에서 진화하고, 그분은 우리 안에서 진화한다. 영원한 미래의 언젠가 최상 신의 진화는 우주 역사의 완결된 사실이 될 것이며, 이 놀라운 체험에 참여할 기회는 우주적 활동의 무대에서 지나가 버렸을 것이다.</div></div><div class="quote"><div class="ref">31:10.13</div><div class="qtext">그러나 우주의 젊은 시절 동안 이 독특한 체험을 얻은 우리들은 미래의 모든 영원에 걸쳐 그것을 소중히 여길 것이다. 그리고 우리 가운데 많은 이는, 최종자 군단에서 점점 쌓여 가는 상승하고 완전해진 필사자들의 예비대가 비슷하게 단원을 모으는 다른 여섯 군단과 연합하여, 최상 존재의 시간-공간 진화에 참여하지 못한 이 바깥 우주들의 체험적 결핍을 보상하려는 노력으로 그 우주들을 다스리는 것이 그들의 사명일지도 모른다고 추측한다.</div></div><div class="quote"><div class="ref">31:10.19</div><div class="qtext">창조체와 우주와 신을 아우르는 이 세 겹의 발전을 볼 때, 무언가 새롭고 계시되지 않은 것이 주(主) 우주에서 절정에 다가가고 있다고 예상한다고 해서 우리가 비난받을 수 있겠는가? 지금까지 알려지지 않은 그러한 규모로 오랜 세월 동안 이루어지는 물리적 우주들의 결집과 조직, 그리고 최상 존재의 인격 출현을, 시간의 필사자들을 신성한 완전함으로 끌어올리는 이 엄청난 계획과, 그리고 그 뒤 그들을 최종자 군단, 곧 우주적 신비에 싸인 명칭이자 운명 안에서 파라다이스에 결집하는 일과 연관 짓는 것이 자연스럽지 않은가? 모여드는 최종자 군단이 바깥 공간의 우주들에서 어떤 미래 봉사를 할 운명이라는 것이 유버사 전체에서 점점 더 강해지는 믿음이며, 우리는 이미 그곳에서 적어도 칠만 개의 물질 집합체가 무리 지어 있음을 식별할 수 있는데, 그 하나하나가 현재의 어느 초우주보다도 크다.</div></div><div class="quote"><div class="ref">31:10.20</div><div class="qtext">진화 필사자들은 공간의 행성들에서 태어나, 모론시아 세계들을 거치고, 영 우주들을 오르고, 하보나 구체들을 건너고, 하나님을 찾고, 파라다이스에 이르러 1차 최종자 군단에 편입되며, 그곳에서 다음 우주 봉사 임무를 기다린다. 모여드는 최종성 군단이 여섯 더 있지만, 첫 필사 상승자인 그랜드판다가 모든 계층의 최종자들의 파라다이스 우두머리로서 주재한다. 그리고 이 숭고한 광경을 보며 우리는 모두 외친다. 시간의 동물 기원 자녀들, 공간의 물질 아들들에게 이 얼마나 영광스러운 운명인가!</div></div></div></div>
+</section></div></main>
+
+<footer>한국 유란시아서 독자 모임 · 인용문은 유란시아서 한글 본문 그대로이며 절 번호를 함께 표기했습니다.</footer>
+
+<div class="printbar"><button type="button" id="printBtn">PDF로 출력하기</button></div>
+
+<script>
+(function(){
+  function closestEl(el, sel){
+    while(el && el.nodeType === 1){
+      if(el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var tab = closestEl(e.target, "button.tab");
+    if(tab){
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var open = panel.className.indexOf("open") === -1;
+      panel.className = open ? panel.className + " open" : panel.className.replace(/\s*open/, "");
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      var chev = tab.getElementsByClassName("chev")[0];
+      if(chev) chev.innerHTML = open ? "\u25B4" : "\u25BE";
+      return;
+    }
+    var qbtn = closestEl(e.target, ".qa-toggle");
+    if(qbtn){
+      var ans = qbtn.nextElementSibling;
+      var o = ans.className.indexOf("open") === -1;
+      ans.className = o ? ans.className + " open" : ans.className.replace(/\s*open/, "");
+      qbtn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+  });
+  var pb = document.getElementById("printBtn");
+  if(pb) pb.addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제52강 예수의 종교와 예수에 관한 종교 · 유란시아서 핵심 52주 스터디</title>
+<style>
+:root{
+  --ink:#1B1B1F; --muted:#5F6270; --line:#DCDCE4; --bg:#FBFAF7; --card:#FFFFFF;
+  --indigo:#2B3A8C; --teal:#138A8A; --coral:#C0392B; --gold:#B98314; --plum:#6A3D9A; --green:#3E8E5A; --sky:#2F7FC1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+
+/* ── 머리 ── */
+header.hero{background:var(--indigo);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+  border:3px solid rgba(212,160,23,.55)}
+header.hero::before{content:"";position:absolute;right:20px;top:120px;width:96px;height:96px;border-radius:50%;background:rgba(212,160,23,.35)}
+.eyebrow{letter-spacing:.22em;font-size:12.5px;color:#C9D3F5;font-weight:700;margin:0 0 10px}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.papers{color:#A9BBF0;font-size:15px;margin:0 0 26px}
+.lead{background:rgba(255,255,255,.10);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:1.9;max-width:760px}
+
+/* ── 목차 ── */
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0}
+nav.toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus{border-color:var(--indigo);color:var(--indigo)}
+
+/* ── 절 ── */
+main{padding:34px 0 60px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 22px;
+  border-top:5px solid var(--c)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;font-size:15px;margin-right:12px;flex:none}
+.head{display:flex;align-items:flex-start}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:26px;margin:0;line-height:1.35;color:var(--c);font-weight:800}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.summary{margin:16px 0 18px;font-size:15.8px;line-height:1.95}
+
+/* ── 단추 ── */
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+button.tab{font:inherit;font-size:14px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);
+  border-radius:9px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button.tab:hover{background:var(--c);color:#fff}
+button.tab[aria-expanded="true"]{background:var(--c);color:#fff}
+button.tab .chev{font-size:11px;opacity:.8}
+.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:16px}
+.panel.open{display:block}
+
+.more p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+
+/* 질문 */
+.qa{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;background:#FCFCFE}
+.qa > .qa-toggle{width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;color:var(--ink);
+  background:none;border:0;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qa > .qa-toggle .qmark{color:var(--c);font-weight:800;flex:none}
+.qa .answer{display:none;padding:0 16px 15px 42px;font-size:15px;color:#33343C;line-height:1.9;border-top:1px solid #EFEFF4}
+.qa .answer.open{display:block;padding-top:13px}
+.qa .answer::before{content:"모범답안 ";font-weight:700;color:var(--c);font-size:13px;letter-spacing:.03em}
+
+/* 인용 */
+.quotes{counter-reset:q}
+.quote{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEEEF3;align-items:flex-start}
+.quote:last-child{border-bottom:0}
+.ref{flex:0 0 74px;width:74px;font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;padding-top:2px}
+.qtext{flex:1 1 auto}
+.qtext{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:15.3px;line-height:1.9}
+.qcount{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* 인쇄 단추 */
+.printbar{position:fixed;right:20px;bottom:20px;z-index:30}
+.printbar button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,140,.32)}
+.printbar button:hover{background:#222E70}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 40px}
+
+@media (max-width:560px){
+  .quote{display:block}
+  .ref{width:auto}
+  section.part{padding:20px 16px}
+  h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.printbar,.btns{display:none!important}
+  header.hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:3px solid var(--indigo)}
+  header.hero::after,header.hero::before{display:none}
+  .eyebrow{color:var(--indigo)}
+  .papers{color:#555}
+  .lead{background:#F4F5FA;color:#000;border-left:4px solid var(--gold)}
+  .panel{display:block!important;border-top:1px solid #ddd}
+  .qa .answer{display:block!important}
+  section.part{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .quote{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">유란시아서 핵심 52주 스터디 · 제52강</p>
+    <h1>예수의 종교와 예수에 관한 종교</h1>
+    <p class="papers">유란시아서 196편 예수의 신앙 · 194편 진리의 영 증여 · 195편 오순절 이후 · 170편 하늘 왕국 · 178편 야영지에서의 마지막 날</p>
+    <div class="lead">유란시아서 196편은 예수에 대한 종교를 설교할 수는 있지만 반드시 예수의 종교를 살아야 한다고 기술한다. 이 강은 핵심 52주 스터디의 마지막 강으로, 이 구별을 194편 진리의 영 증여, 195편 오순절 이후, 196편 예수의 신앙을 중심으로 170편 하늘 왕국과 178편 야영지에서의 마지막 날을 곁들여 살핀다. 오순절에 진리의 영이 오자 사도들은 새로운 권능으로 나아갔으나, 하나님의 아버지됨과 사람의 형제단이라는 메시지 대신 부활한 그리스도에 관한 사실을 전하게 되었다. 본문은 왕국의 복음이 갈릴리 예수의 개인적 종교 체험에, 그리스도교는 거의 전적으로 사도 바울의 체험에 기초한다고 정리한다. 이어서 196편은 예수 자신의 신앙을 전통적이지도 단순히 지적이지도 않은, 전적으로 개인적이고 영적인 신앙으로 묘사하며, 그 신앙이 아버지의 뜻에 대한 헌신과 아이 같은 신뢰와 성인의 용기로 이루어졌다고 설명한다. 예수는 추종자들에게 자신을 믿으라고 하기보다 자신과 함께 믿으라고 요구한다. 195편은 세상이 더 많은 직접적인 종교를 필요로 하며, 지금 가장 필요한 것은 예수라고 결론짓는다. 일곱 마디는 이 흐름을 차례로 따라간다.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례"><div class="wrap"><ol><li><a href="#s1">1. 오순절과 복음의 초점 이동</a></li><li><a href="#s2">2. 왕국의 복음과 그리스도교</a></li><li><a href="#s3">3. 왕국에서 교회로</a></li><li><a href="#s4">4. 예수의 신앙의 본질</a></li><li><a href="#s5">5. 아버지의 뜻과 인간에서 신성으로의 상승</a></li><li><a href="#s6">6. 그와 함께 믿는 길</a></li><li><a href="#s7">7. 직접적인 종교와 살아 있는 예수</a></li></ol></div></nav>
+
+<main><div class="wrap"><section class="part" id="s1" style="--c:var(--indigo)">
+  <div class="head"><span class="num">1</span>
+    <div><h2>오순절과 복음의 초점 이동</h2><p class="sub">가장 위대한 소식은 부활한 주님이었다</p></div></div>
+  <p class="summary">오순절 날 백스무 명의 신자는 방 안의 이상한 현존을 알아차렸고, 영적 기쁨과 안전과 확신을 새롭게 의식했다. 그들은 곧바로 나가 복음과 부활의 소식을 선포하려는 강한 충동을 느꼈다. 그들은 하나님의 아버지됨과 사람의 아들됨을 전하도록 훈련받았으나, 영적 황홀과 승리의 순간에 그들이 생각할 수 있는 가장 위대한 소식은 부활한 주님이었다. 본문은 그들이 복음과 결부된 사실들을 복음 메시지 자체의 자리에 놓는 잘못에 의도치 않게 빠졌다고 기술한다. 그러면서도 본문은 그 경위를 이해하기 어렵지 않다고 덧붙인다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s1-more"><p>194편은 이 전환을 비난의 어조로 서술하지 않는다. 본문은 영이 부어진 사람들이 자기 주님을 없애려 했던 세력에 대한 승리감을 표현할 기회를 붙잡은 것은 이상한 일이 아니라고 말한다. 그때에는 예수와 나눈 개인적 교제를 기억하기가 더 쉬웠고, 주님이 여전히 살아 있으며 그들의 우정이 끝나지 않았다는 확신에 벅차오르기가 더 쉬웠다. 신자들은 자기들이 기쁨과 권능과 영광의 새로운 존재 상태로 옮겨졌다고 느꼈다. 그래서 본문은 그들이 하나님의 아버지됨과 사람들의 형제단이라는 이전 메시지 대신 예수에 관한 새로운 복음을 전하게 된 경위를 이해하기는 어렵지 않다고 정리한다. 사장은 그 흐름을 더 구체적으로 기술한다. 예수가 십자가에 못 박혔을 때 사도와 제자들은 완전히 무너졌고, 부활은 그들을 절망에서 건져 냈다. 오순절에 새 교사가 오자 그들은 죽어서 패배한 지도자가 아니라 살아 있는 주의 담대한 추종자가 되었고, 하나님은 그들의 마음속 교리가 아니라 혼 속의 살아 있는 현존이 되었다. 그러나 메시지는 갑자기 주 예수 그리스도의 복음으로 바뀌었다. 그들은 그의 삶과 죽음과 부활의 사실을 선포했고, 그가 시작한 일을 마치려고 속히 돌아오리라는 희망을 전했다. 그리스도는 급속히 형성되는 교회의 신조가 되었다. 그들의 공동체에는 형제 사랑과 유례없는 선의가 솟아났지만, 그것은 하늘 아버지의 가족 왕국에서 형제들이 나누는 교제라기보다 예수를 믿는 이들의 교제였다. 본문은 그것이 큰 잘못이었으면서도 인류가 지금까지 알아 온 가장 위대한 종교였다고 함께 평가한다.</p></div>
+  <div class="panel" id="s1-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>오순절에 신자들이 전한 메시지는 그들이 훈련받은 메시지와 어떻게 달랐습니까?</span></button><div class="answer">그들은 하나님의 아버지됨과 사람의 아들됨을 전하도록 훈련받았습니다. 그러나 영적 황홀과 개인적 승리의 순간에 그들에게 가장 위대한 소식은 부활한 주님이었고, 그래서 예수를 통한 구원을 전했습니다. 본문은 이것을 복음과 결부된 사실들을 복음 메시지 자체의 자리에 놓은 의도치 않은 잘못으로 기술합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>본문은 이 전환을 어떤 어조로 평가합니까?</span></button><div class="answer">본문은 그 경위를 이해하기 어렵지 않다고 말합니다. 주님이 살아 있고 그들의 우정이 끝나지 않았다는 확신이 벅찼고, 그들은 승리감을 표현할 기회를 붙잡았습니다. 또 그들의 공동체를 예수를 믿는 이들의 교제라고 구별하면서도, 그것이 인류가 알아 온 가장 위대한 종교였다고 인정합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>오순절 이후 신자들에게 하나님은 어떤 분이 되었습니까?</span></button><div class="answer">본문은 하나님이 그들의 마음속에 있는 교리가 아니라 그들의 혼 속에 살아 있는 현존이 되었다고 기술합니다. 체험은 생생했지만 메시지의 중심은 하나님의 아버지됨에서 부활한 그리스도로 옮겨 갔습니다. 체험의 깊어짐과 메시지의 이동이 동시에 일어난 셈입니다.</div></div></div>
+  <div class="panel" id="s1-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">194:0.1</div><div class="qtext">약 한 시경, 백스무 명의 신자가 기도에 몰두하고 있을 때 그들 모두는 방 안에 이상한 현존이 있음을 알아차렸다. 동시에 이 제자들은 모두 영적 기쁨과 안전과 확신이라는 새롭고 깊은 느낌을 의식하게 되었다. 영적 힘에 대한 이 새로운 의식에 곧바로 이어서, 밖으로 나가 왕국의 복음과 예수가 죽음에서 살아났다는 기쁜 소식을 공개적으로 선포하려는 강한 충동이 일어났다.</div></div><div class="quote"><div class="ref">194:0.2</div><div class="qtext">베드로가 일어나 이것이 주님이 그들에게 약속한 진리의 영이 오는 것임에 틀림없다고 선언하고, 사원으로 가서 그들의 손에 맡겨진 기쁜 소식을 선포하기 시작하자고 제안했다. 그리고 그들은 베드로가 제안한 대로 했다.</div></div><div class="quote"><div class="ref">194:0.3</div><div class="qtext">이 사람들은 자기들이 전해야 할 복음이 하나님의 아버지됨과 사람의 아들됨이라고 훈련받고 지시받았으나, 영적 황홀과 개인적 승리의 바로 이 순간에 이 사람들이 생각할 수 있는 가장 좋은 소식, 가장 위대한 소식은 부활한 주님이라는 사실이었다. 그래서 그들은 높은 곳에서 오는 권능을 입고 나아가 사람들에게 기쁜 소식을, 곧 예수를 통한 구원을 전했다. 그러나 그들은 복음과 결부된 사실들 가운데 얼마를 복음 메시지 자체의 자리에 갖다 놓는 잘못에 의도치 않게 빠져들었다. 베드로가 자기도 모르게 이 잘못을 앞장서 저질렀고, 다른 이들도 그를 따라 바울에게까지 이어졌는데, 바울은 기쁜 소식의 이 새로운 판에서 새로운 종교를 만들어 냈다.</div></div><div class="quote"><div class="ref">194:0.5</div><div class="qtext">영이 부어진 이 사람들이 자기들의 주님을 없애고 그의 가르침의 영향력을 끝내려 했던 세력들에 대한 승리감을 표현할 이 기회를 붙잡은 것은 이상한 일이 아니다. 이런 때에는 예수와 나눈 개인적 교제를 기억하기가 더 쉬웠고, 주님이 여전히 살아 있고 그들의 우정이 끝나지 않았으며 그가 약속한 그대로 영이 참으로 그들에게 임했다는 확신에 벅차오르기가 더 쉬웠다.</div></div><div class="quote"><div class="ref">194:0.6</div><div class="qtext">이 신자들은 자기들이 갑자기 다른 세계로, 곧 기쁨과 권능과 영광의 새로운 존재 상태로 옮겨졌다고 느꼈다. 주님은 왕국이 권능과 함께 오리라고 그들에게 말했는데, 그들 가운데 얼마는 자기들이 그 뜻을 알아보기 시작했다고 생각했다.</div></div><div class="quote"><div class="ref">194:0.7</div><div class="qtext">그리고 이 모든 것을 고려할 때, 이 사람들이 하나님의 아버지됨과 사람들의 형제단이라는 이전의 메시지 대신 예수에 관한 새로운 복음을 전하게 된 경위를 이해하기는 어렵지 않다.</div></div><div class="quote"><div class="ref">194:4.1</div><div class="qtext">예수가 원수들에게 그토록 갑자기 붙잡혀 두 도둑 사이에서 그토록 빠르게 십자가에 못 박혔을 때, 그의 사도들과 제자들은 완전히 무너졌다. 주님이 체포되고 결박되고 채찍질당하고 십자가에 못 박혔다는 생각은 사도들에게조차 견디기 벅찼다. 그들은 그의 가르침과 경고를 잊었다. 그는 참으로 “하나님과 모든 백성 앞에서 행위와 말에 능한 선지자”였을지 모르나, 이스라엘 왕국을 회복하리라고 그들이 바랐던 메시아일 수는 도저히 없었다.</div></div><div class="quote"><div class="ref">194:4.2</div><div class="qtext">그러자 부활이 오는데, 그와 함께 절망에서 건져짐과 주님의 신성에 대한 그들의 신앙의 회복이 온다. 그들은 거듭거듭 그를 보고 그와 이야기하며, 그는 그들을 올리브산으로 데리고 나가 거기서 작별을 고하고 아버지께로 돌아간다고 그들에게 말한다. 그는 그들에게 권능을 입을 때까지, 곧 진리의 영이 올 때까지 예루살렘에 머물라고 말했다. 그리고 오순절 날에 이 새 교사가 오고, 그들은 새로운 권능으로 자기들의 복음을 전하러 곧바로 나아간다. 그들은 죽어서 패배한 지도자가 아니라 살아 있는 주의 담대하고 용기 있는 추종자들이다. 주님은 이 전도사들의 심정 속에 산다. 하나님은 그들의 마음속에 있는 교리가 아니라 그들의 혼 속에 살아 있는 현존이 되었다.</div></div><div class="quote"><div class="ref">194:4.4</div><div class="qtext">예수가 왕국의 복음, 곧 하나님의 아버지됨과 사람의 형제단을 전하러 나아가라고 임명한 이 사람들에게 무슨 일이 일어난 것인가? 그들에게는 새 복음이 있다. 그들은 새로운 체험으로 불타오른다. 그들은 새로운 영적 에너지로 가득하다.</div></div><div class="quote"><div class="ref">194:4.5</div><div class="qtext">왕국의 복음, 곧 예수의 메시지는 갑자기 주 예수 그리스도의 복음으로 바뀌었다. 그들은 이제 그의 삶과 죽음과 부활의 사실을 선포했고, 그가 시작한 일을 마치려고 이 세상에 속히 돌아오리라는 희망을 전했다. 그리하여 초기 신자들의 메시지는 그의 첫 오심의 사실을 설교하는 일과 그의 둘째 오심의 희망을 가르치는 일에 관련되었는데, 그들은 이 사건이 아주 가까이 왔다고 여겼다.</div></div><div class="quote"><div class="ref">194:4.6</div><div class="qtext">그리스도는 급속히 형성되고 있는 교회의 신조가 되려 하고 있었다. 예수는 산다. 그는 사람들을 위해 죽었다. 그는 영을 주었다. 그는 다시 온다. 예수는 그들의 모든 생각을 채웠고 하나님과 그 밖의 모든 것에 관한 그들의 새로운 개념을 전부 결정지었다. 그들은 “하나님은 모든 사람의, 심지어 개인 하나하나의 사랑하는 아버지”라는 옛 메시지에 마음 쓰기에는 “하나님은 주 예수의 아버지”라는 새 교리에 너무 들떠 있었다. 참으로 형제 사랑과 유례없는 선의의 놀라운 현시가 신자들의 이 초기 공동체에서 솟아났다. 그러나 그것은 예수를 믿는 이들의 교제였지, 하늘 아버지의 가족 왕국에서 형제들이 나누는 교제가 아니었다. 그들의 선의는 필사자의 형제단을 알아본 데서가 아니라 예수의 증여라는 개념에서 태어난 사랑에서 일어났다. 그럼에도 그들은 기쁨으로 가득 찼고, 모든 사람이 예수에 관한 그들의 가르침에 이끌릴 만큼 새롭고 독특한 삶을 살았다. 그들은 왕국의 복음에 대한 살아 있고 예시가 되는 해설을 그 복음 대신 쓰는 큰 잘못을 저질렀지만, 그것조차 인류가 지금까지 알아 온 가장 위대한 종교였다.</div></div><div class="quote"><div class="ref">194:4.12</div><div class="qtext">예루살렘에 있던 예수 신자들의 그리스인 집단의 지도자였던 스테반은 이렇게 새 신앙의 첫 순교자가 되었고, 초기 그리스도교 교회가 공식으로 조직되게 한 구체적인 원인이 되었다. 이 새로운 위기는 신자들이 더 이상 유대교 신앙 안의 한 종파로 계속 갈 수 없다는 인식으로 대응되었다. 그들은 모두 자기들이 불신자들에게서 갈라져 나와야 한다는 데 동의했다. 그리고 스테반이 죽은 지 한 달 안에 예루살렘 교회가 베드로의 지도 아래 조직되었고, 예수의 형제 야고보가 명목상의 우두머리로 세워졌다.</div></div></div></div>
+</section>
+<section class="part" id="s2" style="--c:var(--teal)">
+  <div class="head"><span class="num">2</span>
+    <div><h2>왕국의 복음과 그리스도교</h2><p class="sub">예수의 종교와 예수에 관한 종교</p></div></div>
+  <p class="summary">194편은 왕국의 복음을 하나님의 아버지됨이라는 사실에 사람들의 아들됨-형제단의 진리가 결합된 것으로, 그리스도교를 주 예수 그리스도의 아버지로서의 하나님이라는 사실에 영광스럽게 된 그리스도와의 교제 체험이 결합된 것으로 정의한다. 196편은 왕국의 복음이 갈릴리 예수의 개인적 종교 체험에, 그리스도교는 거의 전적으로 사도 바울의 체험에 기초한다고 말한다. 가장 큰 실수는 인간 예수가 종교를 가졌는데 신성한 그리스도는 거의 하룻밤 사이에 종교가 되었다는 점이다. 본문은 두 본성을 아우르는 통합된 종교를 만들지 못한 것을 유감으로 여긴다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s2-more"><p>196편 이장은 그리스도교 교회의 개혁이 언젠가 예수의 순수한 종교적 가르침으로 돌아가는 데 충분히 깊어질지도 모른다는 전망으로 시작한다. 본문에 따르면 오순절 열광 속에서 베드로가 무심코 부활하고 영화롭게 된 그리스도의 새 종교를 창시했고, 바울은 이 새로운 복음을 그리스도교로 변화시켰다. 그 종교는 바울 자신의 신학적 견해를 구현하고 다마스커스 도상에서 예수와 가진 개인적 체험을 묘사한 것이었다. 본문은 예수와 바울이 창시한 두 종교를 대비한다. 예수는 하나님의 뜻을 행하고 인간 형제단을 섬기는 개인적 체험으로 이루어진 종교를 창시했고, 바울은 영화롭게 된 예수가 예배의 대상이 되고 형제단이 신성한 그리스도를 믿는 동료 신자들로 구성된 종교를 창시했다. 본문은 이 두 개념이 모두 예수의 신성-인간적 생애 속에 잠재되어 있었다고 본다. 그래서 문제는 어느 한쪽이 틀렸다는 데 있지 않고, 추종자들이 주님의 인간적 본성과 신성한 본성 모두에 합당한 인정을 주는 통합된 종교를 창출하지 못했다는 데 있다. 바울의 그리스도교는 신성한 그리스도에 대한 숭배를 확고히 했지만, 개인적 신앙의 용기와 내주하는 조절자의 영웅주의를 통해 신성과 하나가 되도록 상승한 갈릴리의 인간 예수를 거의 완전히 놓쳤다. 일장은 종교 자체가 고군분투하는 필사자들로부터 인간 예수를 빼앗아 가도록 잘못 해석된 것을 매우 불행한 일이라고 말하고, 열아홉 세기의 신학 전통 가운데 묻혀 있는 인간 예수의 비유적 부활을 목격할 때가 되었다고 기술한다.</p></div>
+  <div class="panel" id="s2-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>194편이 내리는 왕국의 복음과 그리스도교의 정의는 어떻게 다릅니까?</span></button><div class="answer">왕국의 복음은 하나님의 아버지됨이라는 사실과 거기서 나오는 사람들의 아들됨-형제단의 진리가 결합된 것입니다. 그리스도교는 주 예수 그리스도의 아버지로서의 하나님이라는 사실과 부활하고 영광스럽게 된 그리스도와 신자가 나누는 교제의 체험이 결합된 것입니다. 앞의 것은 모든 사람의 아버지를, 뒤의 것은 주 예수의 아버지를 중심에 둡니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>196편이 말하는 가장 큰 실수는 무엇입니까?</span></button><div class="answer">인간 예수는 종교를 가진 것으로 인식되었는데, 신성한 예수, 곧 그리스도는 거의 하룻밤 사이에 종교가 되어 버렸다는 점입니다. 그 결과 신성한 그리스도에 대한 숭배는 확고해졌지만, 신앙의 용기로 신성에 이른 갈릴리의 인간 예수는 거의 완전히 놓쳐졌습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 두 종교의 관계를 대립으로 봅니까, 통합의 실패로 봅니까?</span></button><div class="answer">본문은 두 개념이 모두 예수의 신성-인간적 생애 속에 잠재되어 있었다고 봅니다. 그래서 추종자들이 그의 인간적 본성과 신성한 본성 모두에 합당한 인정을 주는 통합된 종교를 창출하지 못한 것을 실로 유감이라고 평가합니다. 핵심은 한쪽의 오류보다 통합의 실패입니다.</div></div></div>
+  <div class="panel" id="s2-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">194:0.4</div><div class="qtext">왕국의 복음은 하나님의 아버지됨이라는 사실에, 거기서 나오는 사람들의 아들됨-형제단의 진리가 결합된 것이다. 그날부터 발전해 온 그리스도교는 주 예수 그리스도의 아버지로서의 하나님이라는 사실에, 부활하고 영광스럽게 된 그리스도와 신자가 나누는 교제의 체험이 결합된 것이다.</div></div><div class="quote"><div class="ref">196:2.1</div><div class="qtext">언젠가 그리스도교 교회의 개혁이 우리 신앙의 창시자이자 완성자인 예수의 순수한 종교적 가르침으로 돌아가는 데 충분히 깊어질지도 모른다. 예수에 대한 종교를 설교할 수는 있지만, 반드시 예수의 종교를 살아야 한다. 오순절 열광 속에서 베드로는 무심코 부활하고 영화롭게 된 그리스도의 새 종교를 창시했다. 사도 바울은 이후 이 새로운 복음을 그리스도교로 변화시켰는데, 이는 그 자신의 신학적 견해를 구현하고 다마스커스 도상에서의 예수와의 개인적 체험을 묘사한 종교였다. 왕국의 복음은 갈릴리 예수의 개인적 종교적 체험에 기초하며, 그리스도교는 거의 전적으로 사도 바울의 개인적 종교 체험에 기초한다.</div></div><div class="quote"><div class="ref">196:2.3</div><div class="qtext">마가·마태·누가는 신성한 뜻을 이해하고 그 뜻을 행하려는 고귀한 투쟁에 임하는 인간 예수를 일정 부분 보여준다. 요한은 완전한 신성의 의식 속에서 지상을 걸어가는 승리한 예수를 제시한다. 주님의 생애를 연구한 이들 가운데 어떤 사람들은 그를 전적으로 인간으로만, 또 다른 이들은 그를 오직 신성한 존재로만 보았는데, 이는 큰 실수였다. 그의 전 체험을 통해 그는 참으로 인간이자 신성한 존재였으며, 지금도 그러하다.</div></div><div class="quote"><div class="ref">196:2.4</div><div class="qtext">그러나 가장 큰 실수는 인간 예수가 종교를 가진 것으로 인식된 반면, 신성한 예수(그리스도)는 거의 하룻밤 사이에 종교가 되어버렸다는 점이다. 바울의 그리스도교는 신성한 그리스도에 대한 숭배를 확고히 했지만, 개인적 종교 신앙의 용기와 내주하는 조절자의 영웅주의를 통해 인류의 낮은 수준에서 신성과 하나가 되도록 상승한, 분투하고 용감한 갈릴리의 인간 예수를 거의 완전히 놓쳐버렸다. 그는 이렇게 하여 모든 필사자가 그와 같이 인간에서 신성으로 상승할 수 있는 새롭고 살아 있는 길이 되었다. 모든 세계에서 모든 영성 단계의 필사자들은 예수의 개인 생애에서, 가장 낮은 영 수준에서 가장 높은 신성 가치로, 개인적 종교 체험의 시작에서 끝으로 나아가는 진보에서 자신을 강화하고 영감을 주는 것을 발견할 수 있다.</div></div><div class="quote"><div class="ref">196:2.5</div><div class="qtext">신약 성서가 기록될 당시, 저자들은 부활한 그리스도의 신성을 가장 깊이 믿었을 뿐 아니라, 하늘 왕국을 완성하기 위해 그가 지상으로 즉각 돌아올 것도 진심으로 믿었다. 주의 즉각적 돌아옴에 대한 이 강한 신앙은 순전히 인간적인 주님의 체험과 속성을 묘사한 언급들을 기록에서 빼려는 경향과 많은 관련이 있었다. 전체 그리스도교 운동은 나사렛 예수의 인간적 모습에서 벗어나 부활한 그리스도, 곧 영화롭게 되고 곧 돌아올 주 예수 그리스도를 높이는 쪽으로 기우는 경향을 보였다.</div></div><div class="quote"><div class="ref">196:2.6</div><div class="qtext">예수는 하나님의 뜻을 행하고 인간 형제단을 섬기는 개인적 체험으로 이루어진 종교를 창시했다. 바울은 영화롭게 된 예수가 예배의 대상이 되고 형제단이 신성한 그리스도를 믿는 동료 신자들로 구성된 종교를 창시했다. 예수의 증여에서 이 두 개념은 그의 신성-인간적 생애 속에 잠재되어 있었으며, 그의 추종자들이 그의 지상 생애에서 분리될 수 없이 결합되고 원래 왕국 복음에서 이토록 영광스럽게 제시된 주님의 인간적 본성과 신성한 본성 모두에 합당한 인정을 줄 수 있었던 통합된 종교를 창출하지 못한 것은 실로 유감이다.</div></div><div class="quote"><div class="ref">196:1.1</div><div class="qtext">예수의 아버지 뜻과 인간을 섬기는 일에 대한 헌신은 단순한 필사적 결단이나 인간적 결심 이상의 것이었다. 그것은 이러한 무제한적 사랑 증여에 대한 전심의 헌신이었다. 미가엘의 주권이 아무리 위대한 사실이더라도 인간 예수를 사람들에게서 빼앗아서는 안 된다. 주님은 하나님으로서뿐 아니라 인간으로서도 높은 곳으로 상승했다. 그는 인간에게 속해 있고 인간도 그에게 속해 있다. 종교 자체가 고군분투하는 필사자들로부터 인간 예수를 빼앗아 가도록 잘못 해석된 것은 매우 불행한 일이다! 그리스도의 인성이나 신성을 논하는 문제가 나사렛 예수가 신앙을 통해 하나님 뜻을 알고 그것을 행한 종교적 인간이었다는 구원의 진리를 가리는 일이 있어서는 안 된다. 그는 유란시아에서 살았던 가장 진정으로 종교적인 인간이었다.</div></div><div class="quote"><div class="ref">196:1.2</div><div class="qtext">열아홉 세기에 걸친 신학 전통과 종교적 교의들 가운데 묻혀 있는 인간 예수의 비유적 부활을 목격할 때가 되었다. 나사렛 예수를 영화롭게 된 그리스도의 웅장한 개념에조차 더 이상 희생시키지 말아야 한다. 이 계시를 통해 사람의 아들이 전통 신학의 무덤에서 회복되어 그의 이름을 지닌 교회와 모든 다른 종교에 살아 있는 예수로 제시된다면, 그것은 얼마나 초월적인 봉사가 될 것인가!</div></div><div class="quote"><div class="ref">196:2.2</div><div class="qtext">육신 안에서 예수의 생애는 원시적 외경과 인간적 경외라는 초기 관념에서부터 개인적 영적 교통의 세월을 거쳐 마침내 아버지와의 하나됨에 대한 의식의 발전적이고 고귀한 상태에 이르는 초월적 종교 성장을 묘사한다. 그리하여 예수는 단 한 번의 짧은 생애 동안, 인간이 지상에서 시작하고 보통 파라다이스 이전 생애의 연속적 수준의 영 훈련 학교에서 긴 여정의 끝에서야 성취하는 종교적 영적 진보를 모두 체험했다.</div></div><div class="quote"><div class="ref">196:2.9</div><div class="qtext">예수는 사람들이 세상에서 편안함을 느끼도록 이끌었다. 그는 금기의 노예 상태에서 해방시켰으며, 세상이 근본적으로 악하지 않음을 가르쳤다. 그는 지상 생애에서 벗어나기를 갈망하지 않았다. 그는 육신 안에서 아버지의 뜻을 받아들일 만하게 행하는 기법을 통달했다. 그는 현실적인 세상 한가운데서 이상적인 종교 생활을 성취했다. 예수는 바울의 인류에 대한 비관적 견해를 공유하지 않았다.</div></div><div class="quote"><div class="ref">195:10.15</div><div class="qtext">다양한 그리스도교 집단들은 서방 민족들 사이에서 다양한 예비 신자들을 수용할 수 있다. 그러나 이러한 분열은 예수 복음을 동방 민족들에게 전하려 할 때 심각한 약점을 드러낸다. 이 인종들은 그리스도교와 구별되고 다소 떨어져 있는 예수의 종교가 있다는 것을, 그리고 그리스도교가 점점 더 예수에 관한 종교가 되어 왔다는 것을 아직 이해하지 못한다.</div></div></div></div>
+</section>
+<section class="part" id="s3" style="--c:var(--plum)">
+  <div class="head"><span class="num">3</span>
+    <div><h2>왕국에서 교회로</h2><p class="sub">교회의 악은 존재가 아니라 대체에 있었다</p></div></div>
+  <p class="summary">170편 오장은 예수의 왕국 개념이 두 경향에 의해 수정되었다고 기술한다. 유대인 신자들은 예수를 곧 돌아와 어느 정도 물질적인 왕국을 세울 메시아로 보았고, 이방인 신자들은 그를 교회 자녀들의 구속자로 보았다. 본문은 교회가 생겨난 것 자체는 자연스럽고 바람직했을 것이라고 말한다. 교회의 악은 그 존재가 아니라, 그것이 예수의 왕국 개념을 거의 완전히 대체했다는 데 있었다. 그러나 본문은 그 교회를 영적 왕국이 잠들어 있는 고치로 보며, 형제단의 왕국이 결국 나비처럼 나오리라고 전망한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s3-more"><p>본문에 따르면 예수가 가르친 왕국은 개인의 의로움이라는 영적 이상이자 인간이 하나님과 누리는 신성한 교제였다. 이 개념은 예수를 구속자-창조자요 사회화된 종교 공동체의 영적 머리로 보는 신비주의적 관념 속으로 점차 잠겨 들어갔고, 형식적이고 제도화된 교회가 개인적으로 영의 인도를 받는 형제단을 대신하게 되었다. 예수는 사회 조직이 참된 영적 왕국의 진보를 뒤따르리라는 것을 미리 내다보았고, 사도들이 세례 의식을 실천하는 것을 반대하지 않았다. 그러나 그는 바람직한 사회적 현시가 모두 개인 신자들의 내적 체험, 곧 내주하는 신성한 영과의 교통의 자연스러운 열매로 나타나기를 원했다. 직접적인 추종자들은 이 이상을 실현하는 데 부분적으로 실패했음을 깨달았을 때, 가르침을 잃지 않으려고 눈에 보이는 사회 조직을 점진적으로 세웠다. 교회가 확립되자 왕국은 그리스도의 재림 때 나타날 미래의 일로 옮겨졌고, 그리스도는 아버지의 가족에서 각 신자의 맏형이 아니라 교회의 머리가 되었다. 본문은 유대인에게 왕국은 이스라엘 공동체였고 이방인에게는 그리스도교 교회가 되었지만, 예수에게 왕국은 하나님의 아버지됨을 신앙으로 고백하고 하나님의 뜻을 행하기 위해 전적으로 헌신한 개인들의 총합이었다고 정리한다. 그리고 언젠가 더 위대한 세례자 요한이 나타나 예수의 높은 영적 개념으로 돌아가자고 선포할 것이며, 교회라는 고치 속에 잠든 형제단의 왕국은 결국 나비처럼 나오게 될 것이라고 전망한다.</p></div>
+  <div class="panel" id="s3-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수의 왕국 개념을 수정한 두 경향은 무엇입니까?</span></button><div class="answer">하나는 유대인 신자들이 예수를 곧 돌아와 세계적이며 어느 정도 물질적인 왕국을 세울 메시아로 본 경향입니다. 다른 하나는 이방인 신자들이 바울의 교리를 받아들여 예수를 교회 자녀들의 구속자로 본 경향입니다. 이 두 흐름이 순전히 영적인 형제단이라는 개념을 바꾸어 놓았습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>본문은 교회의 존재 자체를 어떻게 평가합니까?</span></button><div class="answer">본문은 왕국의 사회적 산물로서 교회가 생겨나는 것은 자연스럽고 심지어 바람직했을 것이라고 말합니다. 교회는 예수의 생애와 가르침의 필연적이고 유용한 사회적 결과였습니다. 비극은 이 사회적 반응이 예수가 가르치고 산 왕국의 영적 개념을 거의 완전히 대체한 데 있었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>고치와 나비의 비유는 무엇을 뜻합니까?</span></button><div class="answer">본문은 이른바 그리스도교 교회가 예수의 개념의 왕국이 지금 잠들어 있는 고치가 되었다고 말합니다. 교회는 좌절된 영적 왕국의 유충 단계이며, 신성한 형제단의 왕국은 여전히 살아 있어 긴 침체에서 결국 나비처럼 나오게 될 것이라는 전망입니다.</div></div></div>
+  <div class="panel" id="s3-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">170:5.4</div><div class="qtext">왕국 복음의 가르침에 담긴 예수의 관념과 이상은 그의 추종자들이 그의 발언을 점진적으로 왜곡함에 따라 거의 실현되지 못했다. 주님의 왕국 개념은 두 가지 큰 경향에 의해 눈에 띄게 수정되었다.</div></div><div class="quote"><div class="ref">170:5.5</div><div class="qtext">1. 유대인 신자들은 예수를 메시아로 계속 간주했다. 그들은 예수가 곧 돌아와 세계적이며 어느 정도 물질적인 왕국을 실제로 세울 것이라고 믿었다.</div></div><div class="quote"><div class="ref">170:5.6</div><div class="qtext">2. 이방인 그리스도교인들은 매우 일찍부터 바울의 교리를 받아들이기 시작했으며, 그리하여 예수가 교회 자녀들의 구속자라는 일반적 믿음으로 점점 기울었으니, 이는 왕국의 순전히 영적인 형제단이라는 이전 개념을 잇는 새롭고 제도적인 후계자였다.</div></div><div class="quote"><div class="ref">170:5.7</div><div class="qtext">왕국의 사회적 산물로서 교회가 생겨나는 것은 자연스럽고 심지어 바람직했을 것이다. 교회의 악은 그 존재 자체가 아니라, 그것이 거의 완전히 예수의 왕국 개념을 대체해 버렸다는 데 있었다. 바울의 제도화된 교회는 예수가 선포한 하늘 왕국을 사실상 대체하는 것이 되었다.</div></div><div class="quote"><div class="ref">170:5.9</div><div class="qtext">예수가 가르친 왕국, 곧 개인의 의로움이라는 영적 이상이자 인간이 하나님과 누리는 신성한 교제라는 개념은, 예수라는 인격을 구속자-창조자요 사회화된 종교 공동체의 영적 머리로 보는 신비주의적 관념 속으로 점차 잠겨 들어갔다. 이로 인해 형식적이고 제도화된 교회가, 개인적으로 영의 인도를 받는 왕국의 형제단을 대신하는 것이 되었다.</div></div><div class="quote"><div class="ref">170:5.10</div><div class="qtext">교회는 예수의 생애와 가르침의 필연적이고 유용한 사회적 결과였지만, 비극은 이 왕국의 가르침에 대한 사회적 반응이 예수가 가르치고 살았던 진정한 왕국의 영적 개념을 완전히 대체한 데 있었다.</div></div><div class="quote"><div class="ref">170:5.11</div><div class="qtext">유대인들에게 왕국은 이스라엘 공동체였다. 이방인들에게는 그리스도교 교회가 되었다. 예수에게 있어서 왕국은 하나님의 아버지됨을 신앙으로 고백하고 하나님의 뜻을 행하기 위해 전적으로 헌신한 개인들의 총합이었다. 이로 인해 그들은 사람의 영적 형제단의 일원이 되었다.</div></div><div class="quote"><div class="ref">170:5.12</div><div class="qtext">주님은 왕국의 복음이 확산됨에 따라 세상에서 어떤 사회적 결과들이 나타날 것을 충분히 이해했다. 그러나 그는 그러한 바람직한 사회적 현시가 모두 개인 신자들의 내적 체험, 즉 그들 안에 거하며 그들을 활성화하는 신성한 영과의 순수한 영적 교제와 교통의 무의식적이고 필연적인 결과물, 또는 자연스러운 열매로 나타나기를 원했다.</div></div><div class="quote"><div class="ref">170:5.14</div><div class="qtext">예수의 직접적인 추종자들이 영으로 인도되고 지배받는 개인 신자들에 의해 인간의 심정 속에 왕국을 세우려는 예수의 이상을 실현하는 데 부분적으로 실패했음을 인식했을 때, 그들은 주님의 왕국에 대한 이상을 대신하여 눈에 보이는 사회 조직, 즉 그리스도교 교회의 점진적 창조를 통해 그의 가르침을 완전히 잃지 않도록 하려고 했다. 그리고 그들이 이 대체 프로그램을 완성했을 때, 일관성을 유지하고 주님의 왕국에 관한 가르침을 인정받기 위해, 그들은 왕국을 미래로 돌려놓기 시작했다.</div></div><div class="quote"><div class="ref">170:5.17</div><div class="qtext">바울의 그리스도교 교회는 예수가 하늘 왕국이 되기를 의도했던 것, 그리고 하늘 왕국이 앞으로 반드시 되고야 말 것의 사회화되고 인간화된 그림자이다. 바울과 그의 후계자들은 영원한 생명의 문제를 부분적으로 개인에서 교회로 이전시켰다. 그리하여 그리스도는 아버지의 왕국 가족에서 각 개인 신자의 맏형 대신에 교회의 머리가 되었다.</div></div><div class="quote"><div class="ref">170:5.19</div><div class="qtext">조만간 또 다른, 더 위대한 세례자 요한이 나타나 “하나님의 왕국이 가까이 왔다”고 선포할 것이다. 이는 예수의 높은 영적 개념으로 돌아감을 뜻하는데, 예수는 왕국이란 신자의 심정 속에서 지배하며 초월하는 그의 하늘 아버지의 뜻이라고 선포했다.</div></div><div class="quote"><div class="ref">170:5.21</div><div class="qtext">잘못 생각하지 마라! 예수의 가르침에는 영원한 성질이 있어 그 가르침이 생각하는 사람들의 심정에서 결코 열매를 맺지 못한 채로 남아 있을 수 없다. 예수가 구상한 왕국은 지상에서 크게 실패했으며, 지금으로서는 외형적인 교회가 그 자리를 차지하고 있다. 그러나 이 교회는 다만 좌절된 영적 왕국의 유충 단계에 불과하다는 것을 이해해야 한다. 이 교회는 왕국을 이 물질적 시대를 거쳐 주님의 가르침이 더 충분한 발전의 기회를 누릴 수 있는 더 영적인 섭리 시대로 넘겨줄 것이다. 따라서 이른바 그리스도교 교회는 예수의 개념의 왕국이 지금 잠들어 있는 고치가 되었다. 신성한 형제단의 왕국은 여전히 살아 있으며, 변형 과정을 거친 덜 매력적인 생물이 결국 아름답게 펼쳐지는 나비로 변하듯이, 이 긴 침체에서 결국 확실하게 나오게 될 것이다.</div></div></div></div>
+</section>
+<section class="part" id="s4" style="--c:var(--gold)">
+  <div class="head"><span class="num">4</span>
+    <div><h2>예수의 신앙의 본질</h2><p class="sub">전적으로 개인적이며 순전히 영적인 신앙</p></div></div>
+  <p class="summary">196편은 예수가 하나님에 대한 숭고하고 전심의 신앙을 누렸으며, 필사 존재의 일상적 기복을 모두 체험하면서도 하나님의 보살핌과 인도를 종교적으로 의심한 적이 없었다고 기술한다. 그의 신앙은 내주하는 조절자의 활동에서 태어난 통찰이었고, 전통적이지도 단순히 지적이지도 않았다. 그는 위로를 얻으려고 신앙에 매달리지 않았고, 의문 없는 신뢰 속에서 평온을 누렸다. 그의 공헌은 새로운 관념보다 더 높은 유형의 살아 있는 신앙을 보여 준 데 있었다. 이 강한 신앙은 결코 광신으로 흐르지 않았다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s4-more"><p>인간 예수는 하나님을 거룩하고 공정하며 위대할 뿐 아니라 참되고 아름답고 선한 분으로 보았고, 이 모든 신성한 속성을 하늘 아버지의 뜻으로 통합했다. 본문은 하나님을 아버지로 보는 개념이 예수에게서 비롯된 것은 아니었으나, 그가 모든 필사 창조체가 사랑의 아버지의 자녀라고 선포함으로써 이 관념을 숭고한 체험으로 높였다고 기술한다. 예수는 우주와 전쟁을 벌이는 혼처럼 신앙에 매달리지 않았고, 신앙을 삶의 불쾌한 실체에 대한 환상적 보상으로 삼지도 않았다. 그는 필사 삶의 모순을 직면하면서도 하늘 아버지의 현존 안에서 사는 엄청난 전율을 느꼈다. 본문은 이 우주의 어느 필사자의 생애에서도 하나님이 나사렛 예수의 인간 체험 안에서처럼 살아 있는 실체가 된 적은 없다고 말한다. 또 신학이 신앙을 고정하고 형식화하고 교의화할 수 있지만, 예수의 삶에서 신앙은 개인적이고 살아 있으며 독창적이고 자발적이었다고 대비한다. 그것은 전통에 대한 경외나 거룩한 신조로 간직한 지적 신념이 아니라, 그를 굳건히 붙드는 숭고한 체험이자 깊은 확신이었다. 그래서 명백한 패배 앞에서도, 불명예스러운 죽음의 위협 앞에서도 그는 신성한 현존 안에서 두려움 없이 고요히 서 있었다. 본문은 종교적 천재에게 강한 신앙이 흔히 광신으로 이어지지만 예수에게는 그렇지 않았다고 강조한다. 그는 혼의 신앙을 성숙한 체험의 지혜로운 평가와 언제나 조율했고, 개인적 명예와 가족 사랑과 사회적 의무와 경제적 필요라는 모든 인간적 충성과 조화를 이루는 종교적 통합을 보여 주었다.</p></div>
+  <div class="panel" id="s4-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>196편은 예수의 신앙의 근원과 성격을 어떻게 설명합니까?</span></button><div class="answer">그의 신앙은 신성한 현존, 곧 내주하는 조절자의 활동에서 태어난 통찰의 산물이었습니다. 그것은 전통적이지도 단순히 지적이지도 않았고, 전적으로 개인적이며 순전히 영적이었습니다. 신학이 고정하는 신앙과 달리 살아 있고 독창적이며 자발적이었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수의 신앙은 무엇이 아니었습니까?</span></button><div class="answer">그는 적대적인 세상과 싸우는 혼처럼 신앙에 매달리지 않았고, 신앙을 어려움 속의 위로나 절망 속의 위안으로 의지하지도 않았습니다. 신앙은 삶의 불쾌한 실체에 대한 환상적 보상이 아니었습니다. 오히려 그것은 실제 영 성취의 살아 있는 체험이었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>예수의 강한 신앙이 광신으로 흐르지 않은 까닭은 무엇입니까?</span></button><div class="answer">본문은 그의 영적 고양이 하나님과의 개인적 체험에서 비롯된 무의식적이고 자발적인 혼의 표현이었기 때문이라고 설명합니다. 그는 훌륭하게 통합된 인격이었고, 혼의 신앙을 성숙한 체험의 지혜로운 평가와 언제나 조율했으며, 모든 인간적 충성과 조화를 이루었습니다.</div></div></div>
+  <div class="panel" id="s4-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">196:0.1</div><div class="qtext">예수는 하나님에 대한 숭고하고 전심의 신앙을 누렸다. 그는 필사 존재가 겪는 일상의 기복을 모두 체험했으나, 하나님의 보살핌과 인도의 확실성을 종교적으로 의심한 적은 없었다. 그의 신앙은 신성한 현존, 곧 내주하는 조절자의 활동에서 태어난 통찰의 산물이었다. 그의 신앙은 전통적이지도, 단순히 지적이지도 않았고, 전적으로 개인적이며 순전히 영적이었다.</div></div><div class="quote"><div class="ref">196:0.2</div><div class="qtext">인간 예수는 하나님을 거룩하고 공정하며 위대할 뿐 아니라, 참되고 아름답고 선한 분으로 보았다. 그는 이 모든 신성한 속성을 마음속에서 “하늘 아버지의 뜻”으로 통합했다. 예수의 하나님은 동시에 “이스라엘의 거룩한 이”이면서 “살아 있고 사랑하는 하늘 아버지”였다. 하나님을 아버지로 보는 개념은 예수에게서 비롯된 것은 아니었으나, 그는 하나님에 대한 새로운 계시를 이루고 모든 필사 창조체가 이 사랑의 아버지의 자녀, 곧 하나님의 아들이라고 선포함으로써 이 관념을 숭고한 체험으로 높이고 고양시켰다.</div></div><div class="quote"><div class="ref">196:0.3</div><div class="qtext">예수는 우주와 전쟁을 벌이며 적대적이고 죄 많은 세상과 죽기로 싸우는 혼처럼 하나님에 대한 신앙에 매달리지 않았다. 그는 신앙을 어려움 한가운데의 위로로도, 닥쳐오는 절망 속의 위안으로도 의지하지 않았다. 신앙은 삶의 불쾌한 실체와 슬픔에 대한 환상적 보상이 아니었다. 필사 삶의 자연적 어려움과 현세적 모순을 모두 직면하면서도, 그는 하나님에 대한 최상의, 의문 없는 신뢰 속에서 평온을 누렸고, 신앙을 통해 하늘 아버지의 현존 안에서 사는 엄청난 전율을 느꼈다. 이 승리하는 신앙은 실제 영 성취의 살아 있는 체험이었다.</div></div><div class="quote"><div class="ref">196:0.3</div><div class="qtext">예수가 인간 체험의 가치에 기여한 위대한 공헌은 그가 하늘 아버지에 대해 새로운 관념을 많이 계시한 데 있지 않고, 오히려 그가 하나님을 향한 새롭고 더 높은 유형의 살아 있는 신앙을 이토록 웅장하고 인간적으로 보여준 데 있었다. 이 우주의 모든 세계에서, 어느 한 필사자의 생애에서도 하나님이 나사렛 예수의 인간 체험 안에서처럼 이렇게 살아 있는 실체가 된 적은 없다.</div></div><div class="quote"><div class="ref">196:0.4</div><div class="qtext">주님의 유란시아 생애를 통해, 이 세계와 지역 창조계의 모든 다른 세계들은 새롭고 더 높은 유형의 종교, 곧 우주 아버지와의 개인적 영적 관계에 기초하고 진정한 개인적 체험의 최상 권위로 완전히 입증된 종교를 발견한다. 예수의 이 살아 있는 신앙은 지적 성찰 이상의 것이었으며, 신비적 명상도 아니었다.</div></div><div class="quote"><div class="ref">196:0.5</div><div class="qtext">신학은 신앙을 고정하고 형식화하고 정의하고 교의화할 수 있지만, 예수의 인간적 삶에서 신앙은 개인적이고 살아 있으며 독창적이고 자발적이며 순전히 영적이었다. 이 신앙은 전통에 대한 경외도 아니었고, 그가 거룩한 신조로 소중히 간직한 단순한 지적 신념도 아니었다. 오히려 그를 굳건히 붙드는 숭고한 체험이자 깊은 확신이었다. 그의 신앙은 너무도 실제적이고 모든 것을 아울러서 모든 영적 의심을 완전히 쓸어버렸고, 상반된 모든 욕망을 효과적으로 파괴했다.</div></div><div class="quote"><div class="ref">196:0.5</div><div class="qtext">어떤 것도 그를 이 열렬하고 숭고하며 굳건한 신앙의 영적 닻에서 떼어놓을 수 없었다. 명백한 패배 앞에서도, 또는 실망과 다가오는 절망의 고통 속에서도, 그는 신성한 현존 안에서 두려움 없이 고요히 서 있었고, 영적 무적 상태를 완전히 의식했다. 예수는 흔들림 없는 신앙을 소유하는 활력을 주는 확신을 누렸으며, 삶의 시련이 닥칠 때마다 아버지 뜻에 대한 의심 없는 충성을 변함없이 보여 주었다. 그리고 이 탁월한 신앙은 불명예스러운 죽음의 잔인하고 압도적인 위협 앞에서도 굴하지 않았다.</div></div><div class="quote"><div class="ref">196:0.6</div><div class="qtext">종교적 천재에게 강한 영적 신앙은 많은 경우 재앙적인 광신, 종교적 자아의 과장으로 직결되지만, 예수에게는 그렇지 않았다. 그의 비범한 신앙과 영 성취는 그의 실용적 생활에 부정적인 영향을 미치지 않았는데, 이는 이 영적 고양이 하나님과의 개인적 체험에서 비롯된 전적으로 무의식적이고 자발적인 혼의 표현이었기 때문이다.</div></div><div class="quote"><div class="ref">196:0.7</div><div class="qtext">예수의 모든 것을 삼키는 불굴의 영적 신앙은 결코 광신적이지 않았다. 그것은 실용적이고 평범한 사회적·경제적·도덕적 생활 상황의 비례적 가치에 관한 그의 균형 잡힌 지적 판단을 제멋대로 끌고 가려 한 적이 없었다. 사람의 아들은 훌륭하게 통합된 인간 인격이었으며, 완전히 부여된 신성한 존재였고, 또한 지상에서 단일 인격으로 활동하는 결합된 인간이자 신성한 존재로서 장엄하게 조율된 존재였다.</div></div><div class="quote"><div class="ref">196:0.8</div><div class="qtext">예수의 신앙은 모든 영적 가치를 하나님의 왕국에서 찾았다. 그래서 그는 “먼저 하늘 왕국을 구하라”고 말했다. 예수는 왕국의 발전적이고 이상적인 교제 속에서 “하나님의 뜻”의 성취와 완성을 보았다.</div></div><div class="quote"><div class="ref">196:0.9</div><div class="qtext">주님의 전 생애는 이 살아 있는 신앙, 이 숭고한 종교적 체험에 의해 일관되게 조건 지어졌다. 이 영적 태도는 그의 사고와 감정, 믿음과 기도, 가르침과 설교를 완전히 지배했다. 아들로서 하늘 아버지의 인도와 보호의 확실성과 안전성에 대한 이 개인적 신앙은 그의 독특한 생애에 심오한 영적 실체의 부여를 안겨주었다.</div></div></div></div>
+</section>
+<section class="part" id="s5" style="--c:var(--coral)">
+  <div class="head"><span class="num">5</span>
+    <div><h2>아버지의 뜻과 인간에서 신성으로의 상승</h2><p class="sub">아이 같으나 유치하지 않은 신앙</p></div></div>
+  <p class="summary">예수는 자신의 의지를 신성한 뜻을 행하는 봉사에 바쳤고, 종교를 언제나 전적으로 아버지의 뜻으로 해석했다. 그에게 기도는 의무가 아니라 혼의 충성 선언이었고, 그의 종교 생활의 비밀은 하나님의 현존에 대한 의식이었다. 그의 신앙은 아이의 신뢰와 성인의 용기를 결합한 것으로, 아이 같았으나 결코 유치하지 않았다. 그리고 그는 필사적 신앙과 조절자의 활동이 함께 이룬 성취로 인간에서 신성으로의 상승을 일곱 단계에 걸쳐 완성했다. 그 상승은 전적으로 필사적 성취였다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-quo">유란시아서 인용 13개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s5-more"><p>196편은 주님의 생애를 연구할 때 기도나 종교 생활에 관해서는 그가 무엇을 가르쳤는지보다 그가 무엇을 행했는지를 주목하라고 말한다. 예수는 종교적 의무로 기도한 적이 없었다. 그에게 기도는 영적 태도의 진실한 표현이었고, 감사와 헌신과 봉헌의 표현이자 어려움을 조정하는 기법이었으며, 이기심과 악과 죄를 향한 경향을 견디기 위해 혼의 권능을 결집하는 일이었다. 그는 아버지의 뜻을 행하는 데 이렇게 기도로 헌신하는 삶을 살았다. 그리고 그 비밀인 하나님의 현존에 대한 의식은 인도나 음성이나 환상이 아니라 지성적 기도와 진실한 예배, 곧 하나님과의 끊임없는 교통을 통해 성취되었다. 그의 신앙은 아이처럼 미숙하고 잘 믿는 신앙이 아니었지만, 아이가 부모를 신뢰하듯 하나님을 신뢰했다는 점에서 아이의 신뢰를 닮았다. 그는 성숙한 성인의 든든하고 지적인 용기를 아이의 진실한 낙관주의와 결합했고, 그 신앙은 두려움이 없을 만큼 높이 성장했다. 그는 강건한 결단을 내렸고 수많은 실망을 용감하게 직면했다. 본문은 예수가 믿은 것을 그가 믿은 대로 믿기 위해서는 강한 의지와 한결같은 신뢰가 필요했다고 덧붙인다. 196편 일장은 이 신앙이 성장의 과정이었다고 기술한다. 예수는 생각 조절자의 도착, 열두 살 무렵의 임마누엘의 사자, 세례의 현시, 변모의 산, 모론시아 부활, 영 승천, 아버지의 최종 포옹이라는 일곱 단계를 거쳐 신성의 의식에 이르렀다. 이장은 이 상승이 전적으로 필사적 성취였고, 신성에 도달했을 때에도 그는 여전히 같은 인간 예수였다고 강조한다.</p></div>
+  <div class="panel" id="s5-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수에게 기도는 어떤 의미였습니까?</span></button><div class="answer">예수는 종교적 의무로 기도한 적이 없었습니다. 그에게 기도는 영적 태도의 진실한 표현이자 혼의 충성 선언이었고, 개인적 헌신과 감사의 표현이며 어려움을 조정하는 기법이었습니다. 그는 이러한 기도를 통해 아버지의 뜻을 행하는 데 헌신하는 삶을 살았습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수의 신앙이 아이 같았지만 유치하지 않았다는 말은 무슨 뜻입니까?</span></button><div class="answer">그는 아이가 부모를 신뢰하듯 하나님을 신뢰했고, 우주의 근본 선함을 전심으로 믿었습니다. 그러나 그 신뢰는 미숙하거나 잘 속는 것이 아니었고, 성숙한 성인의 든든하고 지적인 용기와 결합되어 있었습니다. 신뢰의 순수함과 판단의 성숙함이 함께 있었다는 뜻입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>인간에서 신성으로의 상승이 전적으로 필사적 성취였다는 점은 왜 중요합니까?</span></button><div class="answer">본문은 그 상승이 필사적 지성의 신앙과 내주하는 조절자의 활동이 함께 이룬 성취였다고 말합니다. 신성에 도달했을 때에도 그는 여전히 같은 인간 예수였습니다. 그래서 그의 생애는 모든 필사자가 그와 같이 인간에서 신성으로 상승할 수 있는 새롭고 살아 있는 길이 됩니다.</div></div></div>
+  <div class="panel" id="s5-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">196:0.10</div><div class="qtext">예수는 영역의 한 사람으로서 하나님께 드릴 수 있는 가장 위대한 헌물을 드렸다. 곧 자신의 의지를 신성한 뜻을 행하는 장엄한 봉사에 바치고 헌신한 것이다.</div></div><div class="quote"><div class="ref">196:0.10</div><div class="qtext">예수는 언제나 종교를 전적으로 아버지의 뜻으로 해석했다. 주님의 생애를 연구할 때, 기도나 종교 생활의 다른 측면에 관해서는, 그가 무엇을 가르쳤는지보다 그가 무엇을 행했는지를 주목하라. 예수는 종교적 의무로 기도한 적이 없었다.</div></div><div class="quote"><div class="ref">196:0.10</div><div class="qtext">그는 아버지의 뜻을 행하는 데 바로 이렇게 기도로 헌신하는 삶을 살았고 바로 그러한 기도로 생애를 승리 속에 마쳤다. 그의 비할 데 없는 종교 생활의 비밀은 하나님의 현존에 대한 이 의식이었으며, 그는 이를 인도나 음성, 환상이나 비범한 종교적 수련이 아닌, 지성적 기도와 진실한 예배, 곧 하나님과의 끊임없는 교통을 통해 성취했다.</div></div><div class="quote"><div class="ref">196:0.11</div><div class="qtext">예수의 지상 생애에서 종교는 살아 있는 체험이었고, 영적 경외에서 실천적 의로움으로 이어지는 직접적이고 개인적인 움직임이었다. 예수의 신앙은 신성한 영의 초월적 열매를 맺었다. 그의 신앙은 아이의 신앙처럼 미숙하고 잘 믿는 것이 아니었지만, 여러 면에서 아이 마음의 의심 없는 신뢰와 닮아 있었다. 예수는 아이가 부모를 신뢰하듯 하나님을 신뢰했다.</div></div><div class="quote"><div class="ref">196:0.11</div><div class="qtext">불신앙은 그의 삶의 자유롭고 독창적인 표현을 억제하지 못했다. 그는 성숙한 성인의 든든하고 지적인 용기를 믿는 아이의 진실하고 신뢰하는 낙관주의와 결합했다. 그의 신앙은 두려움이 없을 만큼 높이 성장했다.</div></div><div class="quote"><div class="ref">196:0.12</div><div class="qtext">예수의 신앙은 아이의 신뢰와 같은 순수함에 이르렀다. 그의 신앙은 너무도 절대적이고 의심 없어서 동료 존재들과의 접촉의 매력과 우주의 경이에 반응했다. 신성에 대한 그의 의존감은 너무도 완전하고 확신에 차 있어서 절대적인 개인적 안전의 기쁨과 확신을 산출했다. 그의 종교적 체험에는 머뭇거리는 가식이 없었다. 성숙한 성인의 이 거대한 지성 안에서 아이의 신앙은 종교적 의식에 관한 모든 사안에서 최고로 군림했다. 그가 한때 “너희가 어린아이와 같이 되지 않으면 왕국에 들어갈 수 없다”고 말한 것은 이상한 일이 아니다. 예수의 신앙이 아이 같았지만, 결코 유치하지 않았다.</div></div><div class="quote"><div class="ref">196:0.14</div><div class="qtext">예수의 지상 생애는 아버지의 뜻을 행하는 것, 곧 신앙으로 종교적으로 인간 생애를 사는 것이라는 한 가지 위대한 목적에 헌신되었다. 예수의 신앙은 아이의 신앙처럼 신뢰로 가득했지만, 자만심과는 전혀 거리가 멀었다. 그는 강건하고 씩씩한 결단을 내렸고, 수많은 실망을 용감하게 직면했으며, 비범한 어려움을 단호하게 극복했고, 의무의 엄격한 요구에 굳건히 맞섰다. 예수가 믿은 것을 그가 믿은 대로 믿기 위해서는 강한 의지와 한결같은 신뢰가 필요했다.</div></div><div class="quote"><div class="ref">196:1.6</div><div class="qtext">사람들이 인간 의식에서 신성에 대한 깨달음으로 나아가야 하듯이, 예수도 인간 본성에서 신성 본성에 대한 의식으로 올라갔다. 그리고 주님은 필사적 지성의 신앙과 내주하는 조절자의 활동이 함께 이루어낸 성취를 통해 인간에서 신성으로의 위대한 상승을 완성했다.</div></div><div class="quote"><div class="ref">196:1.7</div><div class="qtext">1. 생각 조절자의 도착.</div></div><div class="quote"><div class="ref">196:1.8</div><div class="qtext">2. 열두 살 무렵 예루살렘에서 그에게 나타난 임마누엘의 사자.</div></div><div class="quote"><div class="ref">196:1.13</div><div class="qtext">7. 그의 우주에 대한 무제한 주권을 부여하는 파라다이스 아버지의 최종 포옹.</div></div><div class="quote"><div class="ref">196:2.2</div><div class="qtext">그리고 인간에서 신성으로의 이 점진적 상승은 전적으로 필사적 성취였다. 그가 이렇게 신성에 도달했을 때에도 그는 여전히 같은 인간 예수, 하나님의 아들일 뿐 아니라 사람의 아들이었다.</div></div><div class="quote"><div class="ref">196:2.4</div><div class="qtext">그는 이렇게 하여 모든 필사자가 그와 같이 인간에서 신성으로 상승할 수 있는 새롭고 살아 있는 길이 되었다.</div></div></div></div>
+</section>
+<section class="part" id="s6" style="--c:var(--green)">
+  <div class="head"><span class="num">6</span>
+    <div><h2>그와 함께 믿는 길</h2><p class="sub">신앙의 공유, 사랑의 종교, 살아 있는 복음</p></div></div>
+  <p class="summary">예수는 제자들에게 자신을 믿으라고 요구하지 않고 자신과 함께 믿으라고 요구한다. 그가 믿은 것을 믿을 뿐 아니라 그가 믿은 대로 믿는 것이 나를 따르라는 요구의 완전한 의미이다. 예수를 따른다는 것은 그의 신앙을 개인적으로 공유하고 비이기적 봉사의 영에 참여하는 것이며, 외적 삶의 모방이 아니다. 예수는 사랑의 종교를 계시했고, 그 근거는 사랑과 지혜와 예배로 드러나는 내주하는 영이다. 178편은 그 복음을 세대마다 자라는 살아 있는 씨앗으로 묘사하며, 신자가 수동적이지 않고 용감하기를 요구한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s6-more"><p>196편 일장은 인간 생활에서 가장 중요한 것 가운데 하나가 예수가 무엇을 믿었는지를 찾아내고 그의 이상을 발견하는 것이며, 모든 인간 지식 가운데 가장 가치 있는 것은 예수의 종교적 삶과 그가 그것을 어떻게 살았는지를 아는 것이라고 말한다. 왕국 신자의 목표는 그의 외적 삶을 문자 그대로 모방하는 것이 아니라, 그가 하나님을 신뢰했듯이 하나님을 신뢰하고 그가 인간을 믿었듯이 인간을 믿는 것이다. 예수는 하나님의 아버지됨이나 사람들의 형제단을 논쟁한 적이 없었고, 전자의 살아 있는 예시이자 후자의 심오한 시범이었다. 삼장은 히브리인의 도덕적 숭고함, 그리스인의 아름다움, 바울의 신앙과 희망과 자애의 종교에 이어 예수가 사랑의 종교를 계시했다고 기술한다. 그 내용은 아버지의 사랑 안에서의 안전, 그리고 형제를 섬기며 이 사랑을 나누는 기쁨이다. 예수는 사람을 사악하다기보다 약하고 타락했다기보다 심란해하는 하나님의 자녀로 보았고, 유한한 존재의 무한한 가치 때문에 황금률은 그의 종교의 중요한 요소가 되었다. 이 종교 체험의 근거는 인간 마음에 내주하는 조절자이며, 본문은 비이기적인 사랑, 우주가 개인에게 친절하다는 지혜, 신성한 현존을 깨닫는 예배를 그 세 가지 증거로 든다. 진정한 종교는 인간 문제를 제거하지 않고 해소하고 흡수하며 밝히고 초월한다. 178편에서 예수는 신자가 수동적인 신비주의자나 무미건조한 금욕주의자가 되어서는 안 되며, 의로움을 지키는 데 용감하고 진리를 전파하는 데 강력해야 한다고 가르쳤다. 그리고 그 복음이 한낱 거룩한 기억이나 전통이 되지 않고 세대마다 새로운 모습으로 자라는 살아 있는 계시이기를 원했다.</p></div>
+  <div class="panel" id="s6-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수를 믿는 것과 예수와 함께 믿는 것은 어떻게 다릅니까?</span></button><div class="answer">예수를 믿는 것은 그를 신앙의 대상으로 삼는 것이고, 예수와 함께 믿는 것은 그가 지녔던 신앙을 공유하는 것입니다. 본문은 예수가 추종자들에게 하나님 사랑의 실체를 믿고 아들됨의 확신을 완전히 신뢰하라고, 그가 믿은 대로 믿으라고 요구했다고 기술합니다. 이것이 나를 따르라는 요구의 완전한 의미입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>본문이 말하는 내주하는 영의 세 가지 증거는 무엇입니까?</span></button><div class="answer">첫째는 사랑으로, 영이 내주하는 지성만이 비이기적이고 무조건적으로 사랑할 수 있습니다. 둘째는 지혜로, 영이 내주하는 마음만이 우주가 개인에게 친절하다는 사실을 이해할 수 있습니다. 셋째는 예배로, 영이 내주하는 사람만이 신성한 현존을 깨닫고 더 충만한 체험을 추구할 수 있습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>178편에서 예수는 신앙의 실천에 관해 무엇을 가르쳤습니까?</span></button><div class="answer">신자는 수동적인 신비주의자나 무미건조한 금욕주의자, 꿈꾸는 자나 떠돌이가 되어서는 안 된다고 가르쳤습니다. 잘못하는 이들에게 온유하고 무지한 이들에게 인내하되, 의로움을 지키는 데 용감하고 진리를 전파하는 데 강력해야 합니다. 또 복음은 세대마다 새롭게 자라는 살아 있는 계시여야 한다고 말했습니다.</div></div></div>
+  <div class="panel" id="s6-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">196:0.13</div><div class="qtext">예수는 제자들에게 자신을 믿으라고 요구하지 않고, 자신과 함께 믿으라고 요구한다. 하나님 사랑의 실체를 믿고, 하늘 아버지와의 아들됨의 확신이 주는 안전을 완전한 신뢰로 받아들이라고 요구한다. 주님은 모든 추종자가 그의 초월적 신앙을 완전히 함께 나누기를 원한다. 예수는 추종자들에게 그가 믿은 것을 믿을 뿐 아니라 그가 믿은 대로 믿도록 아주 감동적으로 도전했다. 이것이 그의 단 하나의 최고 요구인 “나를 따르라”의 완전한 의미이다.</div></div><div class="quote"><div class="ref">196:1.3</div><div class="qtext">“예수를 따른다”는 것은 그의 종교적 신앙을 개인적으로 공유하고, 인간을 위한 비이기적 봉사라는 주님의 삶의 영에 참여하는 것을 의미한다. 인간 생활에서 가장 중요한 것 중 하나는 예수가 무엇을 믿었는지를 찾아내고, 그의 이상을 발견하며, 그의 숭고한 삶 목적의 성취를 위해 노력하는 것이다. 모든 인간 지식 중 가장 가치 있는 것은 예수의 종교적 삶과 그가 그것을 어떻게 살았는지를 아는 것이다.</div></div><div class="quote"><div class="ref">196:1.5</div><div class="qtext">왕국 신자들의 목표는 육신 안에서 예수의 외적 삶을 문자 그대로 모방하는 것이 아니라, 그의 신앙을 공유하는 것이어야 한다. 그가 하나님을 신뢰했듯이 하나님을 신뢰하고, 그가 인간을 믿었듯이 인간을 믿어야 한다. 예수는 하나님의 아버지됨이나 사람들의 형제단을 논쟁한 적이 없었다. 그는 전자의 살아 있는 예시였고, 후자의 심오한 시범이었다.</div></div><div class="quote"><div class="ref">196:2.10</div><div class="qtext">예수는 사람들이 시간과 영원 속에서 자신을 높이 평가하도록 가르쳤다. 예수가 사람에게 부여한 이 높은 평가 때문에 그는 인류를 위한 끊임없는 봉사에 기꺼이 자신을 쏟아부었다. 그리고 유한한 존재의 이 무한한 가치는 황금률이 그의 종교에서 중요한 요소가 되게 했다.</div></div><div class="quote"><div class="ref">196:3.1</div><div class="qtext">개인적이고 영적인 종교적 체험은 대부분의 필사적 어려움에 대한 효율적인 용해제이다. 그것은 모든 인간 문제에 대한 효과적인 분류자, 평가자, 조정자이다. 종교는 인간 문제들을 제거하거나 파괴하지 않지만, 그것들을 해소하고, 흡수하며, 밝히고, 초월한다.</div></div><div class="quote"><div class="ref">196:3.7</div><div class="qtext">1. 인도적 교제—사랑. 순수한 동물 마음은 자기보호를 위해 무리 지어 다닐 수 있지만, 오직 영이 내주하는 지성만이 비이기적으로 이타적이고 무조건적으로 사랑할 수 있다.</div></div><div class="quote"><div class="ref">196:3.8</div><div class="qtext">2. 우주 해석—지혜. 오직 영이 내주하는 마음만이 우주가 개인에게 친절하다는 사실을 이해할 수 있다.</div></div><div class="quote"><div class="ref">196:3.9</div><div class="qtext">3. 삶의 영적 평가—예배. 오직 영이 내주하는 사람만이 신성한 현존을 깨닫고, 이 신성의 전조에서 더 충만한 체험을 추구할 수 있다.</div></div><div class="quote"><div class="ref">196:3.19</div><div class="qtext">히브리인들은 도덕적 숭고함의 종교를 가졌다. 그리스인들은 아름다움의 종교를 발전시켰다. 바울과 그의 동료들은 신앙·희망·자애의 종교를 창시했다. 예수는 사랑의 종교를 계시하고 보여 주었다. 아버지의 사랑 안에서의 안전, 그리고 인간 형제단을 섬기는 일에서 이 사랑을 나누는 데서 오는 기쁨과 만족.</div></div><div class="quote"><div class="ref">196:3.34</div><div class="qtext">현대인에게 가장 큰 도전은 인간 마음에 내주하는 신성한 관찰자와 더 나은 교통을 이루는 일이다. 육신 안에서 인간의 가장 큰 모험은 자기 의식의 경계를 배아 상태인 혼 의식의 희미한 영역을 통해 앞으로 나아가, 영 의식의 경계, 곧 신성한 현존과의 접촉에 이르려는 균형 잡히고 건전한 노력에 있다. 그러한 체험은 하나님 의식을 구성하며, 하나님을 아는 종교적 체험의 선재적 진리를 강력히 확증하는 체험이다.</div></div><div class="quote"><div class="ref">178:1.14</div><div class="qtext">너희는 수동적인 신비주의자나 무미건조한 금욕주의자가 되어서는 안 된다. 너희는 꿈꾸는 자나 떠돌이가 되어서는 안 되며, 생활 필수품까지 허구의 섭리에 의지해 무기력하게 믿어서도 안 된다. 너희는 잘못을 저지르는 필사자들과의 거래에서 온유하고, 무지한 사람들과의 교류에서 인내하며, 도발을 견디며 너그럽게 대해야 한다. 그러나 동시에 의로움을 지키는 데 용감해야 하며, 진리를 전파하는 데 강력해야 하고, 땅 끝까지 이 왕국의 복음을 전파하는 데 공격적이어야 한다.</div></div><div class="quote"><div class="ref">178:1.15</div><div class="qtext">그것은 세대에서 세대로 이어지면서도 동일한 살아 있는 씨앗으로 남아 있으면서, 어김없이 새로운 모습으로 자신을 펼쳐 내며, 이어지는 각 세대의 독특한 필요와 조건에 새롭게 적응하는 통로들 안에서 알맞게 자란다. 내가 너희에게 준 계시는 살아 있는 계시이며, 나는 그것이 각 개인과 각 세대에서 영적 성장과 증가와 적응적 발전의 법칙에 따라 합당한 열매를 맺기를 원한다. 이 복음은 세대가 지날수록 더 큰 활력을 보이고 더 깊은 영적 권능을 드러내야 한다.</div></div></div></div>
+</section>
+<section class="part" id="s7" style="--c:var(--sky)">
+  <div class="head"><span class="num">7</span>
+    <div><h2>직접적인 종교와 살아 있는 예수</h2><p class="sub">195편이 제시하는 미래의 과제</p></div></div>
+  <p class="summary">195편은 세상이 더 많은 직접적인 종교를 필요로 한다고 기술한다. 가장 훌륭한 그리스도교조차 예수에 관한 종교이며, 대부분의 사람이 간접적으로 체험하는 종교이다. 본문은 그리스도교가 큰 공헌을 했지만 지금 가장 필요한 것은 예수라고 말한다. 살아 있는 예수만이 그리스도교 통합의 유일한 희망이며, 참된 교회는 획일성이 아니라 통일성을 특징으로 한다. 현대 그리스도교의 희망은 하나님의 아버지됨과 사람의 형제단이라는 살아 있는 복음을 새롭게 배우는 데 있다. 196편은 그 계시가 실패하지 않을 것이라고 말한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-quo">유란시아서 인용 13개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s7-more"><p>195편 구장은 현대인이 강력한 종교가 자신을 지배할까 두려워하여 종교를 합리화하고 전통화하고 제도화하려 한다고 분석한다. 이 과정으로 계시된 종교조차 사람이 만들고 사람이 지배하는 종교로 전락한다. 현대의 지성 있는 남녀는 예수의 종교가 자신들에게 무엇을 할지 두려워 그것을 회피하는데, 본문은 그 두려움에 정당한 이유가 있다고 말한다. 예수의 종교는 실제로 신자를 지배하고 변화시키며, 아버지의 뜻을 아는 데 생애를 헌신하고 형제단을 위한 비이기적 봉사에 삶의 에너지를 바치도록 요구하기 때문이다. 본문은 그리스도교가 형식주의와 과도한 조직화와 지성주의와 비영적 경향으로 서서히 죽을 위협을 받고 있다고 진단한다. 십장은 세상이 영으로 태어난 필사자들의 체험 속에서 예수가 다시 살아가는 것을 볼 필요가 있다고 말한다. 원시 그리스도교의 부활을 이야기하는 것은 의미가 없고 현재 위치에서 앞으로 나아가야 하며, 현대 문화는 예수의 삶에 대한 새로운 계시로 세례를 받아야 한다. 세상을 변화시키는 것은 의무와 관습의 첫째 마일이 아니라 자유 봉사의 둘째 마일이다. 동시에 본문은 그리스도교를 경멸해서는 안 된다고 분명히 한다. 그것은 지상에서 선을 위한 가장 위대한 권능 가운데 하나였고, 예수의 가르침을 충분히 담고 있어 불멸할 수 있다. 유란시아의 큰 희망은 예수에 대한 새로운 계시를 제시하여 자칭 그의 추종자들의 수많은 가족들을 사랑의 봉사로 영적으로 통합하는 데 있다. 그리고 196편은 낙담하지 말라고 말하며, 예수 안에서 그리고 예수를 통해 주어지는 하나님의 계시는 실패하지 않을 것이라고 기술한다.</p></div>
+  <div class="panel" id="s7-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>195편은 왜 세상이 직접적인 종교를 필요로 한다고 말합니까?</span></button><div class="answer">가장 훌륭한 그리스도교조차 예수에 관한 종교이며, 대부분의 사람이 종교 교사들이 전해 준 그대로 받아들이는 간접적인 종교이기 때문입니다. 본문은 세상이 예수가 실제로 살았던 모습과 그 생명 주는 가르침을 직접 알 수 있다면 얼마나 깨어날 것인가라고 말합니다. 교리적 진술은 하나님의 현존을 아는 실제 체험만큼 혼을 고양시키지 못합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>본문은 그리스도교의 통일성을 어디에서 찾습니까?</span></button><div class="answer">본문은 살아 있는 예수만이 그리스도교 통합의 유일한 희망이라고 말합니다. 참된 교회, 곧 예수의 형제단은 보이지 않고 영적이며, 획일성이 아니라 통일성을 특징으로 합니다. 영적 통일성은 살아 있는 예수와의 신앙 결합의 열매입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 그리스도교를 비판하면서도 어떤 점을 인정합니까?</span></button><div class="answer">본문은 그리스도교를 경멸해서는 안 된다고 말합니다. 그것은 여러 시대에 걸친 하나님을 아는 사람들의 결합된 도덕적 천재성의 산물이며, 지상에서 선을 위한 가장 위대한 권능 가운데 하나였습니다. 또 예수의 가르침을 충분히 담고 있어 불멸할 수 있다고 평가합니다.</div></div></div>
+  <div class="panel" id="s7-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">195:9.2</div><div class="qtext">이교화되고 사회화된 그리스도교는 예수의 타협 없는 가르침과의 새로운 접촉이 필요하다. 그것은 주님의 지상 생애에 대한 새로운 비전이 없어 시들고 있다. 예수의 종교에 대한 새롭고 더 충만한 계시는 물질주의적 세속주의의 제국을 정복하고 기계론적 자연주의의 세계 지배를 전복할 운명을 지닌다.</div></div><div class="quote"><div class="ref">195:9.5</div><div class="qtext">현대 세계는 사실과 일치하지 않거나 진리·아름다움·선에 대한 그 시대의 가장 높은 개념과 조화를 이루지 않는 종교를 받아들이지 않을 것이다. 오늘날의 왜곡되고 타협된 그리스도교의 참되고 본래적인 토대, 곧 예수의 실제 삶과 가르침을 재발견할 시각이 울리고 있다.</div></div><div class="quote"><div class="ref">195:9.6</div><div class="qtext">원시인은 종교적 두려움이라는 미신적 속박 속에서 살았다. 현대 문명인은 강한 종교적 확신이 자신을 지배하게 될까 두려워한다. 사색하는 인간은 언제나 종교에 얽매이는 것을 두려워했다. 강력하고 감동적인 종교가 자신을 지배할 위험이 있을 때, 그는 그것을 합리화하고 전통화하고 제도화하려 하여 통제하려고 한다. 이러한 과정으로 계시된 종교조차 사람이 만들고 사람이 지배하는 종교로 전락한다.</div></div><div class="quote"><div class="ref">195:9.8</div><div class="qtext">세상은 더 많은 직접적인 종교를 필요로 한다. 20세기 종교 가운데 가장 훌륭한 그리스도교조차 예수에 관한 종교일 뿐 아니라, 대부분의 사람이 간접적으로 체험하는 종교이다. 사람들은 자신들이 인정하는 종교 교사들이 전해 준 그대로 자신들의 종교를 받아들인다. 세상이 예수가 실제로 지상에서 살았던 모습과 그 생명 주는 가르침을 직접 알 수 있다면, 세상은 얼마나 깨어날 것인가!</div></div><div class="quote"><div class="ref">195:9.10</div><div class="qtext">그리스도교는 형식주의, 과도한 조직화, 지성주의, 비영적 경향으로 인해 서서히 죽을 위협을 받고 있다. 현대의 그리스도교 교회는 예수가 인류의 잇따르는 세대들을 지속적으로 영적 변형시키도록 위임한 역동적인 신자들의 형제단이 아니다.</div></div><div class="quote"><div class="ref">195:10.1</div><div class="qtext">그리스도교는 확실히 이 세상에 큰 공헌을 했지만, 지금 가장 필요한 것은 예수다. 세상은 모든 사람에게 주님을 효과적으로 드러내는, 영으로 태어난 필사자들의 체험 속에서 예수가 다시 지상에서 살아가는 것을 볼 필요가 있다. 원시 그리스도교 부활에 대해 이야기하는 것은 의미 없다. 현재 위치에서 앞으로 나아가야 한다.</div></div><div class="quote"><div class="ref">195:10.5</div><div class="qtext">주님을 위해 혼들을 얻는 데 있어서, 인간과 그의 세계를 변화시키는 것은 강요·의무·관습의 첫째 마일이 아니라, 예수인이 사랑으로 그 형제를 붙잡아 영적 인도 아래 필사 존재의 더 높고 신성한 목표를 향해 나아가게 하는 자유 봉사와 자유를 사랑하는 헌신의 둘째 마일이다. 그리스도교는 지금도 첫째 마일은 기꺼이 가지만, 인류는 도덕적 어둠 속에서 시들고 비틀거린다.</div></div><div class="quote"><div class="ref">195:10.11</div><div class="qtext">그리스도교는 “스스로 분열된 집은 설 수 없다”는 자체 슬로건에 내포된 운명과 직면해 있다. 비그리스도교 세계는 종파로 분열된 그리스도교에 쉽게 굴복하지 않을 것이다. 살아 있는 예수만이 그리스도교 통합의 유일한 희망이다. 참된 교회, 곧 예수의 형제단은 보이지 않고 영적이며, 획일성이 아니라 통일성을 특징으로 한다. 획일성은 기계론적 자연이라는 물리 세계의 표징이다. 영적 통일성은 살아 있는 예수와의 신앙 결합의 열매다.</div></div><div class="quote"><div class="ref">195:10.12</div><div class="qtext">그러나 20세기 그리스도교조차 경멸해서는 안 된다. 그것은 여러 시대에 걸쳐 많은 민족의 하나님을 아는 사람들의 결합된 도덕적 천재성의 산물이며, 참으로 지상에서 선을 위한 가장 위대한 권능 가운데 하나였다.</div></div><div class="quote"><div class="ref">195:10.16</div><div class="qtext">유란시아의 큰 희망은 예수에 대한 새로운 계시와 그의 구원 메시지를 새롭고 확장된 형태로 제시하여, 오늘날 자칭 그의 추종자들의 수많은 가족들을 사랑의 봉사로 영적으로 통합하는 가능성에 있다.</div></div><div class="quote"><div class="ref">195:10.18</div><div class="qtext">그리스도교는 예수의 가르침을 충분히 담고 있어 불멸할 수 있다.</div></div><div class="quote"><div class="ref">195:10.21</div><div class="qtext">현대 그리스도교의 희망은 서방 문명의 사회 체제와 산업 정책을 후원하는 것을 중단하고, 그토록 용감하게 찬양한 십자가 앞에 겸허히 몸을 낮추어, 나사렛 예수로부터 필사 인간이 들을 수 있는 가장 위대한 진리, 즉 하나님의 아버지됨과 사람의 형제단이라는 살아 있는 복음을 새롭게 배우는 데 있다.</div></div><div class="quote"><div class="ref">196:3.33</div><div class="qtext">낙담하지 말라. 인간 진화는 아직 진행 중이며, 예수 안에서 그리고 예수를 통해 세상에 주어지는 하나님의 계시는 실패하지 않을 것이다.</div></div></div></div>
+</section></div></main>
+
+<footer>한국 유란시아서 독자 모임 · 인용문은 유란시아서 한글 본문 그대로이며 절 번호를 함께 표기했습니다.</footer>
+
+<div class="printbar"><button type="button" id="printBtn">PDF로 출력하기</button></div>
+
+<script>
+(function(){
+  function closestEl(el, sel){
+    while(el && el.nodeType === 1){
+      if(el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var tab = closestEl(e.target, "button.tab");
+    if(tab){
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var open = panel.className.indexOf("open") === -1;
+      panel.className = open ? panel.className + " open" : panel.className.replace(/\s*open/, "");
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      var chev = tab.getElementsByClassName("chev")[0];
+      if(chev) chev.innerHTML = open ? "\u25B4" : "\u25BE";
+      return;
+    }
+    var qbtn = closestEl(e.target, ".qa-toggle");
+    if(qbtn){
+      var ans = qbtn.nextElementSibling;
+      var o = ans.className.indexOf("open") === -1;
+      ans.className = o ? ans.className + " open" : ans.className.replace(/\s*open/, "");
+      qbtn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+  });
+  var pb = document.getElementById("printBtn");
+  if(pb) pb.addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제32강 세라핌 행성 정부와 운명 수호 세라핌 · 유란시아서 핵심 52주 스터디</title>
+<style>
+:root{
+  --ink:#1B1B1F; --muted:#5F6270; --line:#DCDCE4; --bg:#FBFAF7; --card:#FFFFFF;
+  --indigo:#2B3A8C; --teal:#138A8A; --coral:#C0392B; --gold:#B98314; --plum:#6A3D9A; --green:#3E8E5A; --sky:#2F7FC1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+
+/* ── 머리 ── */
+header.hero{background:var(--indigo);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+  border:3px solid rgba(212,160,23,.55)}
+header.hero::before{content:"";position:absolute;right:20px;top:120px;width:96px;height:96px;border-radius:50%;background:rgba(212,160,23,.35)}
+.eyebrow{letter-spacing:.22em;font-size:12.5px;color:#C9D3F5;font-weight:700;margin:0 0 10px}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.papers{color:#A9BBF0;font-size:15px;margin:0 0 26px}
+.lead{background:rgba(255,255,255,.10);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:1.9;max-width:760px}
+
+/* ── 목차 ── */
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0}
+nav.toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus{border-color:var(--indigo);color:var(--indigo)}
+
+/* ── 절 ── */
+main{padding:34px 0 60px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 22px;
+  border-top:5px solid var(--c)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;font-size:15px;margin-right:12px;flex:none}
+.head{display:flex;align-items:flex-start}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:26px;margin:0;line-height:1.35;color:var(--c);font-weight:800}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.summary{margin:16px 0 18px;font-size:15.8px;line-height:1.95}
+
+/* ── 단추 ── */
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+button.tab{font:inherit;font-size:14px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);
+  border-radius:9px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button.tab:hover{background:var(--c);color:#fff}
+button.tab[aria-expanded="true"]{background:var(--c);color:#fff}
+button.tab .chev{font-size:11px;opacity:.8}
+.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:16px}
+.panel.open{display:block}
+
+.more p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+
+/* 질문 */
+.qa{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;background:#FCFCFE}
+.qa > .qa-toggle{width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;color:var(--ink);
+  background:none;border:0;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qa > .qa-toggle .qmark{color:var(--c);font-weight:800;flex:none}
+.qa .answer{display:none;padding:0 16px 15px 42px;font-size:15px;color:#33343C;line-height:1.9;border-top:1px solid #EFEFF4}
+.qa .answer.open{display:block;padding-top:13px}
+.qa .answer::before{content:"모범답안 ";font-weight:700;color:var(--c);font-size:13px;letter-spacing:.03em}
+
+/* 인용 */
+.quotes{counter-reset:q}
+.quote{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEEEF3;align-items:flex-start}
+.quote:last-child{border-bottom:0}
+.ref{flex:0 0 74px;width:74px;font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;padding-top:2px}
+.qtext{flex:1 1 auto}
+.qtext{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:15.3px;line-height:1.9}
+.qcount{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* 인쇄 단추 */
+.printbar{position:fixed;right:20px;bottom:20px;z-index:30}
+.printbar button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,140,.32)}
+.printbar button:hover{background:#222E70}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 40px}
+
+@media (max-width:560px){
+  .quote{display:block}
+  .ref{width:auto}
+  section.part{padding:20px 16px}
+  h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.printbar,.btns{display:none!important}
+  header.hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:3px solid var(--indigo)}
+  header.hero::after,header.hero::before{display:none}
+  .eyebrow{color:var(--indigo)}
+  .papers{color:#555}
+  .lead{background:#F4F5FA;color:#000;border-left:4px solid var(--gold)}
+  .panel{display:block!important;border-top:1px solid #ddd}
+  .qa .answer{display:block!important}
+  section.part{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .quote{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">유란시아서 핵심 52주 스터디 · 제32강</p>
+    <h1>세라핌 행성 정부와 운명 수호 세라핌</h1>
+    <p class="papers">유란시아서 114편 세라핌의 행성 정부 · 113편 운명의 세라핌 수호자</p>
+    <div class="lead">유란시아서 114편 세라핌의 행성 정부와 113편 운명의 세라핌 수호자는 모두 유란시아에 배치된 세라핌 우두머리가 발표한 두 편이다. 114편은 지고자들이 주로 세라핌의 사역을 통해 사람의 왕국을 다스린다는 문장으로 시작하여, 생명 수정 행성이자 반란과 아담의 불이행을 겪은 세계이며 미가엘의 증여 세계인 유란시아가 왜 독특한 행정을 갖게 되었는지를 설명한다. 미가엘은 행성을 몸소 행정하지 않고 스물네 명의 전 유란시아인으로 된 예루셈 위원회를 세웠으며, 그중 한 명이 상주 총독으로 머문다. 에덴시아의 보론다덱 관찰자는 위기 때 섭정이 되고, 열두 주 세라핌 군단과 운명의 예비 군단은 통제가 아니라 조종으로 행성 진보를 지킨다. 113편은 시선을 한 사람에게로 좁힌다. 세라핌은 인간의 지성과 영성과 운명에 따라 배정되고, 최상의 결정이나 셋째 원의 달성이나 예비 군단 편입으로 운명의 수호자가 된다. 수호자는 영향들을 조율하되 의지를 침범하지 않으며, 죽음 이후에는 혼의 관리 수탁자로서 상승 여정을 함께하고, 마침내 필사 최종자 군단에 이른다. 이 페이지는 일곱 마디로 두 편을 정리한다.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례"><div class="wrap"><ol><li><a href="#s1">1. 유란시아 행정의 독특한 배경</a></li><li><a href="#s2">2. 상주 총독과 지고자 관찰자</a></li><li><a href="#s3">3. 행성 감독의 주 세라핌 열두 군단</a></li><li><a href="#s4">4. 운명의 예비 군단</a></li><li><a href="#s5">5. 수호 천사와 운명의 수호자</a></li><li><a href="#s6">6. 영향들의 조율자, 의지를 존중하는 수호자</a></li><li><a href="#s7">7. 죽음 이후와 상승 생애</a></li></ol></div></nav>
+
+<main><div class="wrap"><section class="part" id="s1" style="--c:var(--indigo)">
+  <div class="head"><span class="num">1</span>
+    <div><h2>유란시아 행정의 독특한 배경</h2><p class="sub">일곱 가지 이례적 상황과 예루셈의 스물네 명 위원회</p></div></div>
+  <p class="summary">114편은 지고자들이 여러 천상의 세력을 통해 사람의 왕국을 다스리지만 주로 세라핌의 사역을 통해 통치한다고 밝힌다. 유란시아에도 체계와 별자리와 우주의 감독이 있지만, 그 행성 정부는 네바돈의 다른 어떤 세계와도 다르다. 본문은 그 원인으로 생명 수정 상태, 루시퍼 반란, 아담의 불이행, 증여 세계라는 사실, 스물네 명 감독자의 기능, 천사장 회로, 마키벤타의 지정을 든다. 미가엘은 행성을 몸소 행정하지 않고 스물네 명의 전 유란시아인으로 된 예루셈 위원회를 세웠고, 그 의장은 세례자 요한이다. 이 위원회의 일원 한 명이 늘 유란시아에 상주한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-quo">유란시아서 인용 13개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s1-more"><p>114편 서두에서 발표자는 그날 정오의 점호 결과를 보고한다. 유란시아에는 5억 쌍이 넘는 세라핌이 있었고, 그중 상당수는 수송과 사자와 죽음 임무로 세계를 비운 상태였다. 세라핌과 거의 같은 수의 체루빔이 있으며, 이들은 중도자들의 도움을 받아 반란으로 고립된 세계의 초인간적 정부에 깊이 관여한다. 유란시아의 주권은 처음에 사타니아 체계의 주권자가 신탁으로 보유했고, 멜기세덱들과 생명 운반자들의 공동 위원회에 위임되었다. 칼리가스티아의 몰락 이후 유란시아는 지역 우주와 정착된 관계를 맺지 못하다가, 미가엘이 육신으로 증여를 완수하고 통합으로 늘 계신 이가 그를 행성 영주로 선포하면서 지위가 원칙적으로 확정되었다. 그러나 미가엘은 행성을 몸소 다스리지 않고, 유란시아와 체계 내 격리된 행성들을 대표할 권한을 가진 스물네 명의 예루셈 위원회를 세웠다. 이 위원들은 사타니아에서 최상위의 확대되는 주권에 기여한 이들로, 라나포르지의 내각에서 지명되고 지고자들의 재청과 배정 파수꾼의 승인을 거쳐 가브리엘이 임명한다. 위원회는 찬란한 저녁 별을 통해 미가엘과 연결되어 있고, 그 의장은 세례자 요한이며, 반란으로 고립된 서른여섯 세계의 자문 감독자 역할도 한다. 마키벤타 멜기세덱에게 대리 통치 행성 영주의 권한이 부여되었지만, 그가 언제 직무를 맡을지에 대해서는 천상 존재들 사이에서도 견해가 갈린다.</p></div>
+  <div class="panel" id="s1-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>본문이 유란시아 행성 정부의 독특성의 원인으로 드는 일곱 가지 상황은 무엇입니까?</span></button><div class="answer">유란시아가 생명 수정 상태의 세계라는 점, 루시퍼 반란의 긴급 상황, 아담의 불이행으로 인한 혼란, 우주 주권자의 증여 세계라는 데서 오는 불규칙성, 스물네 명의 행성 감독자들의 특별한 기능, 행성에 천사장 회로가 위치해 있다는 점, 그리고 마키벤타 멜기세덱이 대리 통치 행성 영주로 최근 지정되었다는 점입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>미가엘은 행성 영주로 선포된 뒤 유란시아를 어떻게 다스리게 했습니까?</span></button><div class="answer">미가엘은 행성을 몸소 행정하려는 몸짓을 보이지 않고, 자신을 대신해 유란시아와 체계 내 다른 격리된 행성들을 대표하도록 스물네 명의 전 유란시아인으로 구성된 예루셈 위원회를 세웠습니다. 이 위원회의 일원 중 한 명이 항상 유란시아에 상주하며 상주 총독으로 봉사합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>예루셈의 스물네 명 위원회는 어떻게 구성되고 누가 이끕니까?</span></button><div class="answer">구성원들은 모두 사타니아에서 최상위의 확대되는 주권에 기여한 한때의 유란시아인들로, 라나포르지의 내각에서 지명되고 에덴시아의 지고자들이 재청하며 배정 파수꾼의 승인을 거쳐 미가엘의 명령에 따라 가브리엘이 임명합니다. 회의의 의장은 세례자 요한이며, 당연직 수장은 사타니아의 배정 파수꾼입니다.</div></div></div>
+  <div class="panel" id="s1-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">114:0.1</div><div class="qtext">지고자들은 여러 천상의 세력과 매개체들을 통해 사람의 왕국을 다스리지만, 주로 세라핌의 사역을 통해 통치한다.</div></div><div class="quote"><div class="ref">114:0.3</div><div class="qtext">세라핌과 그들과 연합된 체루빔은 한 행성의 초인간적 정부의 세부 사항, 특히 반란으로 고립된 세계의 관리에 깊이 관여한다. 천사들은 중도자들의 능숙한 도움을 받아 유란시아에서 실제 초물질적 사역자로 활동하며, 상주 총독과 그의 모든 동료 및 하위자들의 명령을 수행한다. 세라핌은 한 부류로서 개인 및 집단 수호 외에도 다양한 임무에 종사한다.</div></div><div class="quote"><div class="ref">114:0.4</div><div class="qtext">유란시아에 체계, 별자리, 우주 통치자들의 적절하고 효과적인 감독이 없는 것은 아니다. 그러나 그 행성 정부는 사타니아 체계는 물론 네바돈 전체에서도 다른 어떤 세계와도 다르다. 너희 감독 계획의 이 독특성은 여러 이례적인 상황들에 기인한다.</div></div><div class="quote"><div class="ref">114:0.5</div><div class="qtext">1. 유란시아의 생명 수정 상태.</div></div><div class="quote"><div class="ref">114:0.6</div><div class="qtext">2. 루시퍼 반란의 긴급 상황.</div></div><div class="quote"><div class="ref">114:0.7</div><div class="qtext">3. 아담의 불이행으로 인한 혼란.</div></div><div class="quote"><div class="ref">114:0.8</div><div class="qtext">4. 유란시아가 우주 주권자의 증여 세계 중 하나였다는 사실에서 비롯된 불규칙성. 네바돈의 미가엘은 유란시아의 행성 영주이다.</div></div><div class="quote"><div class="ref">114:0.11</div><div class="qtext">7. 한때 육신화된 마키벤타 멜기세덱이 대리 통치 행성 영주로 최근 지정된 사실.</div></div><div class="quote"><div class="ref">114:1.1</div><div class="qtext">유란시아의 원래 주권은 사타니아 체계의 주권자가 신탁으로 보유하고 있었다. 그는 처음에 이 주권을 멜기세덱들과 생명 운반자들로 구성된 공동 위원회에 위임했으며, 이 위원회는 정식으로 임명된 행성 영주가 도착할 때까지 유란시아에서 활동했다. 루시퍼 반란 시기 칼리가스티아 영주의 몰락 이후, 미가엘이 육신으로 증여를 완수하고 통합으로 늘 계신 이가 그를 유란시아의 행성 영주로 선포하기 전까지, 유란시아는 지역 우주 및 그 행정 부문들과 확실하고 정착된 관계를 맺지 못했다. 이러한 선포는 확실하게 그리고 원칙적으로 너희 세계의 지위를 영원히 확정했지만, 실제로 주권 창조자 아들은 자신을 대신해 유란시아와 체계 내 다른 격리된 행성들을 대표하도록 권한을 부여받은 스물네 명의 전 유란시아인으로 구성된 예루셈 위원회를 설립하는 것 외에는 행성을 몸소 행정하려는 어떠한 몸짓도 보이지 않았다. 이 위원회의 일원 중 한 명은 항상 유란시아에 상주하며 상주 총독으로 봉사하고 있다.</div></div><div class="quote"><div class="ref">114:1.2</div><div class="qtext">미가엘을 대신해 행성 영주로서 활동할 대리 권한이 최근 마키벤타 멜기세덱에게 부여되었지만, 이 지역 우주의 아들은 상주 총독들의 연속적 행정으로 이루어진 현재의 행성 체제를 변경하려는 어떠한 움직임도 보이지 않았다.</div></div><div class="quote"><div class="ref">114:2.1</div><div class="qtext">미가엘이 너희 세계에 증여한 때 이후, 유란시아의 일반 관리는 예루셈에 있는 스물네 명의 한때의 유란시아인들로 구성된 특별 위원회에 위임되었다. 이 위원회의 구체적인 자격 요건은 알려져 있지 않지만, 그 구성원들은 모두 사타니아 체계에서 최상위의 확대되는 주권에 기여한 자들이라는 점이 관찰되었다.</div></div><div class="quote"><div class="ref">114:2.2</div><div class="qtext">이 행성 감독자 위원회는 특히 미가엘이 이곳에서 최종 증여를 체험했다는 사실로 인해 발생한 활동들을 감독한다. 이들은 한 찬란한 저녁 별의 연락 활동을 통해 미가엘과 긴밀히 연결되어 있으며, 이 존재는 예수가 필사 증여를 하는 동안 그를 수행했던 바로 그 존재이다.</div></div><div class="quote"><div class="ref">114:2.3</div><div class="qtext">현재 이 위원회가 예루셈에서 회의를 열 때, 그 의장은 너희가 “세례자 요한”으로 알고 있는 요한이다. 그러나 이 위원회의 당연직 수장은 사타니아의 배정 파수꾼으로서, 샐빙턴의 부(副) 감찰자와 오르본톤의 최상 집행자의 직접적이고 인격적인 대표이다.</div></div></div></div>
+</section>
+<section class="part" id="s2" style="--c:var(--teal)">
+  <div class="head"><span class="num">2</span>
+    <div><h2>상주 총독과 지고자 관찰자</h2><p class="sub">아버지 같은 조언자, 위기의 섭정, 느슨하지만 효과적인 정부</p></div></div>
+  <p class="summary">상주 총독은 백 년마다 예루셈의 스물네 명이 그들 가운데 한 명을 지명하여 보내는 집행 대표이다. 그는 조언자들을 대표할 때 외에는 인격적 권한이 없지만 매일 수십 개의 판결을 내리며, 형식상 통치자라기보다 아버지 같은 조언자로 활동한다. 에덴시아의 보론다덱 관찰자는 행성 주권의 수탁자로서 위기 때 정부를 장악할 수 있으며, 그런 일이 서른세 번 있었다. 유란시아에는 분리된 입법부, 행정부, 사법부가 없고 화해 위원회만 운영된다. 그럼에도 이 느슨한 정부는 천사장 회로 덕분에 예상 이상으로 효과적으로 작동한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s2-more"><p>이 서술들이 준비되는 동안 상주 총독이 교체되어, 열아홉째로 봉사한 이의 뒤를 스무째가 이었다. 현재 총독의 이름은 공개되지 않는데, 필사자가 비범한 동포와 초인적 상급자를 쉽게 존숭하고 신화하는 경향이 있기 때문이다. 천사 무리의 모든 계층은 그를 조율 감독자로 여기고, 연합 중도자들은 연속적인 상주 총독들을 행성 아버지로 여긴다. 그의 행정은 행성 영주보다는 물질 아들들의 것과 더 유사하며, 그는 예루셈과 샐빙턴을 함께 대표한다. 한편 행성 반란 직후 놀라시아덱 정부가 행성 권한을 임의로 장악했기 때문에, 지금도 에덴시아의 지고자들을 위한 관찰자인 보론다덱 아들이 상주한다. 그는 미가엘이 직접 조치하지 않는 한 행성 주권의 수탁자이며, 현재의 관찰자는 스물셋째이다. 위기 상황에서는 특정 순수 영적 문제를 제외하고 그가 정부의 실질적이고 주권적인 수장이 되며, 재량에 따라 정부를 장악해 지고자 섭정으로 활동할 수 있다. 행성 정부의 형식을 보면, 스물네 명의 조언자들이 입법부에 가장 가까운 역할을 하고, 상주 총독은 관찰자가 거부권을 가진 임시적이고 자문적인 최고 집행관이며, 절대적 사법 권력 대신 화해 위원회만 운영된다. 행성 영주의 부재는 천사장들과 지고자 관찰자와 상주 총독의 삼자일체 현존으로 보완되고, 천사장 회로는 비상시 고립을 우회하게 해 준다. 각 행정일은 주요 책임자들이 참석하는 협의 회의로 시작된다.</p></div>
+  <div class="panel" id="s2-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>상주 총독은 인격적 권한이 없는데도 어떻게 행성 행정을 이끕니까?</span></button><div class="answer">그는 스물네 명의 조언자들을 대표할 때를 제외하면 실제로 인격적인 권한이 없지만, 초인적 행정의 조율자이자 천상 존재들의 존경받는 수장으로서 매일 수십 개의 결정과 판결을 내리고, 그것은 관련된 모든 인격들에게 최종 결정으로 받아들여집니다. 본문은 그를 형식상 통치자라기보다 아버지 같은 조언자라고 설명합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>지고자 관찰자는 어떤 존재이며 위기 때 어떤 역할을 합니까?</span></button><div class="answer">에덴시아의 지고자들을 위한 관찰자인 보론다덱 아들로, 미가엘이 직접 조치하지 않는 한 행성 주권의 수탁자입니다. 위기 상황에서는 특정 순수 영적 문제를 제외하고 정부의 실질적이고 주권적인 수장이 되며, 재량에 따라 정부를 장악해 지고자 섭정으로 활동합니다. 유란시아 역사에서 그런 일이 서른세 번 있었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>유란시아의 행성 정부는 입법, 행정, 사법의 관점에서 어떻게 설명됩니까?</span></button><div class="answer">분리된 입법부, 행정부, 사법부는 없습니다. 스물네 명의 조언자들이 입법부에 가장 가까운 역할을 하고, 상주 총독은 지고자 관찰자가 거부권을 가진 임시적이고 자문적인 최고 집행관이며, 절대적 권위를 가진 사법 권력은 없고 화해 위원회만 운영됩니다. 총독의 판결은 체계 주권자에게까지 항소될 수 있습니다.</div></div></div>
+  <div class="panel" id="s2-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">114:3.1</div><div class="qtext">유란시아 시간으로 백 년마다 예루셈의 스물네 명 행성 감독자 군단은 그들 중 한 명을 지명하여 너희 세계에 머물며, 상주 총독으로서 그들의 집행 대표로 활동하게 한다. 이 서술들이 준비되는 동안 이 집행관이 교체되었으며, 열아홉째로 봉사한 이의 뒤를 스무째가 이었다. 현재의 행성 감독자의 이름은 너희에게 공개되지 않는데, 이는 필사자가 자신의 비범한 동포들과 초인적 상급자들을 쉽게 존숭하고, 심지어 신화(神化)하는 경향이 있기 때문이다.</div></div><div class="quote"><div class="ref">114:3.2</div><div class="qtext">상주 총독은 예루셈의 스물네 명의 조언자들을 대표하는 경우를 제외하고는 세계 일의 관리에서 실제로 인격적인 권한을 가지지 않는다. 그는 초인적 행정의 조율자로서 활동하며, 유란시아에서 활동하는 천상 존재들의 존경받는 수장이자 보편적으로 인정받는 지도자이다. 천사 무리의 모든 계층은 그를 그들의 조율 감독자로 여기며, 연합 중도자들은 1-2-3(처음으로 스물네 명의 조언자 중 한 명이 된 자)의 떠남 이후로, 연속적인 상주 총독들을 그들의 행성 아버지로 여기고 있다.</div></div><div class="quote"><div class="ref">114:3.3</div><div class="qtext">상주 총독은 행성에서 실제적이고 인격적인 권한을 가지고 있지 않지만, 매일 수십 개의 결정과 판결을 내리며, 이는 관련된 모든 인격들에 의해 최종 결정으로 받아들여진다. 그는 형식상 통치자라기보다는 훨씬 더 아버지 같은 조언자의 역할을 한다. 특정 방식에서는 행성 영주와 같은 역할을 하지만, 그의 행정은 물질 아들들의 것과 훨씬 더 유사하다.</div></div><div class="quote"><div class="ref">114:3.5</div><div class="qtext">유란시아의 초물질적 정부는 지역 우주의 상위 단위들과 매우 긴밀한 유기적 관계를 유지하지 않는다. 어떤 면에서 상주 총독은 예루셈뿐만 아니라 샐빙턴도 대표하는데, 이는 그가 미가엘과 가브리엘의 직접적인 대표자인 스물네 명의 조언자들을 대신하여 행동하기 때문이다. 예루셈 시민이기 때문에, 행성 총독은 체계 주권자를 대신하여 대변자로 활동할 수 있다. 별자리 당국은 에덴시아 관찰자인 보론다덱 아들이 직접 대표한다.</div></div><div class="quote"><div class="ref">114:4.1</div><div class="qtext">유란시아의 주권은 행성 반란 직후 놀라시아덱 정부에 의해 행성 권한이 임의로 장악됨으로써 더욱 복잡해졌다. 현재 유란시아에는 에덴시아의 지고자들을 위한 관찰자인 보론다덱 아들이 여전히 상주하며, 미가엘이 직접적인 조치를 취하지 않는 한, 행성 주권의 수탁자로 활동하고 있다. 현재의 지고자 관찰자(그리고 때때로 섭정)는 유란시아에서 스물셋째로 이 역할을 맡은 자이다.</div></div><div class="quote"><div class="ref">114:4.3</div><div class="qtext">위기 상황에서는, 특정 순수 영적 문제들을 제외하고, 에덴시아의 이 보론다덱 아들이 정부의 실질적이고 주권적인 수장이 된다. (이런 순수하게 영적인 문제들 그리고 특정 순수하게 인격적인 문제들에서는 최상 권한이 최근 유란시아에 설치된 그 계층의 부문 본부에 소속된 지휘 천사장에게 부여된 것으로 보인다.)</div></div><div class="quote"><div class="ref">114:4.4</div><div class="qtext">지고자 관찰자는 자신의 재량에 따라 심각한 행성 위기 시에 행성 정부를 장악할 권한이 있으며, 유란시아 역사에서 그러한 일이 서른세 번 발생한 기록이 있다. 그러한 시기에는 지고자 관찰자가 지고자 섭정으로 활동하며, 천사장 조직의 부문을 제외한 행성에 상주하는 모든 사역자들과 행정가들에 대해 의심의 여지 없는 권한을 행사한다.</div></div><div class="quote"><div class="ref">114:4.5</div><div class="qtext">보론다덱 섭정은 반란으로 고립된 행성들에만 국한되지 않으며, 지고자들은 사람의 왕국의 일들에 별자리 통치자들의 우월한 지혜를 개입시키기 위해 언제든지 거주 행성들의 문제에 개입할 수 있다.</div></div><div class="quote"><div class="ref">114:5.1</div><div class="qtext">유란시아의 실제 행정을 설명하기란 매우 어렵다. 우주 조직과 같은 형식적인 정부, 예를 들어 분리된 입법부, 행정부, 사법부가 존재하지 않는다. 스물네 명의 조언자들이 행성 정부의 입법부에 가장 가까운 역할을 한다. 상주 총독은 지고자 관찰자가 거부권을 가진 임시적이고 자문적인 최고 집행관이다. 그리고 행성에는 절대적 권위를 가진 사법 권력이 작동하지 않으며, 오직 화해 위원회만이 운영되고 있다.</div></div><div class="quote"><div class="ref">114:5.3</div><div class="qtext">행성 영주의 유형 참모진과 아담 아들과 딸의 물질 체제의 부재는 세라핌의 특별 사역과 중도 창조체들의 이례적인 봉사로 부분적으로 보완된다. 행성 영주의 부재는 천사장들, 지고자 관찰자, 그리고 상주 총독의 삼자일체 현존에 의해 효과적으로 보완된다.</div></div><div class="quote"><div class="ref">114:5.4</div><div class="qtext">이 다소 느슨하게 조직되고 어느 정도 인격적으로 관리되는 행성 정부는 천사장들의 시간을 절약해 주는 도움과 항상 준비된 그들의 회로 덕분에 예상 이상으로 효과적으로 작동한다. 이 회로는 행성의 비상 상황과 행정적 어려움에서 자주 사용된다. 형식상으로 이 행성은 아직도 놀라시아덱 회로에서 영적으로 고립되어 있지만, 비상 상황에서는 천사장 회로를 활용해 이 장애를 우회할 수 있다. 물론, 천구백 년 전 모든 육신에 진리의 영이 부어졌기 때문에 행성 고립은 개별 필사자들에게는 거의 상관이 없다.</div></div><div class="quote"><div class="ref">114:5.6</div><div class="qtext">상주 총독의 직속 행정 내각은 열두 명의 세라핌으로 구성되며, 이들은 행성 진보와 안정의 직속 초인적 감독자들로 기능하는 열두 특별 천사 집단의 우두머리 대행들이다.</div></div></div></div>
+</section>
+<section class="part" id="s3" style="--c:var(--plum)">
+  <div class="head"><span class="num">3</span>
+    <div><h2>행성 감독의 주 세라핌 열두 군단</h2><p class="sub">진보와 보존, 통제가 아닌 조종</p></div></div>
+  <p class="summary">첫째 상주 총독이 진리의 영이 부어질 때 도착하면서, 세라핑톤을 졸업한 열두 특별 세라핌 군단이 함께 왔다. 이들은 시대, 진보, 종교, 국가 생활, 인종, 미래, 계몽, 건강, 가정, 산업, 오락, 초인적 사역을 맡는다. 어느 군단도 자기 영역에서 직접적이거나 임의적인 통제를 하지 않지만, 행성 조건을 조종하고 상황을 연합시켜 유리한 영향을 미친다. 그들은 새로운 개념을 주입할 수 없으나 이미 인간 지성에 나타난 더 높은 이상을 강화한다. 진보 천사들과 종교 수호자들은 서로를 견제하며 균형을 이룬다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s3-more"><p>주 세라핌 열두 집단은 상주 총독의 일반적인 감독 아래에서 각 집단의 우두머리 대행인 열두 세라핌의 회의가 직접 지휘하며, 이 회의는 총독의 자원 내각이기도 하다. 이 회의를 주재하는 이가 이 두 편을 발표한 행성 세라핌 우두머리로, 칼리가스티아 분리 때 불이행한 옛 우두머리의 후임인 1차 계층의 자원 수퍼나핌이다. 시대적 천사들은 각 세대의 일을 시대의 모자이크에 맞게 통합하고, 진보 천사들은 진화 창조체들의 내재된 진보 경향을 촉진한다. 종교 수호자들은 교회의 천사들로서 낡고 사라져 가는 형태들이 지닌 불멸의 가치를 다음 세대로 옮기며 진보 천사들을 견제한다. 그러나 본문은 이들이 교파주의나 의미 없는 논쟁적 분열의 근원이 아니라고 분명히 한다. 국가 생활의 천사들은 나팔을 부는 천사들로서 국제 관계를 상위통제하며, 지고자들이 사람의 왕국에서 통치한다는 말은 특히 이들을 통해 이루어진다. 인종의 천사들은 아홉 인간 인종의 잔재가 섞인 현대 인류를 보존하는 일에, 미래의 천사들은 다가올 시대의 계획에, 계몽의 천사들은 마음과 도덕의 훈련에 힘쓴다. 건강, 가정, 산업, 오락의 천사들은 생활의 구체적인 영역을 돕고, 초인적 사역의 천사들은 천사들의 천사들로 불린다. 집단들의 의견이 맞지 않을 때는 보통 상주 총독이 조정한다. 이들의 공통된 방식은 강제가 아니라 관념 교환소, 마음의 초점화자, 계획 촉진자로서의 조종이다.</p></div>
+  <div class="panel" id="s3-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>진보 천사들과 종교 수호자들은 서로 어떤 관계에 있습니까?</span></button><div class="answer">진보 천사들은 연속되는 사회 시대의 진화적 진보를 시작하고 사물을 마땅히 되어야 할 모습으로 만들려고 수고합니다. 종교 수호자들은 진보 천사들의 견제자로서, 낡고 사라져 가는 형태들이 지닌 불멸의 가치를 새롭고 덜 안정된 사고와 행동의 원형 속으로 옮기려고 애씁니다. 진보와 보존이 서로를 견제하는 구조입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>주 세라핌들은 자신이 맡은 영역에서 어느 정도의 통제를 행사합니까?</span></button><div class="answer">어느 집단도 배정된 영역에서 직접적이거나 임의적인 통제를 행사하지 않으며, 모든 문제를 완전히 통제할 수도 없습니다. 대신 행성 조건을 조종하고 상황을 연합시켜 자신들이 맡은 인간 활동 영역에 유리하게 영향을 미칩니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>주 세라핌들이 인간의 사고에 미치는 영향에는 어떤 한계가 있습니까?</span></button><div class="answer">그들은 관념 교환소, 마음의 초점화자, 계획 촉진자로서 기능하지만, 인간 마음에 새로운 더 높은 개념을 주입할 수는 없습니다. 다만 이미 인간 지성 안에 나타난 더 높은 이상을 강화하기 위해 종종 활동합니다. 천사의 영향은 인간의 사고를 대신하지 않고 북돋운다는 뜻입니다.</div></div></div>
+  <div class="panel" id="s3-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">114:6.1</div><div class="qtext">첫째 상주 총독이 유란시아에 도착했을 때, 진리의 영이 부어진 것과 동시에, 그와 함께 세라핑톤을 졸업한 열두 개의 특별한 세라핌 군단이 왔으며, 이들은 즉시 특정 행성 봉사에 배정되었다. 이 드높은 천사들은 행성 감독의 주(主) 세라핌들로 알려져 있으며, 행성 지고자 관찰자의 상위통제를 제외하면, 상주 총독의 직접적인 지휘 하에 있다.</div></div><div class="quote"><div class="ref">114:6.2</div><div class="qtext">이 열두 집단의 천사들은 상주 총독의 일반적인 감독 하에 활동하면서, 각 집단의 우두머리 대행인 세라핌 열두 명의 회의의 직접적인 지휘를 받는다. 이 회의는 또한 상주 총독의 자원 내각으로서 역할을 한다.</div></div><div class="quote"><div class="ref">114:6.5</div><div class="qtext">1. 시대적 천사들. 이들은 현재 시대의 천사들, 곧 섭리 시대 집단이다. 이 천상 사역자들은 각 세대의 일들이 그들이 속한 시대의 모자이크에 맞게 통합되도록 감독과 지휘를 맡고 있다. 현재 유란시아에서 봉사 중인 시대적 천사 군단은 이번 섭리 시대에 행성에 배정된 셋째 집단이다.</div></div><div class="quote"><div class="ref">114:6.6</div><div class="qtext">2. 진보 천사들. 이 세라핌들은 연속되는 사회 시대의 진화적 진보를 시작하는 임무를 맡고 있다. 그들은 진화 창조체들의 내재된 진보 경향의 발달을 촉진하며, 사물을 마땅히 되어야 할 모습으로 만들려고 끊임없이 수고한다. 현재 근무 중인 이 집단은 둘째로 행성에 배정된 군단이다.</div></div><div class="quote"><div class="ref">114:6.7</div><div class="qtext">3. 종교 수호자들. 이들은 “교회의 천사들”로, 있어 온 것과 현재 있는 것을 위해 진지하게 싸우는 자들이다. 이들은 도덕적 가치가 한 시대에서 다른 시대로 안전하게 전환되도록 살아남은 이상을 유지하려고 노력한다. 이들은 진보 천사들의 견제자들이며, 낡고 사라져 가는 형태들이 지닌 불멸의 가치를 한 세대에서 다음 세대로, 새롭고 그래서 덜 안정된 사고와 행동의 원형 속으로 옮기려고 언제나 애쓴다. 이 천사들은 영적 형태를 위해 싸우지만, 극(極)교파주의나 표방된 종교인들의 의미 없는 논쟁적 분열의 근원이 아니다. 현재 유란시아에서 활동 중인 이 군단은 다섯째로 봉사하는 군단이다.</div></div><div class="quote"><div class="ref">114:6.8</div><div class="qtext">4. 국가 생활의 천사들. 이들은 “나팔을 부는 천사들”로, 유란시아 국가 생활의 정치적 활동의 감독자들이다. 현재 국제 관계의 상위통제를 담당하고 있는 이 집단은 행성에서 봉사하는 넷째 군단이다. “지고자들이 사람의 왕국에서 통치한다”는 말은 특히 이 세라핌 부문의 사역을 통해 이루어진다.</div></div><div class="quote"><div class="ref">114:6.9</div><div class="qtext">5. 인종의 천사들. 이들은 시간의 진화 인종들을 보존하기 위해 일하는 자들로, 정치적 얽힘과 종교적 집단화와 상관없이 활동한다. 유란시아에는 아홉 인간 인종의 잔재들이 섞이고 결합되어 현대 인류를 이루고 있다. 이 세라핌들은 인종 위원들의 사역과 밀접하게 연관되어 있으며, 현재 유란시아에 있는 이 집단은 오순절 직후 행성에 배정된 본래의 군단이다.</div></div><div class="quote"><div class="ref">114:6.10</div><div class="qtext">6. 미래의 천사들. 이들은 예견 천사들로, 미래의 시대를 예측하고, 새롭고 진보하는 섭리 시대의 더 나은 것들을 실현하기 위한 계획을 세우며, 연속되는 시대의 건축자들이다. 현재 행성에서 활동 중인 이 집단은 이번 섭리 시대의 시작부터 기능해 왔다.</div></div><div class="quote"><div class="ref">114:6.13</div><div class="qtext">9. 가정 세라핌. 유란시아는 인간 문명의 기본 제도인 가정을 보존하고 진보시키는 데 헌신하는 다섯째 천사 사역자 군단의 봉사를 누리고 있다.</div></div><div class="quote"><div class="ref">114:6.16</div><div class="qtext">12. 초인적 사역의 천사들. 이들은 “천사들의 천사들”로, 행성에 있는 다른 모든 초인적 생명, 임시적이거나 영구적인 존재들에게 사역하도록 배정된 세라핌들이다. 이 군단은 현재의 섭리 시대의 시작부터 봉사해 왔다.</div></div><div class="quote"><div class="ref">114:6.18</div><div class="qtext">이 천사 집단 중 어느 것도 그들이 배정된 영역에서 직접적이거나 임의적인 통제를 행사하지 않는다. 그들은 자신들의 활동 영역에서 모든 문제를 완전히 통제할 수는 없지만, 행성 조건을 조종하고 상황을 연합시켜 자신들이 소속된 인간 활동 영역에 유리하게 영향을 미칠 수 있으며 실제로 그렇게 한다.</div></div><div class="quote"><div class="ref">114:6.19</div><div class="qtext">행성 감독의 주(主) 세라핌들은 그들의 임무를 수행하기 위해 많은 매개체들을 활용한다. 그들은 관념 교환소, 마음의 초점화자, 계획 촉진자로서 기능한다. 비록 인간 마음에 새로운 더 높은 개념을 주입할 수는 없지만, 이미 인간 지성 안에 나타난 어떤 더 높은 이상을 강화하기 위해 종종 활동한다.</div></div></div></div>
+</section>
+<section class="part" id="s4" style="--c:var(--gold)">
+  <div class="head"><span class="num">4</span>
+    <div><h2>운명의 예비 군단</h2><p class="sub">재앙에 대비해 준비된 살아 있는 남녀</p></div></div>
+  <p class="summary">주 세라핌들은 운명의 예비 군단을 동원하고 훈련하며 유지함으로써 행성 진보를 중요한 위험으로부터 보호한다. 예비 군단은 세계 일의 초인적 행정을 위한 특별 봉사에 받아들여진 살아 있는 남녀이다. 비상 임무를 비밀리에 예행연습하는 능력, 인정과 보상 없이 봉사할 의지, 다재다능한 조절자가 선택의 이유이다. 유란시아에는 열두 군단에 962명이 있으며, 대부분은 자신이 준비되어 있다는 것을 알지 못한다. 그들은 조절자와 세라핌 수호자의 결합된 기법으로 깊은 마음에서 훈련되며, 진화 문화의 붕괴를 막는 안전장치가 된다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s4-more"><p>본문에 따르면 상승 계획에서는 필사 의지 창조체들이 책임을 맡기에 능숙하고 신뢰할 만해지면 곧 이들을 연락자로 활용하는 것이 일반적인 관행이다. 충분한 마음 능력과 적절한 도덕적 지위와 필수적인 영성을 갖춘 남녀가 나타나면, 그들은 곧바로 적절한 천상 집단에 인간 연락자이자 필사 조수로 배정된다. 이렇게 선택된 이들에게는 행성 세라핌 우두머리가 개인 운명 수호자를 임명하며, 모든 예비 군단원은 자의식을 지닌 생각 조절자를 가지고 대부분 더 높은 우주적 원들 안에서 활동한다. 평균적인 거주 세계는 일흔 개의 운명 군단을 운용하지만, 유란시아에는 세라핌 감독 집단마다 하나씩 열두 군단이 있다. 결합된 군단은 현재 962명이며, 가장 작은 군단은 41명, 가장 큰 군단은 172명이다. 이들은 생각 조절자와 세라핌 수호자의 결합된 기법에 의해 깊은 마음에서 훈련되고, 중도자들도 이 무의식적 준비에 귀중한 봉사를 한다. 예비 군단원은 진화 문화의 붕괴나 살아 있는 진리의 빛의 소멸을 막아야 하는 드문 비상사태를 제외하면 동료들에게 거의 알려지지 않으며, 인간 역사의 페이지에 거의 드러나지 않았다. 그들은 무의식적으로 행성 정보를 보존하기도 하는데, 예비 군단원이 죽을 때 그의 조절자와 젊은 후계자의 조절자 사이에서 중요한 자료가 전달되는 경우가 있다. 예비 군단은 아담족과 안드족 시절에 가장 많았다가 오순절 무렵 가장 적었고, 그 뒤 꾸준히 늘어 왔다. 본문은 유란시아 필사자들이 행성적 고아라는 느낌을 가지지 말아야 한다고 강조한다.</p></div>
+  <div class="panel" id="s4-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>운명의 예비 군단원으로 선택되는 이유로 본문은 무엇을 듭니까?</span></button><div class="answer">세계 일의 다양한 활동 중에 생길 수 있는 비상 임무를 비밀리에 예행연습할 수 있는 특별한 능력, 어떤 목적에 전심으로 헌신하고 인간의 인식이나 보상 없이 봉사할 의지, 그리고 비범한 다재다능함을 지닌 생각 조절자를 소유하고 있을 가능성입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예비 군단원들은 어떻게 훈련되며, 자신의 역할을 알고 있습니까?</span></button><div class="answer">그들은 생각 조절자와 세라핌 수호자 사역의 결합된 기법에 의해 깊은 마음에서 훈련되고 예행연습됩니다. 스무 명 미만의 접촉 인격을 제외하면, 구성원들은 자신이 특정 행성 위기에서 활동할 준비가 되어 있다는 것을 전혀 인식하지 못합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>유란시아의 예비 군단 규모는 역사적으로 어떻게 변해 왔습니까?</span></button><div class="answer">예비 군단은 아담족과 안드족 시절에 가장 많은 회원을 가졌고, 보라색 혈통이 희석되면서 꾸준히 줄어 오순절 무렵 가장 낮은 수준에 이르렀습니다. 그 이후로는 꾸준히 증가해 왔으며, 현재 열두 군단에 962명이 있습니다.</div></div></div>
+  <div class="panel" id="s4-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">114:6.20</div><div class="qtext">그러나 이러한 많은 적극적 행동 수단 외에도, 주(主) 세라핌들은 운명의 예비 군단을 동원하고 훈련하며 유지함으로써 행성 진보를 중요한 위험으로부터 보호한다. 이 예비 군단원들의 주요 기능은 진화 진보의 붕괴를 방지하는 것이다. 그들은 천상 세력들이 돌발 상황에 대비해 마련한 준비이며, 재앙으로부터의 안전을 보장하는 존재들이다.</div></div><div class="quote"><div class="ref">114:7.1</div><div class="qtext">운명의 예비 군단은 살아 있는 남성과 여성들로 구성되어 있으며, 이들은 세계 일의 초인적 행정을 위한 특별 봉사에 받아들여진 자들이다. 이 군단은 진화 세계에서 시간의 자녀들에게 자비와 지혜의 사역을 수행하는 데 도움을 주기 위해 영역의 영 감독자들이 선택한 각 세대의 남성과 여성들로 이루어져 있다.</div></div><div class="quote"><div class="ref">114:7.2</div><div class="qtext">인간이 행성 운명의 수호자로 선택되고, 세계 행정가들이 추진하는 계획에서 중심적 인물이 될 때, 행성 세라핌 우두머리는 이들의 세라핌 군단에의 일시적 배속을 확인하고, 이 필사 예비 군단원들과 함께 봉사할 개인 운명 수호자를 임명한다. 모든 예비 군단원들은 자의식을 지닌 생각 조절자를 가지고 있으며, 대부분은 지성적 성취와 영적 달성의 더 높은 우주적 원들 안에서 활동한다.</div></div><div class="quote"><div class="ref">114:7.4</div><div class="qtext">1. 세계 일의 다양한 활동을 수행하는 중에 발생할 수 있는 수많은 비상 임무를 비밀리에 예행연습할 수 있는 특별한 능력.</div></div><div class="quote"><div class="ref">114:7.5</div><div class="qtext">2. 어떤 특별한 사회적, 경제적, 정치적, 영적 또는 기타 목적에 전심으로 헌신하고, 인간의 인식이나 보상 없이 봉사할 의지.</div></div><div class="quote"><div class="ref">114:7.6</div><div class="qtext">3. 비범한 다재다능함을 지닌 생각 조절자를 소유하고 있으며, 행성의 어려움을 처리하고 임박한 세계적 비상 상황에 대처하는 데 있어 유란시아 이전 체험을 가지고 있을 가능성.</div></div><div class="quote"><div class="ref">114:7.7</div><div class="qtext">유란시아에는 열두 개의 운명의 예비 군단이 있으며, 이는 각각 행성의 세라핌 감독 집단에 해당한다.</div></div><div class="quote"><div class="ref">114:7.8</div><div class="qtext">유란시아의 운명 예비 군단원 열두 집단은 지상에서 수많은 중대한 직책을 예행연습한 구체의 필사 주민들로 구성되어 있으며, 가능한 행성 비상 사태에 대비해 준비되어 있다. 이 결합된 군단은 현재 962명으로 구성되어 있으며, 가장 작은 군단은 41명이고, 가장 큰 군단은 172명이다. 스무 명 미만의 접촉 인격을 제외하고, 이 독특한 집단의 구성원들은 자신이 특정 행성 위기에서 활동할 준비가 되어 있다는 것을 전혀 인식하지 못한다.</div></div><div class="quote"><div class="ref">114:7.10</div><div class="qtext">예비 군단원들은 무의식적으로 필수적인 행성 정보를 보존하는 역할을 한다. 많은 경우, 예비 군단원이 사망할 때, 죽어가는 예비 군단원의 생각 조절자와 젊은 후계자의 생각 조절자 사이의 연락을 통해 특정 중요한 자료가 전달된다. 조절자들은 틀림없이 이러한 예비 군단과 관련하여 우리에게 알려지지 않은 많은 다른 방식으로 기능한다.</div></div><div class="quote"><div class="ref">114:7.12</div><div class="qtext">유란시아의 예비 군단은 아담족과 안드족 시절에 가장 많은 회원을 가졌으며, 보라색 혈통의 희석화와 함께 꾸준히 감소하여 오순절 시기쯤 가장 낮은 수준에 도달했다. 그 이후로 예비 군단 회원 수는 꾸준히 증가해 왔다.</div></div><div class="quote"><div class="ref">114:7.14</div><div class="qtext">유란시아 필사자들은 그들의 세계가 특정 지역 우주 회로로부터 비교적 영적으로 고립되어 있다는 사실로 인해 우주적 버림받음이나 행성적 고아 상태의 느낌을 가지지 말아야 한다. 행성에는 세계의 일과 인간 운명에 대한 매우 명확하고 효과적인 초인적 감독이 작동하고 있다.</div></div><div class="quote"><div class="ref">114:7.17</div><div class="qtext">너희의 고립된 세계는 우주의 협의에서 잊히지 않았다. 유란시아는 죄로 낙인찍히고 반란으로 인해 신성한 보살핌에서 차단된 우주적 고아가 아니다. 유버사에서 샐빙턴, 예루셈으로, 하보나와 파라다이스에 이르기까지, 그들은 모두 우리가 여기 있다는 것을 알고 있다. 그리고 지금 유란시아에 거주하는 너희 필사자들은 마치 이 구체가 신실하지 않은 행성 영주에 의해 배신당한 적이 없는 것처럼, 아니, 그보다 더욱 사랑으로 소중히 여겨지고 신실하게 보살핌을 받고 있다. 이것은 영원히 사실이다. “아버지 자신이 너희를 사랑하신다.”</div></div></div></div>
+</section>
+<section class="part" id="s5" style="--c:var(--coral)">
+  <div class="head"><span class="num">5</span>
+    <div><h2>수호 천사와 운명의 수호자</h2><p class="sub">지성과 영성과 운명에 따른 배정</p></div></div>
+  <p class="summary">113편은 수호 천사에 관한 가르침이 신화가 아니며, 어떤 인간 집단은 실제로 개인 천사를 가지고 있다고 말한다. 미가엘의 증여 이후 세라핌은 인종이 아니라 인간의 지성과 영성과 운명에 따라 배정된다. 원이 안쪽으로 나아갈수록 돌봄의 단위가 좁아져, 셋째 원에 이르면 두 천사가 한 사람에게 전적으로 헌신한다. 세라핌은 최상의 결정, 셋째 원의 달성, 운명 예비 군단 편입 가운데 하나 이상이 이루어져야 운명의 수호자로 불린다. 이 임무에는 체험 많은 세라핌만이 자원하여 선발된다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s5-more"><p>본문은 지성적으로 인류를 세 부류로 나눈다. 정상 이하의 마음을 지닌 이들에게는 세라핌 한 중대가 체루빔 한 대대와 함께 배정되어 정의와 자비가 그들에게 미치도록 지켜본다. 대부분의 남녀는 원을 이루어 가는 지위에 따라 일곱 부류로 묶이며, 초정상의 마음을 지닌 이들은 운명 예비 군단에 등록되는 즉시 개인 세라핌을 받는다. 정상적인 이들의 경우 일곱째 원에서는 한 수호 천사가 체루빔 한 중대와 함께 천 명을, 여섯째 원에서는 세라핌 한 쌍이 오백 명을, 다섯째 원에서는 대략 백 명을, 넷째 원에서는 열 명을 맡는다. 셋째 원에 이르면 한 개인 천사, 실제로는 둘이 그 상승하는 필사자에게 온전히 헌신한다. 유란시아에서 처음 개인 수호자를 받은 필사자는 홍인의 현자 란토웍이었다. 모든 배정은 자원한 세라핌 가운데서 이루어지며, 오랜 기간 봉사하고 체험 많고 검증된 세라핌만이 운명의 수호자가 된다. 이 방문이 이루어진 도시에서 한 필사자가 예비 군단에 받아들여졌을 때 백 명이 넘는 세라핌이 그 임무를 구했고, 행성 감독자가 열둘을 고른 뒤 그들이 가장 적합한 한 쌍을 선정했다. 세라핌은 보통 쌍으로 봉사하지만 인간과의 거의 모든 접촉에서는 홀로 일할 수 있고, 수호 임무를 받아들이면 그 사람의 삶이 끝날 때까지 봉사한다. 두 천사 가운데 보완자가 기록자가 되며, 둘은 주기적으로 교대하여 생명 에너지를 재충전한다. 천사들은 인간 동료에게 지속적인 애정을 품으며, 인간이 공포에 그토록 지배되는 것을 이해하기 어려워한다.</p></div>
+  <div class="panel" id="s5-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>미가엘의 증여 이후 세라핌의 배정 기준은 어떻게 바뀌었습니까?</span></button><div class="answer">원래 세라핌은 유란시아의 개별 인종들에게 명확히 배정되었지만, 미가엘의 증여 이후로는 인간의 지성과 영성과 운명에 따라 배정됩니다. 배정의 기준이 집단의 혈통에서 개인의 성장으로 옮겨 간 것입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>세라핌이 운명의 수호자로 불리기 위한 세 가지 조건은 무엇입니까?</span></button><div class="answer">인간 혼이 하나님처럼 되기로 최상의 결정을 내렸거나, 셋째 원에 들어갔거나, 운명 예비 군단의 하나에 편입되었을 때입니다. 이 세 가지 성취 가운데 하나 이상이 이루어지기 전에는 세라핌이 운명의 수호자라 불리지 않습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>천사들이 인간의 감정 가운데 이해하기 어려워하는 것은 무엇입니까?</span></button><div class="answer">천사들은 대부분의 감정을 인간과 공유하지만, 유란시아의 평균 주민들의 마음의 삶에서 큰 부분을 차지하는 동물적 공포의 유산은 이해하기 어려워합니다. 그들은 인간이 더 높은 지성적 능력과 종교적 신앙조차 공포에 그토록 지배되도록 내버려 두는 이유를 이해하기 어려워합니다.</div></div></div>
+  <div class="panel" id="s5-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">113:0.2</div><div class="qtext">세라핌들은 하늘의 전통적인 천사들이다. 이들은 너희 곁에서 살며 많은 도움을 주는 봉사하는 영들이다. 이들은 인간 지성의 가장 이른 시대부터 유란시아에서 봉사해왔다.</div></div><div class="quote"><div class="ref">113:1.1</div><div class="qtext">수호 천사에 관한 가르침은 신화가 아니다. 어떤 인간 집단은 실제로 개인 천사를 가지고 있다.</div></div><div class="quote"><div class="ref">113:1.2</div><div class="qtext">원래 세라핌은 유란시아의 개별 인종들에게 명확히 배정되었다. 그러나 미가엘의 증여 이후로 그들은 인간의 지성과 영성과 운명에 따라 배정된다. 지성적으로 인류는 세 부류로 나뉜다.</div></div><div class="quote"><div class="ref">113:1.5</div><div class="qtext">초정상의 마음을 지닌 자들—큰 결정의 사람들이며 의심할 여지 없는 영적 성취의 잠재성을 지닌 자들, 내주하는 조절자와 어느 정도 접촉을 체험하는 사람들, 여러 운명 예비 군단의 일원들이다. 인간이 어느 원에 있든지, 그러한 사람이 운명 예비 군단에 등록되면 곧바로 개인 세라핌이 배정된다. 그리고 그때부터 그가 지상 생애를 마칠 때까지 그 필사자는 수호 천사의 끊임없는 사역과 쉼 없는 보살핌을 누린다.</div></div><div class="quote"><div class="ref">113:1.7</div><div class="qtext">일곱째 원, 곧 처음 원에 있는 인간 존재들에게는 한 수호 천사가 한 중대의 돕는 체루빔과 함께 천 명의 필사자를 보살피고 관리하도록 배정된다. 여섯째 원에서는 세라핌 한 쌍이 한 중대의 체루빔과 함께 오백 명의 상승하는 필사자를 인도한다. 다섯째 원에 이르면 인간 존재들은 대략 백 명 단위로 묶이고, 한 쌍의 수호 세라핌과 한 집단의 체루빔이 맡는다. 넷째 원에 이르면 필사 존재들은 열 명씩 모이고, 한 쌍의 세라핌이 한 중대의 체루빔의 도움을 받아 관리를 맡는다.</div></div><div class="quote"><div class="ref">113:1.8</div><div class="qtext">필사자의 마음이 동물적 유산의 관성을 뚫고 인간 지성과 영성의 셋째 원에 이르면, 그때부터 한 개인 천사(실제로는 둘)가 온전히 그리고 전적으로 이 상승하는 필사자에게 헌신한다. 그리하여 이 인간 혼들은 늘 함께하며 점점 더 효율적으로 되는 내주하는 생각 조절자에 더하여, 셋째 원을 마치고 둘째 원을 거쳐 첫째 원에 도달하려는 모든 노력에서 이 운명의 개인 수호자들의 전적인 도움을 받는다.</div></div><div class="quote"><div class="ref">113:2.1</div><div class="qtext">세라핌은 인간 혼이 다음 세 가지 성취 가운데 하나 이상을 이루기 전에는 운명의 수호자라 불리지 않는다. 하나님처럼 되기로 최상의 결정을 내렸거나, 셋째 원에 들어갔거나, 운명 예비 군단의 하나에 편입되었을 때이다.</div></div><div class="quote"><div class="ref">113:2.2</div><div class="qtext">인종의 진화에서 운명의 수호자는 요구되는 정복의 원에 도달한 바로 그 첫 존재에게 배정된다. 유란시아에서 개인 수호자를 받은 첫 필사자는 오래전 홍인의 현자 란토웍이었다.</div></div><div class="quote"><div class="ref">113:2.3</div><div class="qtext">모든 천사 배정은 자원한 세라핌 집단에서 이루어지며, 이러한 배정은 언제나 인간의 필요와, 천사 쌍의 지위, 곧 세라핌의 체험·기술·지혜에 따라 이루어진다. 오랜 기간 봉사한 세라핌, 더 체험 많고 검증된 유형의 세라핌들만이 운명의 수호자로 배정된다.</div></div><div class="quote"><div class="ref">113:2.5</div><div class="qtext">천사들은 그들의 인간 동료들에게 지속적인 애정을 발달시킨다. 너희가 세라핌을 마음속에 그려 볼 수만 있다면, 그들에게 따뜻한 애정을 품게 될 것이다.</div></div><div class="quote"><div class="ref">113:2.8</div><div class="qtext">세라핌의 임무는 쉬지 않고 계속될 수 있지만, 천사 쌍 중 어느 하나라도 모든 사역 책임을 수행할 수 있다. 체루빔처럼 세라핌은 보통 쌍으로 봉사하지만, 덜 진보한 동료들과는 달리 때로는 홀로 일하기도 한다. 인간과의 거의 모든 접촉에서 그들은 개인으로서 활동할 수 있다. 두 천사가 모두 필요한 것은 우주의 더 높은 회로에서의 소통과 봉사일 때뿐이다.</div></div><div class="quote"><div class="ref">113:2.9</div><div class="qtext">세라핌 쌍이 수호 임무를 받아들이면, 그들은 그 인간의 삶이 끝날 때까지 봉사한다. 존재의 보완자(두 천사 중 하나)가 그 사업의 기록자가 된다.</div></div></div></div>
+</section>
+<section class="part" id="s6" style="--c:var(--green)">
+  <div class="head"><span class="num">6</span>
+    <div><h2>영향들의 조율자, 의지를 존중하는 수호자</h2><p class="sub">밖에서 안으로 작용하는 세라핌의 사역</p></div></div>
+  <p class="summary">운명의 수호자가 하는 가장 중요한 일 가운데 하나는 인간의 마음과 혼을 둘러싼 수많은 비인격적 영 영향들을 인격적으로 조율하는 것이다. 세라핌은 무한 영의 영향들을 통일한 뒤, 아버지의 현존인 조절자와 아들들의 현존인 진리의 영과 상관시킨다. 그들은 조절자처럼 안에서가 아니라 사회적, 윤리적, 도덕적 환경을 통해 밖에서 안으로 작용한다. 그리고 어떤 경우에도 인간 의지의 자유로운 행동을 방해하지 않는다. 그들은 지배자도 감독자도 아닌 수호자로서, 비상시에 대개 상관의 명령에 따라서만 개입한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s6-more"><p>인간 존재는 인격이며, 매우 물질적이고 분리된 인격적 마음과 직접 접촉하는 일은 무인격적 영들과 전인격 실체들에게 극히 어렵다. 수호 천사의 사역을 통해 이 다양한 영향들은 어느 정도 통일되고, 진화하는 인간 인격의 확장되는 도덕적 본성이 그 진가를 더 가깝게 알게 된다. 세라핌은 물리적 통제자들과 보조 마음-영들에서부터 신성한 사역자의 성령과 셋째 근원이며 중심의 전재 영 현존에 이르는 무한 영의 사역들을 상관시키고, 그것을 다시 아버지와 아들의 영 현존들과 상관시킨다. 그래서 천사 봉사자들은 아버지의 사랑과 아들의 자비를 결합하는 재능이 있다. 영적 수준에서 세라핌은 조율자이고, 지성적 수준에서는 마음과 모론시아의 해석자이며, 물리적 수준에서는 물리적 통제자들과 중도자들의 협동으로 지상 환경을 조종한다. 본문은 인간보다 조금 높게 창조된 천사가 어떻게 이 복잡한 일을 해내는지 정말로 알지 못한다고 말하며, 최상 존재의 활동에 의해 가능해진다고 추측한다. 조절자는 인간의 영원한 본성의 본질이고 세라핌은 진화하는 본성의 교사이다. 세라핌의 인도를 받아들이는 것은 편안한 삶을 뜻하는 경우가 드물며, 도덕적 선택과 영적 진보의 험한 언덕을 만나게 한다. 기도의 충동은 종종 세라핌의 영향으로 일어난다. 그러나 세라핌은 마음의 성역을 침범하지 않고, 의지를 조작하지 않으며, 조절자와 직접 접촉하지도 않는다. 그들은 요청과 상관없이 상관의 명령을 수행하고, 지배자도 감독자도 아닌 수호자로서 사람이 스스로 그린 항로를 최대한 좋게 활용하도록 돕는다.</p></div>
+  <div class="panel" id="s6-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>세라핌은 어떤 영향들을 어떻게 조율합니까?</span></button><div class="answer">세라핌은 물리적 통제자들과 보조 마음-영들에서부터 성령과 셋째 근원의 전재 영 현존에 이르는 무한 영의 다양한 영향들을 먼저 통일하고 더 인격적으로 만든 뒤, 이 통합된 영향을 아버지의 현존인 조절자와 아들들의 현존인 진리의 영과 상관시킵니다. 그래서 아버지의 사랑과 아들의 자비를 결합하는 재능이 있다고 말합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>세라핌과 조절자의 작용 방식은 어떻게 다릅니까?</span></button><div class="answer">조절자는 혼을 통해 안에서 작용하지만, 세라핌은 인간의 사회적, 윤리적, 도덕적 환경을 통해 밖에서 안으로 작용합니다. 조절자는 인간의 영원한 본성의 본질이고 세라핌은 진화하는 본성의 교사입니다. 둘 사이에 소통이 없는 듯 보이지만 언제나 완벽한 조화 속에서 함께 일하는 듯합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>세라핌이 인간 생활에 개입하는 데에는 어떤 원칙이 있습니까?</span></button><div class="answer">세라핌은 인간 마음의 성역을 침범하지 않고 의지를 조작하지 않으며, 어떤 경우에도 의지의 자유로운 행동을 방해하지 않습니다. 일상의 사건에 임의로 개입하지 않고, 비상시에 대개 상관의 직접 명령에 따라서만 끼어듭니다. 사람이 스스로 항로를 그리고, 천사는 그 항로를 최대한 좋게 활용하도록 돕습니다.</div></div></div>
+  <div class="panel" id="s6-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">113:3.1</div><div class="qtext">운명의 수호자가 필사 대상자를 위해 수행하는 가장 중요한 일 중 하나는, 진화하는 물질 창조체의 마음과 혼 안에 내주하고, 이를 둘러싸며, 이에 맞닿는 수많은 비인격적 영 영향들을 인격적으로 조율하는 것이다. 인간 존재는 인격이며, 매우 물질적이고 분리된 인격적 마음과 직접 접촉하는 일은 무인격적 영들과 전(前)인격 실체들에게 극히 어렵다. 그러나 수호 천사의 사역을 통해 이러한 다양한 영향들이 어느 정도 통일되고, 진화하는 인간 인격의 확장되는 도덕적 본성에 의해 더 가깝게 진가를 알 수 있게 된다.</div></div><div class="quote"><div class="ref">113:3.3</div><div class="qtext">조절자는 아버지의 현존이고, 진리의 영은 아들들의 현존이다. 이러한 신성한 부여물들은 수호 세라핌의 사역을 통해 인간의 영적 체험의 하위 수준에서 통일되고 조율된다. 천사 봉사자들은 필사 창조체들에 대한 사역에서 아버지의 사랑과 아들의 자비를 결합하는 재능이 있다.</div></div><div class="quote"><div class="ref">113:3.5</div><div class="qtext">영적 수준에서 세라핌은 그렇지 않으면 비인격적이고 전(前)인격적일 우주의 수많은 사역들을 인격적인 것으로 만든다. 그들은 조율자들이다. 지성적 수준에서 그들은 마음과 모론시아의 상관자이며, 곧 해석자이다. 물리적 수준에서는 주(主) 물리적 통제자들과의 연락을 통해, 그리고 중도 창조체들의 협동 사역을 통해 지상 환경을 조종한다.</div></div><div class="quote"><div class="ref">113:4.1</div><div class="qtext">수호 세라핌은 마음 자체는 아니지만, 필사 마음의 근원이 되는 창조 영에서 비롯되었다. 세라핌은 마음을 자극하는 존재로, 인간 마음이 진보의 원을 형성하는 결정을 촉진하려고 끊임없이 애쓴다. 그러나 그들은 조절자처럼 혼을 통해 내면에서 작용하는 것이 아니라, 외부에서 내부로, 즉 인간의 사회적, 윤리적, 도덕적 환경을 통해 작용한다. 세라핌은 우주 아버지의 신성한 조절자 유인(誘引)이 아니지만, 무한 영의 사역의 인격적 매개체로 활동한다.</div></div><div class="quote"><div class="ref">113:4.2</div><div class="qtext">조절자의 인도를 받는 필사자는 세라핌의 지도 역시 따를 수 있다. 조절자는 인간의 영원한 본성의 본질이며, 세라핌은 인간의 진화하는 본성의 교사이다.</div></div><div class="quote"><div class="ref">113:4.3</div><div class="qtext">세라핌은 인간 인격의 발걸음을 새로운 진보적 체험의 길로 인도함으로써 가르친다. 세라핌의 인도를 받아들이는 것은 편안한 삶을 얻음을 의미하는 경우가 드물다. 이 인도를 따르다 보면 반드시 도덕적 선택과 영적 진보의 험한 언덕들과 맞닥뜨리게 되고, 용기가 있다면 그것들을 통과하게 될 것이다.</div></div><div class="quote"><div class="ref">113:4.5</div><div class="qtext">내주하는 조절자와 둘러싸는 세라핌 사이에 소통이 없는 듯 보이지만, 그들은 언제나 완벽한 조화와 절묘한 일치 속에서 함께 일하는 듯하다. 수호자들은 조절자가 가장 덜 활동적일 때 가장 활발하다.</div></div><div class="quote"><div class="ref">113:5.1</div><div class="qtext">천사들은 인간 마음의 성역을 침범하지 않으며, 필사자의 의지를 조작하지도 않고, 내주하는 조절자와 직접 접촉하지도 않는다. 운명의 수호자는 너희 인격의 존엄성에 부합하는 가능한 모든 방식으로 영향을 미친다. 그러나 어떤 경우에도 이 천사들은 인간 의지의 자유로운 행동을 방해하지 않는다. 천사나 우주 인격의 다른 어떤 계층도 인간의 선택 특권을 제한하거나 축소할 권한이나 권위를 갖고 있지 않다.</div></div><div class="quote"><div class="ref">113:5.3</div><div class="qtext">세라핌은 너희의 직접적인 요청과는 상관없이 너희를 위해 일한다. 그들은 자신들의 상관으로부터 받은 명령을 수행하기 때문에, 너희의 지나가는 변덕이나 변하는 기분과 관계없이 기능한다.</div></div><div class="quote"><div class="ref">113:5.4</div><div class="qtext">육신의 삶에서 천사의 지성은 필사자에게 직접 이용될 수 없다. 그들은 지배자도 감독자도 아니다. 그들은 단지 수호자일 뿐이다. 세라핌은 너희를 지킨다. 그들은 너희에게 직접 영향을 주려 하지 않는다.</div></div><div class="quote"><div class="ref">113:5.5</div><div class="qtext">대부분의 경우 물질 영역의 상황은 세라핌의 개입 없이 진행된다. 다만 인간 진화의 중요한 연결 고리가 위험에 처했을 때, 수호 세라핌이 자기 주도로, 또 정당하게 개입한 사례들이 있다.</div></div></div></div>
+</section>
+<section class="part" id="s7" style="--c:var(--sky)">
+  <div class="head"><span class="num">7</span>
+    <div><h2>죽음 이후와 상승 생애</h2><p class="sub">혼의 관리 수탁자에서 필사 최종자 군단까지</p></div></div>
+  <p class="summary">필사자가 죽으면 운명의 수호자는 그의 기록과 정체성 명세와 혼의 모론시아 실체를 충실히 보존한다. 조절자는 정체성이고 세라핌은 잠자는 혼의 생존 가치를 보관하는 수탁자이며, 둘이 부활 전당에서 협력할 때 인격이 재조립된다. 맨션 세계에서 깨어난 상승자는 천사 동반자들을 처음으로 보며, 그들은 하보나 비행까지 동행한다. 혼을 파라다이스의 문까지 인도하는 일은 세라핌에게 가장 높이 평가되는 임무이며, 오직 운명의 수호자들만이 필사 최종자 군단에 편입된다. 시간 속의 동반자가 영원 속의 동료가 된다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s7-more"><p>조절자의 영 광채가 사라지는 순간 수행 천사는 지휘 천사들에게 차례로 보고하고, 정식으로 등록된 뒤 첫째 맨션 세계로 가서 옛 피보호자가 의식을 되찾기를 기다린다. 개인 천사가 배정된 후에도 혼이 생존하지 못하면 수호 세라핌은 지역 우주 본부에서 기록을 증언하고 천사장 재판소에서 책임을 면제받은 뒤 새 임무를 받는다. 시대가 끝나고 낮은 원에 있던 이들이 모일 때 그들을 부활 전당에서 다시 모으는 것은 집단 수호자들이다. 생존하지 못한 인격들의 경우에는 섭리 시대 점호에 세라핌만 응답하고 조절자는 응답하지 않으며, 이것이 창조체 존재의 소멸에 대한 공식 인정이다. 루시퍼 반란에 가담한 사타니아의 수호자들은 많은 이가 회개했음에도 최종 판결 때까지 예루셈에 억류되어 있다. 맨션 세계의 첫 깨어남은 상승 생애의 한 획을 긋는 사건으로, 상승자는 천사 동반자들을 처음 보고 조절자의 현존을 진정으로 인식한다. 인류는 천사의 더 단순한 유형보다 조금 낮게 창조되었으므로, 모론시아 생애의 첫 배정은 세라핌의 조수가 되는 것이다. 모든 필사자는 맨션 세계를 떠나기 전에 영구적인 세라핌 동료를 얻으며, 이 수호자들은 조절자와의 영원한 연합을 증언한다. 그들은 예루셈과 에덴시아, 멜기세덱들의 세계와 샐빙턴, 초우주의 구역들과 유버사를 지나 세코나핌이 상승자를 감쌀 때까지 함께한다. 그 뒤 일부는 하보나를 함께 통과하고, 일부는 세라핑톤의 원들을 달성해 파라다이스 해안에서 옛 동료를 맞이한다. 운명의 수호자 쌍은 세라핑톤에서 영적 양자 통일을 이루어 비조절자 단편과 융합할 새로운 능력을 얻는다.</p></div>
+  <div class="panel" id="s7-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>필사자가 죽은 뒤 조절자와 수호 세라핌은 각각 무엇을 맡습니까?</span></button><div class="answer">떠나는 조절자는 지속되는 실존의 정체성과 인격의 실제성을 대표하고, 수호 세라핌은 기록과 정체성 명세와 혼의 모론시아 실체, 곧 미래 존재와 관련된 모든 가치를 보존하는 관리 수탁자가 됩니다. 이 둘이 새 모론시아 형태와 함께 부활 전당에서 협력할 때 인격의 재조립이 일어납니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>수호 세라핌은 상승자와 어디까지 동행합니까?</span></button><div class="answer">맨션 세계에서 공개된 동반자가 된 뒤 예루셈과 에덴시아, 멜기세덱들의 세계와 샐빙턴을 지나 초우주의 소구역과 대구역을 거쳐 유버사의 영접 세계들까지 함께하며, 상승자가 하보나로의 비행을 위해 세코나핌에 감싸일 때까지 떠나지 않습니다. 그 뒤 일부는 하보나를 함께 통과합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>운명의 수호자 임무가 세라핌에게 가장 높이 평가되는 이유는 무엇입니까?</span></button><div class="answer">세라핌에게 파라다이스 신들에 도달하는 가장 확실한 길은 진화적 기원의 한 혼을 파라다이스의 문까지 성공적으로 인도하는 것이기 때문입니다. 또 오직 운명의 수호자들만이 필사 최종자 군단에 편입되며, 그 쌍은 세라핑톤에서 영적 양자 통일을 이루어 파라다이스 아버지의 완전해진 아들이 됩니다.</div></div></div>
+  <div class="panel" id="s7-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">113:6.1</div><div class="qtext">필사자가 죽으면, 그의 기록, 정체성 명세, 그리고 필사 마음과 신성한 조절자의 사역으로 공동으로 진화된 인간 혼의 모론시아 실체가 운명의 수호자에 의해 충실히 보존된다. 단, 떠나는 조절자가 대표하는 지속되는 실존의 정체성과 인격의 실제성을 제외하고, 그 사람의 미래 존재와 관련된 모든 가치, 곧 너희를, 진정한 너희를 구성하는 모든 것이 온전히 수호자에게 맡겨진다.</div></div><div class="quote"><div class="ref">113:6.2</div><div class="qtext">그리고 이 최고 조직 단위의 지휘관에게서 허가를 받으면, 그러한 운명의 수호자는 첫째 맨션 세계로 나아가, 육신에 있던 자기의 옛 피보호자가 의식을 되찾기를 그곳에서 기다린다.</div></div><div class="quote"><div class="ref">113:6.5</div><div class="qtext">수호 세라핌은 잠자는 혼의 생존 가치를 보관하는 관리 수탁자이며, 부재 중인 조절자는 그러한 불멸 존재의 정체성이다. 이 둘이 새롭게 만들어진 모론시아 형태와 함께 맨션 세계의 부활 전당에서 협력할 때, 필사 상승자의 인격을 구성하는 요소들의 재조립이 일어난다.</div></div><div class="quote"><div class="ref">113:6.6</div><div class="qtext">조절자는 너희를 식별할 것이다. 수호 세라핌은 너희를 재인격화하고, 그런 다음 너희를 너희 지상 시절의 신실한 관찰자에게 다시 소개할 것이다.</div></div><div class="quote"><div class="ref">113:6.8</div><div class="qtext">정의의 기법은 개인 또는 집단 수호자들이 생존하지 못한 인격들을 대신하여 섭리 시대 점호에 응답하도록 요구한다. 그런 비생존자들의 조절자는 돌아오지 않으며, 점호 때 세라핌은 응답하지만 조절자는 응답하지 않는다. 이것이 바로 “불의한 자들의 부활”이며, 실제로는 창조체 존재의 소멸에 대한 공식 인정을 뜻한다.</div></div><div class="quote"><div class="ref">113:7.1</div><div class="qtext">상승하는 필사자의 생애에서, 맨션 세계의 해안에서 맞이하는 이 첫 깨어남은 참으로 한 획을 긋는 사건이다. 그곳에서 너희는 지상에서 오랫동안 사랑하고 늘 곁에 있던 천사 동반자들을 실제로 처음 보게 되며, 또한 지상 생애 내내 너희 마음에 내주했던 신성한 조절자의 정체성과 현존을 진정으로 인식하게 된다. 이런 체험은 영광스러운 각성이며, 진정한 부활이다.</div></div><div class="quote"><div class="ref">113:7.2</div><div class="qtext">모론시아 구체들에서 수행 세라핌(둘이다)은 너희의 공개된 동반자이다. 그들은 과도기 세계들의 생애를 함께하며, 너희의 모론시아 및 영적 지위 획득을 위해 가능한 모든 방식으로 돕는다.</div></div><div class="quote"><div class="ref">113:7.3</div><div class="qtext">인류는 천사 계층 중 더 단순한 유형보다 조금 낮은 수준으로 창조되었다. 그러므로 너희가 육체의 속박에서 해방되어 인격 의식에 도달할 때, 모론시아 생애의 첫 배정은 그때 기다리고 있는 당면한 일에서 세라핌의 조수가 되는 것이다.</div></div><div class="quote"><div class="ref">113:7.4</div><div class="qtext">모든 필사자는 맨션 세계를 떠나기 전에 영구적인 세라핌 동료, 곧 수호자를 얻는다. 너희가 모론시아 구체들을 따라 상승할 때, 마침내 너희가 생각 조절자와 영원히 연합한다는 법령을 증언하고 인증하는 것은 바로 이 세라핌 수호자들이다.</div></div><div class="quote"><div class="ref">113:7.6</div><div class="qtext">인간 기원의 세계에서 맺은 친밀한 관계와 애정 어린 유대는 결코 잊히지 않으며, 완전히 끊어지지도 않는다. 영원의 시대들 속에서도 인간과 천사는 시간의 생애에서 그랬던 것처럼 신성한 봉사에서 협동할 것이다.</div></div><div class="quote"><div class="ref">113:7.7</div><div class="qtext">세라핌에게 파라다이스 신들에 도달하는 가장 확실한 길은 진화적 기원의 한 혼을 파라다이스의 문까지 성공적으로 인도하는 것이다. 그러므로 운명의 수호자라는 배정은 세라핌에게 가장 높이 평가되는 임무이다.</div></div><div class="quote"><div class="ref">113:7.8</div><div class="qtext">오직 운명의 수호자들만이 1차 곧 필사 최종자 군단에 편입되며, 그러한 쌍들은 정체성 하나됨의 최상의 모험에 참여해 왔다. 이 두 존재는 최종자 군단에 들어가기 전에 세라핑톤에서 영적 양자 통일을 이룬다. 이 체험에서, 모든 우주 기능에서 그토록 서로 보완적인 두 천사 본성은 궁극적 영 둘-이-하나됨을 이루며, 이는 파라다이스 아버지의 비(非)조절자 단편을 받아들이고 그와 융합할 새로운 능력으로 반향한다. 그리하여 시간 속 너희의 사랑하는 세라핌 동료들 중 일부는 영원 속에서 너희의 최종자 동료가 되며, 최상위의 자녀요 파라다이스 아버지의 완전해진 아들이 된다.</div></div></div></div>
+</section></div></main>
+
+<footer>한국 유란시아서 독자 모임 · 인용문은 유란시아서 한글 본문 그대로이며 절 번호를 함께 표기했습니다.</footer>
+
+<div class="printbar"><button type="button" id="printBtn">PDF로 출력하기</button></div>
+
+<script>
+(function(){
+  function closestEl(el, sel){
+    while(el && el.nodeType === 1){
+      if(el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var tab = closestEl(e.target, "button.tab");
+    if(tab){
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var open = panel.className.indexOf("open") === -1;
+      panel.className = open ? panel.className + " open" : panel.className.replace(/\s*open/, "");
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      var chev = tab.getElementsByClassName("chev")[0];
+      if(chev) chev.innerHTML = open ? "\u25B4" : "\u25BE";
+      return;
+    }
+    var qbtn = closestEl(e.target, ".qa-toggle");
+    if(qbtn){
+      var ans = qbtn.nextElementSibling;
+      var o = ans.className.indexOf("open") === -1;
+      ans.className = o ? ans.className + " open" : ans.className.replace(/\s*open/, "");
+      qbtn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+  });
+  var pb = document.getElementById("printBtn");
+  if(pb) pb.addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

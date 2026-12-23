@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제31강 삼위일체 개념의 성장과 삼자일체, 삼극 일체의 관계 · 유란시아서 핵심 52주 스터디</title>
+<style>
+:root{
+  --ink:#1B1B1F; --muted:#5F6270; --line:#DCDCE4; --bg:#FBFAF7; --card:#FFFFFF;
+  --indigo:#2B3A8C; --teal:#138A8A; --coral:#C0392B; --gold:#B98314; --plum:#6A3D9A; --green:#3E8E5A; --sky:#2F7FC1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+
+/* ── 머리 ── */
+header.hero{background:var(--indigo);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+  border:3px solid rgba(212,160,23,.55)}
+header.hero::before{content:"";position:absolute;right:20px;top:120px;width:96px;height:96px;border-radius:50%;background:rgba(212,160,23,.35)}
+.eyebrow{letter-spacing:.22em;font-size:12.5px;color:#C9D3F5;font-weight:700;margin:0 0 10px}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.papers{color:#A9BBF0;font-size:15px;margin:0 0 26px}
+.lead{background:rgba(255,255,255,.10);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:1.9;max-width:760px}
+
+/* ── 목차 ── */
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0}
+nav.toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus{border-color:var(--indigo);color:var(--indigo)}
+
+/* ── 절 ── */
+main{padding:34px 0 60px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 22px;
+  border-top:5px solid var(--c)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;font-size:15px;margin-right:12px;flex:none}
+.head{display:flex;align-items:flex-start}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:26px;margin:0;line-height:1.35;color:var(--c);font-weight:800}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.summary{margin:16px 0 18px;font-size:15.8px;line-height:1.95}
+
+/* ── 단추 ── */
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+button.tab{font:inherit;font-size:14px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);
+  border-radius:9px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button.tab:hover{background:var(--c);color:#fff}
+button.tab[aria-expanded="true"]{background:var(--c);color:#fff}
+button.tab .chev{font-size:11px;opacity:.8}
+.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:16px}
+.panel.open{display:block}
+
+.more p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+
+/* 질문 */
+.qa{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;background:#FCFCFE}
+.qa > .qa-toggle{width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;color:var(--ink);
+  background:none;border:0;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qa > .qa-toggle .qmark{color:var(--c);font-weight:800;flex:none}
+.qa .answer{display:none;padding:0 16px 15px 42px;font-size:15px;color:#33343C;line-height:1.9;border-top:1px solid #EFEFF4}
+.qa .answer.open{display:block;padding-top:13px}
+.qa .answer::before{content:"모범답안 ";font-weight:700;color:var(--c);font-size:13px;letter-spacing:.03em}
+
+/* 인용 */
+.quotes{counter-reset:q}
+.quote{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEEEF3;align-items:flex-start}
+.quote:last-child{border-bottom:0}
+.ref{flex:0 0 74px;width:74px;font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;padding-top:2px}
+.qtext{flex:1 1 auto}
+.qtext{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:15.3px;line-height:1.9}
+.qcount{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* 인쇄 단추 */
+.printbar{position:fixed;right:20px;bottom:20px;z-index:30}
+.printbar button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,140,.32)}
+.printbar button:hover{background:#222E70}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 40px}
+
+@media (max-width:560px){
+  .quote{display:block}
+  .ref{width:auto}
+  section.part{padding:20px 16px}
+  h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.printbar,.btns{display:none!important}
+  header.hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:3px solid var(--indigo)}
+  header.hero::after,header.hero::before{display:none}
+  .eyebrow{color:var(--indigo)}
+  .papers{color:#555}
+  .lead{background:#F4F5FA;color:#000;border-left:4px solid var(--gold)}
+  .panel{display:block!important;border-top:1px solid #ddd}
+  .qa .answer{display:block!important}
+  section.part{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .quote{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">유란시아서 핵심 52주 스터디 · 제31강</p>
+    <h1>삼위일체 개념의 성장과 삼자일체, 삼극 일체의 관계</h1>
+    <p class="papers">유란시아서 104편 삼위일체 개념의 성장</p>
+    <div class="lead">유란시아서 104편 삼위일체 개념의 성장은 네바돈의 한 멜기세덱이 발표한 것으로, 진화 종교의 삼원 신앙과 계시된 종교의 삼위일체 개념을 구별하는 데서 시작한다. 손가락의 세 마디나 세 다리의 걸상 같은 자연스러운 연관성에서 나온 삼원 신들은 여러 민족에게 있었지만 참된 삼위일체가 아니었다. 유란시아에는 칼리가스티아 영주의 참모진, 아담과 이브, 마키벤타 멜기세덱을 통해 삼위일체가 세 차례 계시되었고, 그 가르침은 힌두교와 불교에 자리 잡았으며, 히브리인과 이슬람교도의 유일신 신앙과는 긴장을 이루었다. 그리스도교의 삼위일체 개념은 사실에서는 오류가 있었지만 영적 관계에서는 참되었다고 본문은 평가한다. 이어서 본문은 인격이 관계를 요구한다는 데서 삼위일체의 필요성을 설명하고, 삼위일체를 세 신의 단순한 합이 아닌 초합적 실체로 제시한다. 후반부는 일곱 절대자 사이의 기능적 연합인 일곱 삼자일체와, 아버지가 구성원이 아닌 삼극일체를 다루며 나눌 수 없는 신인 삼위일체와 이들을 분명히 구별한다. 이 페이지는 일곱 마디로 그 흐름을 따라간다.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례"><div class="wrap"><ol><li><a href="#s1">1. 진화 종교의 삼원 신앙</a></li><li><a href="#s2">2. 세 차례의 계시와 동방 종교</a></li><li><a href="#s3">3. 유일신 신앙과 그리스도교의 삼위일체</a></li><li><a href="#s4">4. 삼위일체의 통일성과 신의 다원성</a></li><li><a href="#s5">5. 삼위일체와 삼자일체의 구별</a></li><li><a href="#s6">6. 일곱 삼자일체</a></li><li><a href="#s7">7. 무한성의 균형과 삼극일체</a></li></ol></div></nav>
+
+<main><div class="wrap"><section class="part" id="s1" style="--c:var(--indigo)">
+  <div class="head"><span class="num">1</span>
+    <div><h2>진화 종교의 삼원 신앙</h2><p class="sub">계시 이전에 이미 종교 속에 있던 셋의 관념</p></div></div>
+  <p class="summary">104편은 계시된 종교의 삼위일체 개념을 진화 종교의 삼원 신앙과 혼동해서는 안 된다는 기준으로 시작한다. 삼원 개념은 손가락의 세 마디, 걸상을 안정시키는 세 다리, 천막을 지탱하는 세 지지점, 그리고 셋 이상을 셀 수 없던 원시인의 한계 같은 자연스러운 연관성에서 나왔다. 인간은 어제·오늘·내일처럼 삼원으로 사고하는 경향이 있었고, 그 결과 삼원 신들이 여러 민족에게 나타났다. 그러나 본문은 이들이 여전히 참된 삼위일체가 아니었다고 구별한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s1-more"><p>104편의 서론은 짧지만 이 편 전체의 방법을 정해 준다. 같은 '셋'이라는 형식이 나타난다고 해서 같은 내용이라고 볼 수 없다는 것이다. 본문은 삼원 개념이 여러 암시적인 연관성에서 비롯되었다고 설명한다. 손가락에는 세 마디가 있고, 세 다리는 걸상을 안정시킬 수 있는 최소한의 수였으며, 세 개의 지지점이 천막을 지탱할 수 있었다. 또한 원시인은 오랫동안 셋 이상을 셀 수 없었다. 이러한 생활 체험은 사고방식 자체에도 영향을 주었다. 과거와 현재, 낮과 밤, 남성과 여성 같은 몇몇 자연스러운 쌍을 제외하면 인간은 일반적으로 삼원으로 사고하는 경향이 있었다. 어제·오늘·내일, 해돋이·정오·해넘이, 아버지·어머니·자녀가 그 예이며, 승리자에게는 세 번의 환호가 주어지고 죽은 자는 사흘째 되는 날 묻혔다. 본문은 이러한 자연스러운 연관성의 결과로 삼원 개념이 파라다이스 삼위일체가 계시되기 훨씬 이전에 종교 속에 나타났다고 기술한다. 페르시아인, 힌두인, 그리스인, 이집트인, 바빌로니아인, 로마인, 스칸디나비아인 모두 삼원 신들을 가졌으나, 이들은 참된 삼위일체가 아니었고 모두 자연적 기원을 가지고 있었다. 문제는 때때로 진화적 삼원 개념이 계시된 삼위일체 개념과 뒤섞여, 둘을 구별하는 것이 종종 불가능해진다는 점이다. 그래서 이 편을 읽는 첫 과제는 형식의 유사성 뒤에 있는 기원의 차이, 곧 자연적 연관성과 계시를 구별하는 일이다.</p></div>
+  <div class="panel" id="s1-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>본문은 삼원 개념이 어디에서 비롯되었다고 설명합니까?</span></button><div class="answer">삼원 개념은 여러 암시적인 연관성에서 비롯되었는데, 주로 손가락에 세 마디가 있고, 세 다리가 걸상을 안정시키는 최소한의 수이며, 세 개의 지지점이 천막을 지탱할 수 있었기 때문입니다. 또 원시인은 오랫동안 셋 이상을 셀 수 없었습니다. 이런 생활 체험에서 사람은 어제·오늘·내일처럼 삼원으로 사고하는 경향을 갖게 되었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>여러 민족이 가졌던 삼원 신들은 왜 참된 삼위일체가 아닙니까?</span></button><div class="answer">그 신들은 모두 자연적 기원을 가지고 있었기 때문입니다. 본문은 삼원 개념이 인간 체험에서 비롯된 자연스러운 연관성의 결과로, 파라다이스 삼위일체의 신들이 인류에게 계시되기 훨씬 이전에 종교 속에 나타났다고 설명합니다. 형식은 셋이지만 그 내용은 계시에서 온 것이 아니었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>삼원 개념과 삼위일체 개념을 구별하는 일은 왜 어렵습니까?</span></button><div class="answer">진화적 삼원 개념이 때때로 계시된 삼위일체 개념과 뒤섞였기 때문입니다. 본문은 이런 경우 양자를 구별하는 것이 종종 불가능해진다고 말합니다. 특히 멜기세덱 이후 시대에는 두 개념이 서로 뒤섞이고 융합되어, 한 종교 안에 자연적 기원의 요소와 계시된 요소가 함께 들어 있는 경우가 많았습니다.</div></div></div>
+  <div class="panel" id="s1-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">104:0.1</div><div class="qtext">계시된 종교의 삼위일체 개념은 진화 종교의 삼원 신앙과 혼동해서는 안 된다.</div></div><div class="quote"><div class="ref">104:0.1</div><div class="qtext">삼원 개념은 여러 암시적인 연관성에서 비롯되었지만, 주로 손가락에 세 마디가 있기 때문이고, 세 다리가 걸상을 안정시킬 수 있는 최소한의 수였기 때문이며, 세 개의 지지점이 천막을 지탱할 수 있었기 때문이다.</div></div><div class="quote"><div class="ref">104:0.1</div><div class="qtext">또한 원시인은 오랫동안 셋 이상을 셀 수 없었다.</div></div><div class="quote"><div class="ref">104:0.2</div><div class="qtext">과거와 현재, 낮과 밤, 뜨거움과 차가움, 남성과 여성 같은 몇몇 자연스러운 쌍을 제외하면, 인간은 일반적으로 삼원으로 사고하는 경향이 있다.</div></div><div class="quote"><div class="ref">104:0.2</div><div class="qtext">어제·오늘·내일, 해돋이·정오·해넘이, 아버지·어머니·자녀가 그 예이다.</div></div><div class="quote"><div class="ref">104:0.2</div><div class="qtext">승리자에게는 세 번의 환호가 주어지고, 죽은 자는 사흘째 되는 날 묻히며, 귀신은 세 번의 물 씻김으로 달래진다.</div></div><div class="quote"><div class="ref">104:0.3</div><div class="qtext">이러한 인간 체험에서 비롯된 자연스러운 연관성의 결과로, 삼원 개념이 종교 속에 나타났으며, 이는 파라다이스 삼위일체의 신들이나 그들의 대표들이 인류에게 계시되기 훨씬 이전의 일이었다.</div></div><div class="quote"><div class="ref">104:0.3</div><div class="qtext">그 후 페르시아인, 힌두인, 그리스인, 이집트인, 바빌로니아인, 로마인, 스칸디나비아인 모두 삼원 신들을 가졌으나, 이들은 여전히 참된 삼위일체가 아니었다.</div></div><div class="quote"><div class="ref">104:0.3</div><div class="qtext">모든 삼원 신들은 자연적 기원을 가지고 있으며, 유란시아의 대부분의 지성적 민족들 가운데 어느 시점에서든 나타났다.</div></div><div class="quote"><div class="ref">104:0.3</div><div class="qtext">때로는 진화적 삼원 개념이 계시된 삼위일체 개념과 뒤섞여, 이런 경우에는 양자를 구별하는 것이 종종 불가능해진다.</div></div><div class="quote"><div class="ref">104:1.4</div><div class="qtext">후일의 안드족 시대와 멜기세덱 이후 시대에는 두 개념이 어느 정도 서로 뒤섞이고 융합되어, 삼원 개념과 삼위일체 개념을 구별하기가 종종 어렵다.</div></div></div></div>
+</section>
+<section class="part" id="s2" style="--c:var(--teal)">
+  <div class="head"><span class="num">2</span>
+    <div><h2>세 차례의 계시와 동방 종교</h2><p class="sub">칼리가스티아의 참모진, 아담과 이브, 멜기세덱, 그리고 힌두교와 불교</p></div></div>
+  <p class="summary">유란시아에는 삼위일체가 세 차례 계시되었다. 첫째는 약 50만 년 전 칼리가스티아 영주의 참모진이 전했으나 행성 반란 뒤에 사라졌다. 둘째는 아담과 이브가 동산에서 전한 것으로, 셋족을 통해 인도에서 아그니로 이어졌다. 셋째는 마키벤타 멜기세덱이 세 개의 동심원으로 상징한 가르침이었지만, 제자들 대부분은 그것을 제대로 이해하지 못했다. 이 가르침은 살렘 선교사들을 통해 퍼져 힌두교와 불교의 삼위일체적 교리로 자리 잡았다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s2-more"><p>본문이 기술하는 세 차례의 계시는 이 개념이 얼마나 보존되기 어려웠는지를 보여 준다. 최초로 파라다이스 삼위일체를 이해하도록 이끈 계시는 약 50만 년 전 칼리가스티아 영주의 참모진이 전했지만, 행성 반란에 뒤이은 불안정한 시기에 세상에서 사라졌다. 둘째 제시는 아담과 이브가 첫째와 둘째 동산에서 행한 것으로, 약 3만 5천 년 후 멜기세덱 시대에도 완전히 사라지지 않았다. 셋족의 삼위일체 개념이 메소포타미아와 이집트, 그리고 특히 인도에서 존속하여 세 머리를 가진 불의 신 아그니로 이어졌기 때문이다. 셋째 제시는 마키벤타 멜기세덱이 한 것으로, 살렘의 현자가 가슴판에 단 세 개의 동심원이 그 상징이었다. 그러나 그는 팔레스타인 베두인들에게 우주 아버지, 영원 아들, 무한 영을 가르치는 데 큰 어려움을 겪었다. 제자들 대부분은 삼위일체를 놀라시아덱의 세 지고자로 생각했고, 일부는 체계 주권자, 별자리 아버지, 지역 우주의 창조자 신으로 이해했으며, 극소수만이 파라다이스 연합을 어렴풋이 이해했다. 이 가르침은 살렘 선교사들을 통해 유라시아와 북아프리카 전역에 서서히 퍼졌다. 힌두교에서는 존재, 지성, 기쁨의 형태로 뿌리내렸고, 나중의 개념은 브라흐마, 시바, 비슈누였다. 불교는 고타마 싯달타가 전한 교사, 법, 형제단의 교리와, 북방파의 최상의 주, 성령, 육신화한 구원자의 교리를 발달시켰다. 본문은 이 개념들을 유일신 하나님의 삼중 현시라는 참된 삼위일체론적 가정으로 평가하며, 진정한 삼위일체는 세 독립된 신들의 단순한 집합이 아니라고 덧붙인다.</p></div>
+  <div class="panel" id="s2-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>유란시아에 주어진 세 차례의 삼위일체 계시는 각각 누구를 통해 이루어졌습니까?</span></button><div class="answer">첫째는 약 50만 년 전 칼리가스티아 영주의 참모진을 통해, 둘째는 첫째와 둘째 동산의 아담과 이브를 통해, 셋째는 마키벤타 멜기세덱을 통해 이루어졌습니다. 첫째 계시는 행성 반란 뒤의 불안정한 시기에 사라졌고, 둘째 계시는 셋족을 통해 인도의 아그니 개념으로 이어졌으며, 셋째 계시는 세 개의 동심원으로 상징되었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>멜기세덱의 제자들은 삼위일체를 어떻게 이해했습니까?</span></button><div class="answer">대부분은 삼위일체가 놀라시아덱의 세 지고자로 이루어졌다고 생각했고, 일부는 체계 주권자, 별자리 아버지, 지역 우주의 창조자 신으로 이해했습니다. 아버지, 아들, 영의 파라다이스 연합을 어렴풋이라도 이해한 사람은 극소수였습니다. 멜기세덱 자신도 베두인들에게 이 개념을 가르치는 데 큰 어려움을 겪었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 힌두교와 불교의 삼위일체적 개념을 어떻게 평가합니까?</span></button><div class="answer">본문은 이 개념들이 유일신 하나님의 삼중 현시라는 참된 삼위일체론적 가정이었다고 평가합니다. 힌두교의 존재, 지성, 기쁨과 불교의 두 교리는 세 독립된 신들을 모아 놓은 것이 아니라 한 하나님의 세 현시를 말하려 했다는 점에서, 진화적 삼원 신들과 구별됩니다.</div></div></div>
+  <div class="panel" id="s2-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">104:1.1</div><div class="qtext">최초로 파라다이스 삼위일체를 이해하도록 이끈 유란시아 계시는 약 오십만 년 전에 칼리가스티아 영주의 참모진에 의해 이루어졌다. 이 가장 이른 삼위일체 개념은 행성 반란에 뒤이은 불안정한 시기에 세상에서 사라졌다.</div></div><div class="quote"><div class="ref">104:1.2</div><div class="qtext">둘째 삼위일체의 제시는 아담과 이브가 첫째와 둘째 동산에서 행한 것이다. 이 가르침은 약 삼만오천 년 후 마키벤타 멜기세덱 시대에도 완전히 사라지지 않았는데, 이는 셋족의 삼위일체 개념이 메소포타미아와 이집트에서, 그러나 특히 인도에서 존속하여 그곳에서 베다의 세 머리를 가진 불의 신 아그니로 오랫동안 이어졌기 때문이다.</div></div><div class="quote"><div class="ref">104:1.3</div><div class="qtext">셋째 삼위일체의 제시는 마키벤타 멜기세덱에 의해 이루어졌으며, 이 교리는 살렘의 현자가 가슴판에 달고 있던 세 개의 동심원으로 상징되었다.</div></div><div class="quote"><div class="ref">104:1.3</div><div class="qtext">그러나 마키벤타는 팔레스타인 베두인들에게 우주 아버지, 영원 아들, 무한 영에 대해 가르치는 데 큰 어려움을 겪었다.</div></div><div class="quote"><div class="ref">104:1.3</div><div class="qtext">그의 제자들 대부분은 삼위일체가 놀라시아덱의 세 지고자로 이루어졌다고 생각했고, 일부는 삼위일체를 체계 주권자, 별자리 아버지, 그리고 지역 우주의 창조자 신으로 이해했으며, 극소수만이 아버지, 아들, 영의 파라다이스 연합의 개념을 어렴풋이 이해했다.</div></div><div class="quote"><div class="ref">104:1.4</div><div class="qtext">살렘 선교사들의 활동을 통해 멜기세덱의 삼위일체 가르침은 유라시아와 북아프리카 전역에 걸쳐 서서히 확산되었다.</div></div><div class="quote"><div class="ref">104:1.5</div><div class="qtext">힌두교에서 삼위일체 개념은 존재, 지성, 기쁨이라는 형태로 뿌리를 내렸다. (나중의 인도 개념은 브라흐마, 시바, 비슈누였다.) 초기 삼위일체 묘사는 셋족 사제들에 의해 인도로 전해졌고, 후일의 삼위일체 사상은 살렘 선교사들이 들여왔고 인도의 토착 지성에 의해 진화 삼원 개념과 결합되면서 발달되었다.</div></div><div class="quote"><div class="ref">104:1.6</div><div class="qtext">불교 신앙은 삼위일체적 성격을 가진 두 가지 교리를 발달시켰다.</div></div><div class="quote"><div class="ref">104:1.6</div><div class="qtext">초기 교리는 고타마 싯달타가 전한 교사, 법, 형제단이었고, 후일 불교의 북방파에서 발달한 교리는 최상의 주, 성령, 육신화한 구원자를 포함했다.</div></div><div class="quote"><div class="ref">104:1.7</div><div class="qtext">그리고 이 힌두교인과 불교인의 개념들은 참된 삼위일체론적 가정이었으니, 곧 유일신 하나님의 삼중 현시라는 개념이었다.</div></div><div class="quote"><div class="ref">104:1.7</div><div class="qtext">진정한 삼위일체 개념은 세 개의 독립된 신들의 단순한 집합이 아니다.</div></div></div></div>
+</section>
+<section class="part" id="s3" style="--c:var(--plum)">
+  <div class="head"><span class="num">3</span>
+    <div><h2>유일신 신앙과 그리스도교의 삼위일체</h2><p class="sub">히브리인과 이슬람교도의 어려움, 그리고 사실과 영적 관계의 구별</p></div></div>
+  <p class="summary">히브리인들은 켄 사람들의 전통으로 삼위일체를 알았지만, 야훼를 향한 유일신 신앙의 열정 때문에 예수 시대에는 엘로힘 교리가 사실상 근절되었다. 이슬람교 신자들도 이 개념을 이해하지 못했다. 예수는 사도들에게 삼위일체의 진리를 가르쳤으나 그들은 그것을 비유로 여겼다. 안디옥의 최초 삼위일체와 1세기 말의 개념을 거쳐 형성된 그리스도교의 삼위일체에 대해, 본문은 사실에서는 오류가 있었지만 영적 관계에서는 사실상 참되었다고 평가한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s3-more"><p>본문은 유일신 신앙과 삼위일체 개념 사이의 긴장을 하나의 일반 원리로 설명한다. 다신교에 직면했을 때 출현하는 유일신 신앙이 삼위일체 신앙을 용인하기란 언제나 어렵다는 것이다. 히브리인들은 멜기세덱 시대의 켄 사람들의 전통을 통해 삼위일체에 대해 알고 있었지만, 한 하나님 야훼를 향한 열정이 그러한 가르침을 가려 버려서 예수 시대에 이르러 엘로힘 교리는 유대교 신학에서 사실상 근절되었다. 이슬람교 신자들 역시 이 개념을 이해하지 못했다. 위대한 유일신 신앙인들은 세 신을 숭배하는 다신교와, 신성과 인격의 삼자일체 현시로 존재하는 한 신을 예배하는 것을 구별하기 어려워했다. 본문은 삼위일체 개념이 교리적 탄력성과 결합된 확고한 유일신 신앙 전통을 가진 종교들에 가장 잘 뿌리를 내린다고 말한다. 예수는 사도들에게 파라다이스 삼위일체의 개인들에 관한 진리를 가르쳤지만, 히브리 유일신 신앙에서 자란 사도들은 그것을 비유적이고 상징적인 말로 여겼고, 초기 그리스도교인들은 이 편견을 물려받았다. 최초의 그리스도교 삼위일체는 안디옥에서 선포된 하나님, 그의 말씀, 그의 지혜였다. 바울은 파라다이스 삼위일체를 알았지만 좀처럼 설교하지 않았고, 창조자 아들인 예수를 영원 아들과 혼동했다. 1세기 말 무렵 인정받기 시작한 개념은 우주 아버지, 네바돈의 창조자 아들, 지역 우주의 어머니 영으로 이루어졌다. 본문은 이 개념이 사실에서는 오류가 있었으나 영적 관계에서는 사실상 참되었다고 평가한다. 난처함은 철학적 함의와 우주론적 결과에서만 생겼는데, 미가엘 창조자들은 영원 아들의 신성을 완전히 구현하지만 절대 인격은 아니기 때문이다.</p></div>
+  <div class="panel" id="s3-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>히브리인들은 삼위일체를 알고 있었는데도 왜 그 가르침을 잃었습니까?</span></button><div class="answer">그들은 켄 사람들의 전통을 통해 삼위일체를 알고 있었지만, 한 하나님 야훼를 향한 유일신 신앙의 열정이 그러한 모든 가르침을 가려 버렸습니다. 그래서 예수 시대에 이르러 엘로힘 교리는 유대교 신학에서 사실상 근절되었습니다. 히브리인의 사고방식은 삼위일체를 한 분 주에 대한 유일신 신앙과 화해시키기 어려웠습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>삼위일체 개념이 가장 잘 뿌리내리는 종교는 어떤 조건을 갖추고 있습니까?</span></button><div class="answer">본문은 교리적 탄력성과 결합된 확고한 유일신 신앙 전통을 가진 종교들이라고 말합니다. 유일신 신앙만 확고하고 탄력성이 없으면, 세 신을 숭배하는 다신교와 삼자일체 현시로 존재하는 한 신을 예배하는 것을 구별하지 못해 삼위일체를 다신교로 오해하게 됩니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 그리스도교의 삼위일체 개념을 어떤 기준으로 평가합니까?</span></button><div class="answer">본문은 사실의 측면과 영적 관계의 측면을 나누어 평가합니다. 이 개념은 지역 우주의 창조자 아들을 신의 둘째 개인과 동일시한 점에서 사실에 오류가 있었지만, 영적 관계에 관해서는 사실상 참되었습니다. 미가엘 창조자들은 영원 아들의 신성을 완전히 구현하지만 절대 인격은 아니므로, 영에 있어서는 참되지만 실제성에 있어서는 사실이 아니라는 것입니다.</div></div></div>
+  <div class="panel" id="s3-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">104:1.8</div><div class="qtext">히브리인들은 멜기세덱 시대의 켄 사람들의 전통을 통해 삼위일체에 대해 알고 있었지만, 한 하나님 야훼를 향한 그들의 유일신 신앙의 열정이 그러한 모든 가르침을 가려버려서, 예수의 시대에 이르러 엘로힘 교리가 유대교 신학에서 사실상 근절되었다.</div></div><div class="quote"><div class="ref">104:1.8</div><div class="qtext">히브리인의 사고방식은 삼위일체 개념을 한 분 주, 이스라엘의 하나님에 대한 유일신 신앙과 화해시키기 어려웠다.</div></div><div class="quote"><div class="ref">104:1.9</div><div class="qtext">이슬람교 신자들 역시 삼위일체 개념을 이해하지 못했다.</div></div><div class="quote"><div class="ref">104:1.9</div><div class="qtext">다신교에 직면했을 때, 출현하는 유일신 신앙이 삼위일체 신앙을 용인하기란 언제나 어렵다.</div></div><div class="quote"><div class="ref">104:1.9</div><div class="qtext">삼위일체 개념은 교리적 탄력성과 결합된 확고한 유일신 신앙 전통을 가진 종교들에 가장 잘 뿌리를 내린다.</div></div><div class="quote"><div class="ref">104:1.9</div><div class="qtext">위대한 유일신 신앙인들인 히브리인들과 이슬람교도들은 세 신을 숭배하는 다신교와, 삼위일체 신앙 곧 신성과 인격의 삼자일체 현시로 존재하는 한 신을 예배하는 것을 구별하기 어려워했다.</div></div><div class="quote"><div class="ref">104:1.10</div><div class="qtext">예수는 그의 사도들에게 파라다이스 삼위일체의 개인들에 관한 진리를 가르쳤지만, 그들은 예수가 비유적이고 상징적으로 말한다고 생각했다. 히브리 유일신 신앙에서 자라난 그들은 야훼라는 지배적인 개념과 충돌할 수 있는 어떤 믿음도 받아들이기 어려워했다. 초기 그리스도교인들은 삼위일체 개념에 대한 히브리적 편견을 물려받았다.</div></div><div class="quote"><div class="ref">104:1.11</div><div class="qtext">최초의 그리스도교 삼위일체는 안디옥에서 선포되었으며, 하나님, 그의 말씀, 그리고 그의 지혜로 이루어졌다.</div></div><div class="quote"><div class="ref">104:1.11</div><div class="qtext">바울은 아버지, 아들, 영의 파라다이스 삼위일체에 대해 알고 있었지만, 그는 그것을 좀처럼 설교하지 않았고, 새로 형성되는 교회들에 보낸 편지들 가운데 몇 편에서만 언급했다.</div></div><div class="quote"><div class="ref">104:1.12</div><div class="qtext">그리스도교의 삼위일체 개념은 그리스도 이후 1세기 말 무렵에 인정을 받기 시작했으며, 우주 아버지, 네바돈의 창조자 아들, 그리고 샐빙턴의 신성한 사역자, 곧 지역 우주의 어머니 영이며 창조자 아들의 창조적 배우자로 이루어졌다.</div></div><div class="quote"><div class="ref">104:1.13</div><div class="qtext">그러나 그리스도교의 삼위일체 개념은 사실에 있어서 오류가 있었지만, 영적 관계에 관해서는 사실상 참되었다. 이 개념은 오직 그 철학적 함의와 우주론적 결과에서만 난처함을 겪었다.</div></div><div class="quote"><div class="ref">104:1.13</div><div class="qtext">영에 있어서는 이것이 참되지만, 실제성에 있어서는 사실이 아니다. 미가엘 창조자들은 영원 아들의 신성을 완전히 구현하고 있지만, 그들은 절대 인격은 아니다.</div></div></div></div>
+</section>
+<section class="part" id="s4" style="--c:var(--gold)">
+  <div class="head"><span class="num">4</span>
+    <div><h2>삼위일체의 통일성과 신의 다원성</h2><p class="sub">관계를 요구하는 인격, 사랑과 법, 초합적 실체</p></div></div>
+  <p class="summary">유일신 신앙은 다신교의 불일치에 대한 철학적 반발로 일어났지만, 철학은 시간이 지나면 관계없는 고독한 신을 범신론적 절대자로 축소하는 경향이 있다. 삼위일체 신앙은 이런 신을 개념화할 수 없다는 체험적 반발에서 자랐다. 신 안의 인격은 다른 동등한 인격 신과의 관계를 요구하기 때문이다. 삼위일체 개념은 사랑과 법의 상호 관계를 이해하게 하며, 삼위일체는 세 신의 속성의 단순한 합이 아닌 초합적 실체로서 정의를 집단적으로 수행한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s4-more"><p>104편 이장은 삼위일체가 왜 필요한 개념인지를 철학적으로 설명한다. 유일신 신앙은 먼저 초자연적 활동을 부서화한 신단 조직을 거치고, 다음에 여럿 위에 한 신을 높이는 택일신교적 고양을 거쳐, 마지막에 최종 가치를 지닌 한 분 하나님 외의 모든 신을 배제함으로써 발달했다. 그러나 충분한 시간이 주어지면 철학은 순수 유일신 개념에서 신의 인격적 특성을 추상화하고, 관계없는 신을 범신론적 절대자의 상태로 축소하는 경향이 있다. 다른 동격의 인격 존재들과 대등하게 관계를 맺지 않는 하나님의 인격적 본성을 이해하는 것은 항상 어려웠다. 본문은 신 안의 인격이 다른 동등한 인격 신과 관계를 맺고 존재함을 요구한다고 말한다. 둘째로 본문은 삼위일체 개념이 사랑과 법의 상호 관계를 이해하게 해 준다고 설명한다. 인간은 영적 신앙을 통해 하나님의 사랑을 깨닫지만, 이 신앙이 물질 우주의 정해진 법칙에 아무런 영향을 미치지 못한다는 것을 곧 발견한다. 확장하는 우주적 지평은 보편적 법칙인 파라다이스 신의 실체와, 파라다이스에서 지역 우주들까지 확장된 삼위일체의 주권을 인정할 것을 요구한다. 셋째로 삼위일체는 인격은 아니지만 참되고 절대적인 실체이며, 세 파라다이스 신들의 결합에서 창발하는 초합적 신 실체이다. 그 기능은 독특하고 독창적이어서 아버지, 아들, 영의 속성을 분석해도 완전히 예측할 수 없다. 정의는 그 대표적인 예로, 주님은 정의가 결코 개인적 행위가 아니라 항상 집단적 기능이라고 가르쳤다. 끝으로 본문은 삼위일체에 대한 이해가 다른 삼중 관계들의 제시를 받아들일 준비가 된다고 말한다.</p></div>
+  <div class="panel" id="s4-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>본문은 순수 유일신 개념이 철학 속에서 어떤 문제를 겪는다고 말합니까?</span></button><div class="answer">충분한 시간이 주어지면 철학은 순수 유일신 개념에서 신의 인격적 특성을 추상화하는 경향이 있어, 관계없는 신의 개념을 범신론적 절대자의 상태로 축소합니다. 다른 동등한 인격과 관계를 맺지 않는 신의 인격적 본성은 이해하기 어렵기 때문에, 삼위일체 신앙은 이런 고독한 신을 개념화할 수 없다는 체험적 반발에서 자랐습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>삼위일체 개념은 사랑과 법의 관계를 이해하는 데 어떻게 도움이 됩니까?</span></button><div class="answer">인간은 영적 신앙으로 하나님의 사랑을 깨닫지만, 그 신앙이 물질 우주의 법칙을 바꾸지 못한다는 것을 발견합니다. 삼위일체 개념은 파라다이스 아버지의 사랑과 보편적 법칙인 파라다이스 신의 실체가 세 영원한 인격의 한 연합에 속한다는 것을 인정하게 하여, 사랑과 법을 서로 무관한 것이 아니라 하나의 신적 실체 안에서 이해하게 합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>삼위일체가 초합적 실체라는 말은 무엇을 뜻하며, 정의는 왜 그 예가 됩니까?</span></button><div class="answer">삼위일체의 특성과 기능이 세 파라다이스 신들의 속성의 단순한 합이 아니며, 그들의 속성을 분석해도 완전히 예측할 수 없는 독창적인 것이라는 뜻입니다. 정의는 결코 개인적 행위가 아니라 항상 집단적 기능이므로, 신들도 인격으로서는 정의를 집행하지 않고 파라다이스 삼위일체로서 집합적 전체로 이 기능을 수행합니다.</div></div></div>
+  <div class="panel" id="s4-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">104:2.1</div><div class="qtext">유일신 신앙은 다신교의 불일치에 대한 철학적 반발로 일어났다. 이는 먼저 초자연적 활동의 부서화를 통한 신단 조직을 거쳐, 다음에는 여럿 위에 한 신을 높이는 택일신교적 고양을 통해, 마지막에는 최종 가치를 지닌 한 분 하나님을 제외한 모든 신들을 배제함으로써 발달했다.</div></div><div class="quote"><div class="ref">104:2.2</div><div class="qtext">삼위일체 신앙은, 관계없는 우주적 의의를 지닌, 신인동형론이 벗겨진 고독한 신의 하나됨을 개념화하는 것이 불가능하다는 체험적 반발에서 자라났다.</div></div><div class="quote"><div class="ref">104:2.2</div><div class="qtext">충분한 시간이 주어지면, 철학은 순수 유일신 신앙 개념에서 신의 인격적 특성을 추상화하는 경향이 있어, 이 관계없는 신의 개념을 범신론적 절대자의 상태로 축소한다.</div></div><div class="quote"><div class="ref">104:2.2</div><div class="qtext">다른 동격의 인격 존재들과 대등하게 인격적 관계를 맺지 않는 하나님의 인격적 본성을 이해하는 것은 항상 어려웠다. 신 안의 인격은 그러한 신이 다른 동등한 인격 신과 관계를 맺고 존재함을 요구한다.</div></div><div class="quote"><div class="ref">104:2.3</div><div class="qtext">삼위일체 개념의 인식을 통해 인간의 마음은 시간-공간 창조 속에서 사랑과 법의 상호 관계를 어느 정도 이해할 수 있기를 바랄 수 있다.</div></div><div class="quote"><div class="ref">104:2.3</div><div class="qtext">영적 신앙을 통해 인간은 하나님의 사랑을 깨닫지만, 곧 이 영적 신앙이 물질 우주의 정해진 법칙에 아무런 영향을 미치지 못한다는 것을 발견한다.</div></div><div class="quote"><div class="ref">104:2.3</div><div class="qtext">인간이 하나님을 파라다이스 아버지로서 굳게 믿는다 해도, 확장하는 우주적 지평은 그가 보편적 법칙인 파라다이스 신의 실체를 또한 인정할 것을, 그리고 삼위일체의 주권이 파라다이스에서부터 바깥으로 확장되어 세 영원한 인격의 창조자 아들들과 창조적 딸들의 진화하는 지역 우주들까지 뒤덮고 있음을 인정할 것을 요구한다. 이 세 영원한 인격의 신 연합이 파라다이스 삼위일체의 사실이며 실체이고 영원한 불가분성이다.</div></div><div class="quote"><div class="ref">104:2.4</div><div class="qtext">그리고 이 동일한 파라다이스 삼위일체는 실제 실체이다. 그것은 인격은 아니지만 그럼에도 불구하고 참되고 절대적인 실체이다. 인격은 아니지만 그럼에도 공존하는 인격들, 곧 아버지와 아들과 영의 인격들과 양립한다.</div></div><div class="quote"><div class="ref">104:2.4</div><div class="qtext">삼위일체는 세 파라다이스 신들의 결합에서 창발하는 초합적(超合的) 신 실체이다. 삼위일체의 특성, 성격, 기능은 세 파라다이스 신들의 속성의 단순한 합이 아니다. 삼위일체의 기능은 독특하고, 독창적이며, 아버지·아들·영의 속성을 분석해도 완전히 예측할 수 없는 것이다.</div></div><div class="quote"><div class="ref">104:2.5</div><div class="qtext">예를 들어, 주님은 지상에 있을 때 그의 추종자들에게 정의는 결코 개인적 행위가 아니라 항상 집단적 기능이라고 훈계했다. 신들도 인격으로서는 정의를 집행하지 않는다. 그러나 그들은 파라다이스 삼위일체로서 집합적 전체로서 이 기능을 수행한다.</div></div><div class="quote"><div class="ref">104:2.6</div><div class="qtext">아버지, 아들, 영의 삼위일체 연합에 대한 개념적 이해는 인간의 마음이 어떤 다른 삼중 관계들의 추가 제시를 받아들일 준비를 하게 한다.</div></div><div class="quote"><div class="ref">104:2.6</div><div class="qtext">신학적 이성은 파라다이스 삼위일체 개념으로 충분히 만족할 수 있지만, 철학적·우주론적 이성은 첫째 근원이며 중심의 다른 삼자일체 연합들, 즉 무한자가 다양한 비(非)아버지 직능으로 우주적 현시 속에서 작용하는 삼자일체적 관계들을 인정할 것을 요구한다. 그것은 힘, 에너지, 동력, 인과관계, 반작용, 잠재성, 실제성, 중력, 긴장, 원형, 원리, 그리고 통일성의 하나님의 관계들이다.</div></div></div></div>
+</section>
+<section class="part" id="s5" style="--c:var(--coral)">
+  <div class="head"><span class="num">5</span>
+    <div><h2>삼위일체와 삼자일체의 구별</h2><p class="sub">나눌 수 없는 신과 기능적 연합</p></div></div>
+  <p class="summary">본문은 일관성을 위해 일곱 절대자, 곧 우주 아버지, 영원 아들, 무한 영, 파라다이스 섬, 신 절대자, 우주 절대자, 무제한 절대자 사이의 관계를 인식해야 한다고 말한다. 이성은 통일성을 요구하지만 유한한 체험은 복수의 절대자와 그 조율을 가정해야 한다. 삼자일체는 기능적 측면에서 삼위일체와 유비적일 수 있으나 본성에서 상동적이지 않다. 삼위일체는 나눌 수 없는 신이고, 삼자일체는 실체가 아닌 기능적 연합이지만 아주 실재한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-quo">유란시아서 인용 13개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s5-more"><p>104편 삼장은 파라다이스 삼위일체에 해당하는 모든 것이 삼자일체에 해당하지는 않는다는 데서 출발한다. 필사 인간은 확장되는 지평과 확대되는 개념의 시대를 통과하고 있으며, 코스모스의 통일성을 믿으면서도 존재의 다양성과 끊임없이 변화하는 우주를 함께 인식해야 한다. 본문은 무한의 영원한 충만함이 진화하는 우주들의 시간-성장과 조화되어야 하고, 전체 무한의 개념이 필사 지성이 파악할 수 있도록 세분되고 한정되어야 한다고 설명한다. 그 틀이 일곱 절대자이다. 아버지는 아들 안에서는 무제한 인격이지만 신 절대자 안에서는 잠재화된 인격이며, 파라다이스-하보나에서는 에너지로 드러나지만 무제한 절대자 안에서는 에너지가 감춰져 있다. 이렇게 아버지는 여섯 동격 절대자와 관계를 맺어 무한의 순환을 이룬다. 본문은 절대적 관계의 삼자일체가 필연적인 것처럼 보인다고 말한다. 인격은 모든 수준에서 다른 인격과의 관계를 추구하기 때문이다. 세 파라다이스 인격이 인격으로서 통합된 기능을 위해 결합하면 첫째 삼자일체를 구성하는데, 이것은 유기적 실체가 아니라 삼중의 기능적 집합 만장일치이다. 반면 파라다이스 삼위일체는 나눌 수 없고 분리할 수 없는 신이다. 세 인격은 삼위일체와 인격적 관계를 맺을 수 있지만, 그들 자신의 기능적 연합인 첫째 삼자일체와는 그런 관계를 맺지 않는다. 존재적 삼자일체는 여러 개 있지만 존재적 삼위일체는 오직 하나뿐이다. 두 개념의 유일한 비교점은 둘 다 구성원 속성의 합과는 다른 기능으로 창발한다는 것이며, 본문은 이를 기능과 구조의 관계에 비유한다. 그럼에도 삼자일체는 아주 실재하며, 아버지는 그것을 통해 무한의 주된 기능들을 인격적으로 통제한다.</p></div>
+  <div class="panel" id="s5-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>본문은 왜 삼위일체만이 아니라 일곱 절대자 사이의 관계까지 인식해야 한다고 말합니까?</span></button><div class="answer">이성은 우주 실체의 유일신적 통일성을 요구하지만, 유한한 체험은 복수의 절대자들과 그들의 우주적 관계 안에서의 조율을 가정할 것을 요구하기 때문입니다. 동격의 존재들이 없다면 절대적 관계의 다양성도, 차등자나 한정자가 작동할 여지도 없습니다. 그래서 일관된 이해를 위해서는 일곱 절대자 모두 사이의 관계를 보아야 합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>파라다이스 삼위일체와 첫째 삼자일체는 같은 세 인격으로 이루어졌는데 무엇이 다릅니까?</span></button><div class="answer">삼위일체는 세 인격의 나눌 수 없고 분리할 수 없는 신이며, 세 인격은 인격으로서 이 삼위일체와 관계를 맺습니다. 첫째 삼자일체는 세 인격이 인격으로서 통합된 기능을 위해 결합한 기능적 연합이므로, 세 인격은 그것과 인격적 관계를 맺지 않습니다. 앞의 것은 유일한 존재적 신이고, 뒤의 것은 여러 삼자일체 가운데 하나인 기능적 만장일치입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>삼자일체가 실체가 아니라면 본문은 왜 그것이 아주 실재한다고 말합니까?</span></button><div class="answer">삼자일체는 유기적이기보다 기능적인 연합체이지만, 그 안에서 전체 실체가 기능화되기 때문입니다. 본문은 우주 아버지가 삼자일체들을 통하여 무한의 주된 기능들에 대해 즉각적이고 인격적인 통제를 행사하신다고 말합니다. 실체는 아니어도 아버지가 무한을 다스리는 실재하는 방식이라는 것입니다.</div></div></div>
+  <div class="panel" id="s5-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">104:3.1</div><div class="qtext">인류는 때때로 신의 세 개인의 삼위일체를 이해하려고 붙잡아 왔지만, 일관성을 위해서는 인간 지성이 일곱 절대자들 모두 사이에 어떤 관계들이 있음을 인식해야 한다.</div></div><div class="quote"><div class="ref">104:3.1</div><div class="qtext">그러나 파라다이스 삼위일체에 해당하는 모든 것이 삼자일체에 해당하는 것은 아니다. 삼자일체는 삼위일체와는 다른 것이다. 어떤 기능적 측면에서 삼자일체가 삼위일체와 유비적일 수는 있으나, 본성에서 삼위일체와 상동적인 적은 결코 없다.</div></div><div class="quote"><div class="ref">104:3.2</div><div class="qtext">필사 인간은 유란시아에서 확장되는 지평과 확대되는 개념의 시대를 통과하고 있으며, 그의 우주 철학은 인간 사상의 지적 영역이 확장되는 속도에 맞추어 진화의 속도를 높여야 한다. 필사 인간의 우주적 의식이 확장되면, 그는 물질 과학, 지적 철학, 그리고 영적 통찰에서 발견한 모든 것의 상호 관련성을 인식한다.</div></div><div class="quote"><div class="ref">104:3.3</div><div class="qtext">어떤 방식으로든 무한의 영원한 충만함은 진화하는 우주들의 시간-성장과 그 안의 체험적 거주자들의 불완전성과 조화되어야 한다.</div></div><div class="quote"><div class="ref">104:3.4</div><div class="qtext">이성은 우주 실체의 유일신적 통일성을 요구하지만, 유한한 체험은 복수의 절대자들과 그들의 우주적 관계 안에서의 조율을 가정할 것을 요구한다. 동격의 존재들이 없다면 절대적 관계의 다양성이 나타날 가능성도 없고, 차등자, 변수, 수정자, 약화자, 한정자, 감소자가 작동할 여지도 없다.</div></div><div class="quote"><div class="ref">104:3.5</div><div class="qtext">이 편들에서 전체 실체(무한)는 일곱 절대자 안에 존재하는 것으로 제시되어 왔다.</div></div><div class="quote"><div class="ref">104:3.13</div><div class="qtext">이렇게 아버지는 여섯 동격 절대자들과 관계를 맺고 있으며, 이 일곱 절대자는 영원의 끝없는 주기들을 통하여 무한의 순환을 이루고 있다.</div></div><div class="quote"><div class="ref">104:3.14</div><div class="qtext">절대적 관계의 삼자일체는 필연적인 것처럼 보인다. 인격은 절대 수준에서뿐 아니라 다른 모든 수준에서도 다른 인격과의 관계를 추구한다.</div></div><div class="quote"><div class="ref">104:3.14</div><div class="qtext">세 파라다이스 인격의 결합은 첫째 삼자일체, 즉 아버지·아들·영의 인격 연합을 영원히 성립시킨다. 이 세 인격이 인격으로서 통합된 기능을 위해 결합할 때, 그들은 기능적 통일성의 삼자일체를 구성한다. 삼위일체, 곧 유기적 실체가 아니라, 그럼에도 불구하고 삼자일체, 곧 삼중의 기능적 집합 만장일치이다.</div></div><div class="quote"><div class="ref">104:3.15</div><div class="qtext">파라다이스 삼위일체는 삼자일체가 아니다. 그것은 기능적 만장일치가 아니다. 오히려 나눌 수 없고 분리할 수 없는 신이다. 아버지, 아들, 영은 인격으로서 파라다이스 삼위일체와 관계를 맺을 수 있다. 왜냐하면 삼위일체는 그들의 나눌 수 없는 신이기 때문이다. 그러나 아버지, 아들, 영은 첫째 삼자일체와 그러한 인격적 관계를 맺지 않는다. 그것은 세 인격으로서의 그들의 기능적 연합이기 때문이다. 그들은 오직 삼위일체, 곧 나눌 수 없는 신으로서만, 그들의 인격적 집합의 삼자일체에 대한 외부 관계를 집합적으로 유지한다.</div></div><div class="quote"><div class="ref">104:3.16</div><div class="qtext">따라서 파라다이스 삼위일체는 절대적 관계들 사이에서 독특하다. 존재적 삼자일체는 여러 개 있지만, 존재적 삼위일체는 오직 하나뿐이다. 삼자일체는 실체가 아니다. 그것은 유기적이기보다 기능적이다. 그 구성원들은 법인적이기보다 동료적이다. 삼자일체의 구성원들은 실체일 수 있으나, 삼자일체 자체는 연합체이다.</div></div><div class="quote"><div class="ref">104:3.17</div><div class="qtext">그러나 삼위일체와 삼자일체 사이에는 하나의 비교점이 있다. 둘 다 구성원들의 속성의 식별 가능한 합과는 다른 무엇인 기능들로 창발한다.</div></div><div class="quote"><div class="ref">104:3.18</div><div class="qtext">그럼에도 삼자일체는 실재하며, 아주 실재한다. 그 안에서 전체 실체가 기능화되며, 그들을 통하여 우주 아버지는 무한의 주된 기능들에 대해 즉각적이고 인격적인 통제를 행사하신다.</div></div></div></div>
+</section>
+<section class="part" id="s6" style="--c:var(--green)">
+  <div class="head"><span class="num">6</span>
+    <div><h2>일곱 삼자일체</h2><p class="sub">모든 삼자일체의 원초 구성원인 우주 아버지</p></div></div>
+  <p class="summary">우주 아버지는 일곱 삼자일체 모두의 원초 구성원이며 절대자들의 절대자이다. 첫째 인격-목적 삼자일체는 사랑, 자비, 사역의 연합이고, 둘째 동력-원형 삼자일체는 모든 물리적 원형의 근원이다. 셋째 영-진화 삼자일체에서 모든 영적 현시가 시작되고 끝나며, 넷째는 에너지 무한성, 다섯째는 반응적 무한성, 여섯째는 신의 내재와 초월의 결합, 일곱째는 실제와 잠재의 통일이다. 본문은 삼자일체 연합이 모두 열다섯이며 그중 여덟은 계시되지 않았다고 밝힌다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-quo">유란시아서 인용 14개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s6-more"><p>일곱 삼자일체를 이해하는 출발점은 우주 아버지가 각 삼자일체의 원초의 구성원이라는 사실이다. 본문은 그를 첫째 근원, 절대 중심, 원초의 원인, 우주 통제자, 무한 에너지 공급자, 원초적 통일성, 무한성의 본질 등으로 부르며 절대자들의 인격적 원인이라고 말한다. 첫째 삼자일체는 우주 아버지, 영원 아들, 무한 영의 인격-목적 삼자일체로, 사랑과 자비와 사역의 삼중 연합이다. 이 신 인격들은 인격을 물려주고 영을 증여하며 마음을 부여하고, 이 연합은 인격적 신이 창조체들에게 자기를 계시하는 기제가 된다. 둘째 삼자일체는 아버지-아들, 파라다이스 섬, 공동 행위자의 동력-원형 삼자일체로, 가장 작은 극자에서 초우주들까지 모든 물리적 원형이 그 기능에서 비롯된다. 본문은 사랑이 첫째 삼자일체를 특징짓는다면 원형은 둘째 삼자일체의 은하적 현시라고 대비하며, 첫째가 진화하는 인격과, 둘째가 진화하는 우주와 관련된다고 설명한다. 셋째 영-진화 삼자일체는 우주 아버지, 아들-영, 신 절대자로 구성되며 영의 존재적 가치들의 기원과 표현과 운명이 여기에 있다. 넷째 에너지 무한성의 삼자일체는 아버지-영, 파라다이스 섬, 무제한 절대자로 구성되어 모든 에너지 실체의 시작과 끝을 영원화한다. 다섯째 반응적 무한성의 삼자일체는 아버지, 우주 절대자, 무제한 절대자로 구성되어 다른 삼자일체들의 행위에 무제한으로 반응한다. 여섯째는 아버지, 신 절대자, 우주 절대자의 연합으로 신의 초월과 결합된 신의 내재이며, 일곱째는 아버지, 공동 행위자, 우주 절대자의 연합으로 실제들과 잠재들의 동격 통일이다. 본문은 삼자일체들의 궁극 수준을 알지 못하므로 첫 일곱을 온전히 이해할 수는 없다고 덧붙인다.</p></div>
+  <div class="panel" id="s6-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>모든 삼자일체에 공통되는 구성원은 누구이며, 본문은 그를 어떻게 묘사합니까?</span></button><div class="answer">우주 아버지입니다. 본문은 그가 지금도, 과거에도, 영원히 각 삼자일체의 원초 구성원이라고 말하며, 그를 첫째 근원, 절대 중심, 원초의 원인, 무한 에너지 공급자, 무한성의 본질 등으로 부릅니다. 그리고 우주 아버지는 절대자들의 인격적 원인이며 절대자들의 절대자라고 요약합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>첫째 삼자일체와 둘째 삼자일체는 어떻게 대비됩니까?</span></button><div class="answer">첫째 인격-목적 삼자일체는 사랑, 자비, 사역의 연합으로 진화하는 인격과 관련되고, 둘째 동력-원형 삼자일체는 모든 물리적 원형의 근원으로 진화하는 우주와 관련됩니다. 본문은 사랑이 첫째의 신성을 특징짓는다면 원형은 둘째의 은하적 현시라고 말하면서도, 동력-원형과 사랑하는 개인이 동일한 우주적 실체라고 덧붙입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>본문은 계시되지 않은 삼자일체에 대해 무엇을 밝힙니까?</span></button><div class="answer">본문은 첫째 근원이며 중심의 삼자일체 연합이 모두 열다섯이며, 그중 여덟은 이 편들에서 계시되지 않았다고 밝힙니다. 계시되지 않은 연합들은 최상위성의 체험적 수준을 넘어선 실체들, 실제성들, 잠재성들과 관련되어 있으며, 더 이상의 설명을 시도하는 것은 현명하지 않다고 판단했다고 말합니다.</div></div></div>
+  <div class="panel" id="s6-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">104:4.1</div><div class="qtext">일곱 삼자일체를 설명하기 위해, 우주 아버지가 각 삼자일체의 원초의 구성원이라는 사실에 주목해야 한다. 그는 지금도 그러하고, 과거에도 그러했고, 영원히 그러할 것이다.</div></div><div class="quote"><div class="ref">104:4.1</div><div class="qtext">우주 아버지는 절대자들의 인격적 원인이며, 그는 절대자들의 절대자이다.</div></div><div class="quote"><div class="ref">104:4.3</div><div class="qtext">첫째 삼자일체는 인격-목적 삼자일체로서, 세 신 인격의 결합이다.</div></div><div class="quote"><div class="ref">104:4.7</div><div class="qtext">이것은 사랑, 자비, 사역의 삼중 연합이며, 세 영원한 파라다이스 인격의 목적적이고 인격적인 결합이다. 이것은 신성하게 형제다운 것이고, 창조체를 사랑하며, 아버지처럼 행동하고, 상승을 촉진하는 연합이다.</div></div><div class="quote"><div class="ref">104:4.8</div><div class="qtext">이것은 무한한 의지의 삼자일체이며, 영원한 현재와 과거·현재·미래의 시간 흐름 속에서 작용한다.</div></div><div class="quote"><div class="ref">104:4.9</div><div class="qtext">둘째 삼자일체는 동력-원형 삼자일체이다. 그것이 작은 극자(ultimaton)이든, 타오르는 별이든, 소용돌이치는 성운이든, 심지어 중앙 우주나 초우주들이든, 가장 작은 것에서 가장 큰 물질 조직에 이르기까지, 물리적 원형, 곧 우주적 구성은 언제나 이 삼자일체의 기능에서 비롯된다.</div></div><div class="quote"><div class="ref">104:4.15</div><div class="qtext">사랑이 첫째 삼자일체의 신성을 특징짓는다면, 원형은 둘째 삼자일체의 은하적 현시이다. 첫째 삼자일체가 진화하는 인격과 관련된다면, 둘째 삼자일체는 진화하는 우주와 관련된다.</div></div><div class="quote"><div class="ref">104:4.16</div><div class="qtext">셋째 삼자일체는 영-진화 삼자일체이다. 모든 영적 현시는 이 연합에서 시작되고 끝난다.</div></div><div class="quote"><div class="ref">104:4.20</div><div class="qtext">영의 존재적 가치들은 이 삼자일체에서 원초적 기원, 완전한 표현, 그리고 최종 운명을 가진다.</div></div><div class="quote"><div class="ref">104:4.22</div><div class="qtext">넷째 삼자일체는 에너지 무한성의 삼자일체이다. 이 안에는 공간 잠재력에서 모노타에 이르기까지 모든 에너지 실체의 시작과 끝이 영원화된다.</div></div><div class="quote"><div class="ref">104:4.33</div><div class="qtext">이 연합은 비신 실체의 영역 내에서 실제화될 수 있는 모든 것의 기능적 무한성 실현을 영원화한다. 이 삼자일체는 다른 삼자일체들의 의지적·원인적·긴장적·원형적 행위와 현존에 대하여 무제한의 반응 능력을 나타낸다.</div></div><div class="quote"><div class="ref">104:4.38</div><div class="qtext">이것은 코스모스 안의 신의 연합이며, 신의 초월과 결합된 신의 내재이다. 이것은 신화된 실체의 영역 밖에 놓인 저 실체들을 향한, 무한성의 수준에서 이루어지는 신성의 마지막 도달이다.</div></div><div class="quote"><div class="ref">104:4.39</div><div class="qtext">일곱째 삼자일체는 무한한 통일의 삼자일체이다. 이것은 시간과 영원 속에서 기능적으로 현시되는 무한성의 통일이며, 실제들과 잠재들의 동격 통일이다.</div></div><div class="quote"><div class="ref">104:4.45</div><div class="qtext">삼자일체들의 궁극 수준을 알지 못하므로, 너희는 첫 일곱을 온전히 이해할 수 없다. 더 이상의 설명을 시도하는 것은 현명하지 않다고 판단하지만, 첫째 근원이며 중심의 삼자일체 연합이 열다섯이며, 그중 여덟은 이 편들에서 계시되지 않았음을 밝힐 수 있다.</div></div></div></div>
+</section>
+<section class="part" id="s7" style="--c:var(--sky)">
+  <div class="head"><span class="num">7</span>
+    <div><h2>무한성의 균형과 삼극일체</h2><p class="sub">실제성과 잠재성, 그리고 체험적 신들의 출현</p></div></div>
+  <p class="summary">본문은 삼자일체를 무한성의 기능적 균형 바퀴이자 일곱 절대자의 고유성의 통일로 요약한다. 아버지를 구성원으로 하지 않는 다른 삼자적 관계들은 진정한 삼자일체가 아니며 삼극일체라고도 불린다. 실제성의 삼극일체는 영원 아들, 파라다이스 섬, 공동 행위자로 이루어져 실제화된 실체의 총합을 조율하고, 잠재성의 삼극일체는 신 절대자, 우주 절대자, 무제한 절대자로 이루어져 잠복한 에너지 실체를 통합한다. 삼극일체는 체험적 신들의 출현에 직접 관여한다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s7-more"><p>104편의 마지막 부분은 삼자일체의 의미를 정리한 뒤 삼극일체로 나아간다. 본문은 삼자일체가 무한성의 기능적 균형 바퀴이며, 그 존재적 현존이 있기에 무한성이 일곱 절대자로 분화되었음에도 아버지가 기능적 무한성 통일을 체험할 수 있다고 설명한다. 이러한 연합들은 아버지의 무한성을 증가시킬 수는 없지만, 그의 실체가 무한보다 아래의 수준에서 표현되도록 하며, 다재다능함을 배가하고 새로운 가치와 의미를 드러낸다. 그다음 본문은 아버지가 아닌 구성으로 된 다른 삼자적 관계들을 소개한다. 이들은 진정한 삼자일체가 아니며 항상 아버지 삼자일체와 구별되고, 연합 삼자일체, 동격 삼자일체, 삼극일체 등으로 불린다. 이들은 삼자일체의 존재에서 파생된 결과로 나타난다. 실제성의 삼극일체는 영원 아들, 파라다이스 섬, 공동 행위자의 상호 관계이다. 영원 아들은 영 실체의 절대이자 절대 인격이고, 파라다이스 섬은 우주적 실체의 절대이자 절대 원형이며, 공동 행위자는 마음 실체의 절대이다. 이 연합은 실제화된 실체의 총합을 조율하며 실제성에 있어 무제한이다. 잠재성의 삼극일체는 신 절대자, 우주 절대자, 무제한 절대자의 연합으로, 모든 잠복한 에너지 실체의 무한성 저장소들을 상호 연관시키며 잠재성에 있어 무한하다. 본문은 두 개념의 역할을 이렇게 나눈다. 삼자일체가 주로 무한성의 기능적 통일에 관여한다면, 삼극일체는 최상위, 궁극위, 절대자라는 체험적 신들의 우주적 출현에 직접 관여한다. 이들은 최상 존재의 권능-인격 종합에서 나타나며, 시간과 공간의 창조체들에게 최상 존재는 스스로 계신 이의 통일성에 대한 계시가 된다.</p></div>
+  <div class="panel" id="s7-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>삼자일체가 무한성의 기능적 균형 바퀴라는 말은 무엇을 뜻합니까?</span></button><div class="answer">무한성이 일곱 절대자로 분화되어 있지만, 삼자일체들의 존재적 현존 덕분에 아버지가 기능적 무한성 통일을 체험할 수 있다는 뜻입니다. 삼자일체는 아버지의 무한성을 늘리지는 않지만, 그의 실체가 무한보다 낮은 수준에서 표현되게 하며 새로운 가치와 의미를 드러냅니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>실제성의 삼극일체와 잠재성의 삼극일체는 각각 무엇으로 이루어지며 어떤 역할을 합니까?</span></button><div class="answer">실제성의 삼극일체는 영원 아들, 파라다이스 섬, 공동 행위자로 이루어지며, 영과 우주와 마음 실체의 세 절대가 실제화된 실체의 총합을 조율합니다. 잠재성의 삼극일체는 신 절대자, 우주 절대자, 무제한 절대자로 이루어지며, 모든 잠복한 에너지 실체의 무한성 저장소를 상호 연관시켜 통합합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>삼자일체와 삼극일체는 체험적 신들과 어떻게 관계됩니까?</span></button><div class="answer">삼자일체는 주로 무한성의 기능적 통일에 관여하며 체험적 신들에게는 간접적으로 관여합니다. 반면 삼극일체는 최상위, 궁극위, 절대자라는 체험적 신들의 우주적 출현에 직접 관여합니다. 이들은 최상 존재의 출현하는 권능-인격 종합에서 나타나며, 시간과 공간의 창조체들에게 최상 존재는 스스로 계신 이의 통일성에 대한 계시가 됩니다.</div></div></div>
+  <div class="panel" id="s7-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">104:4.46</div><div class="qtext">삼자일체는 무한성의 기능적 균형 바퀴이며, 일곱 무한 절대자의 고유성의 통일이다. 삼자일체의 존재적 현존이 있기에 아버지-스스로 계신 이가, 무한성이 일곱 절대자로 분화되었음에도 불구하고 기능적 무한성 통일을 체험할 수 있다.</div></div><div class="quote"><div class="ref">104:4.47</div><div class="qtext">이러한 연합들은 아버지-스스로 계신 이의 무한성을 증가시킬 수는 없지만, 그의 실체의 아(亞)무한적·아(亞)절대적 표현을 가능하게 하는 것으로 보인다.</div></div><div class="quote"><div class="ref">104:4.47</div><div class="qtext">일곱 삼자일체는 다재다능함을 배가하고, 새로운 깊이를 영원화하며, 새로운 가치를 신화(神化)하고, 새로운 잠재성을 드러내며, 새로운 의미를 계시한다.</div></div><div class="quote"><div class="ref">104:5.1</div><div class="qtext">비(非)아버지 구성의 다른 삼자적 관계들이 존재하지만, 이들은 진정한 삼자일체가 아니며, 항상 아버지 삼자일체와 구별된다. 이들은 연합 삼자일체, 동격 삼자일체, 그리고 삼극일체 등 다양하게 불린다. 이들은 삼자일체의 존재에서 파생된 결과로 나타난다.</div></div><div class="quote"><div class="ref">104:5.2</div><div class="qtext">실제성의 삼극일체. 이 삼극일체는 세 절대적 실제들의 상호 관계로 이루어진다.</div></div><div class="quote"><div class="ref">104:5.6</div><div class="qtext">영원 아들은 영 실체의 절대이며, 절대 인격이다. 파라다이스 섬은 우주적 실체의 절대이며, 절대 원형이다. 공동 행위자는 마음 실체의 절대이며, 절대 영 실체의 동격자이고, 인격과 권능의 존재적 신 종합이다.</div></div><div class="quote"><div class="ref">104:5.6</div><div class="qtext">이 삼자 연합은 영적이든 우주적이든 마음적이든, 실제화된 실체의 총합의 조율을 창발시킨다. 그것은 실제성에 있어 무제한이다.</div></div><div class="quote"><div class="ref">104:5.7</div><div class="qtext">잠재성의 삼극일체. 이 삼극일체는 세 잠재성의 절대자들의 연합으로 이루어진다.</div></div><div class="quote"><div class="ref">104:5.11</div><div class="qtext">이로써 영적이든 마음적이든 우주적이든, 모든 잠복한 에너지 실체의 무한성 저장소들이 상호 연관된다. 이 연합은 모든 잠복한 에너지 실체의 통합을 산출한다. 그것은 잠재성에 있어 무한하다.</div></div><div class="quote"><div class="ref">104:5.12</div><div class="qtext">삼자일체들이 주로 무한성의 기능적 통일에 관여하는 것처럼, 삼극일체들은 체험적 신들의 우주적 출현에 관여한다. 삼자일체는 간접적으로 관여하지만, 삼극일체는 체험적 신들, 곧 최상위·궁극위·절대자에 직접적으로 관여한다.</div></div><div class="quote"><div class="ref">104:5.12</div><div class="qtext">이들은 최상 존재의 출현하는 권능-인격 종합에서 나타난다. 그리고 시간과 공간의 창조체들에게 최상 존재는 스스로 계신 이의 통일성에 대한 계시이다.</div></div></div></div>
+</section></div></main>
+
+<footer>한국 유란시아서 독자 모임 · 인용문은 유란시아서 한글 본문 그대로이며 절 번호를 함께 표기했습니다.</footer>
+
+<div class="printbar"><button type="button" id="printBtn">PDF로 출력하기</button></div>
+
+<script>
+(function(){
+  function closestEl(el, sel){
+    while(el && el.nodeType === 1){
+      if(el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var tab = closestEl(e.target, "button.tab");
+    if(tab){
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var open = panel.className.indexOf("open") === -1;
+      panel.className = open ? panel.className + " open" : panel.className.replace(/\s*open/, "");
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      var chev = tab.getElementsByClassName("chev")[0];
+      if(chev) chev.innerHTML = open ? "\u25B4" : "\u25BE";
+      return;
+    }
+    var qbtn = closestEl(e.target, ".qa-toggle");
+    if(qbtn){
+      var ans = qbtn.nextElementSibling;
+      var o = ans.className.indexOf("open") === -1;
+      ans.className = o ? ans.className + " open" : ans.className.replace(/\s*open/, "");
+      qbtn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+  });
+  var pb = document.getElementById("printBtn");
+  if(pb) pb.addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

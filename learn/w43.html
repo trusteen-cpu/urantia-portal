@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제43강 예수의 로마 여행 · 유란시아서 핵심 52주 스터디</title>
+<style>
+:root{
+  --ink:#1B1B1F; --muted:#5F6270; --line:#DCDCE4; --bg:#FBFAF7; --card:#FFFFFF;
+  --indigo:#2B3A8C; --teal:#138A8A; --coral:#C0392B; --gold:#B98314; --plum:#6A3D9A; --green:#3E8E5A; --sky:#2F7FC1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+
+/* ── 머리 ── */
+header.hero{background:var(--indigo);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+  border:3px solid rgba(212,160,23,.55)}
+header.hero::before{content:"";position:absolute;right:20px;top:120px;width:96px;height:96px;border-radius:50%;background:rgba(212,160,23,.35)}
+.eyebrow{letter-spacing:.22em;font-size:12.5px;color:#C9D3F5;font-weight:700;margin:0 0 10px}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.papers{color:#A9BBF0;font-size:15px;margin:0 0 26px}
+.lead{background:rgba(255,255,255,.10);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:1.9;max-width:760px}
+
+/* ── 목차 ── */
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0}
+nav.toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus{border-color:var(--indigo);color:var(--indigo)}
+
+/* ── 절 ── */
+main{padding:34px 0 60px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin:0 0 22px;
+  border-top:5px solid var(--c)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:800;font-size:15px;margin-right:12px;flex:none}
+.head{display:flex;align-items:flex-start}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:26px;margin:0;line-height:1.35;color:var(--c);font-weight:800}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.summary{margin:16px 0 18px;font-size:15.8px;line-height:1.95}
+
+/* ── 단추 ── */
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+button.tab{font:inherit;font-size:14px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);
+  border-radius:9px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button.tab:hover{background:var(--c);color:#fff}
+button.tab[aria-expanded="true"]{background:var(--c);color:#fff}
+button.tab .chev{font-size:11px;opacity:.8}
+.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:16px}
+.panel.open{display:block}
+
+.more p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+
+/* 질문 */
+.qa{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden;background:#FCFCFE}
+.qa > .qa-toggle{width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;color:var(--ink);
+  background:none;border:0;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qa > .qa-toggle .qmark{color:var(--c);font-weight:800;flex:none}
+.qa .answer{display:none;padding:0 16px 15px 42px;font-size:15px;color:#33343C;line-height:1.9;border-top:1px solid #EFEFF4}
+.qa .answer.open{display:block;padding-top:13px}
+.qa .answer::before{content:"모범답안 ";font-weight:700;color:var(--c);font-size:13px;letter-spacing:.03em}
+
+/* 인용 */
+.quotes{counter-reset:q}
+.quote{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEEEF3;align-items:flex-start}
+.quote:last-child{border-bottom:0}
+.ref{flex:0 0 74px;width:74px;font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;padding-top:2px}
+.qtext{flex:1 1 auto}
+.qtext{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:15.3px;line-height:1.9}
+.qcount{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* 인쇄 단추 */
+.printbar{position:fixed;right:20px;bottom:20px;z-index:30}
+.printbar button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;
+  padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,140,.32)}
+.printbar button:hover{background:#222E70}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 40px}
+
+@media (max-width:560px){
+  .quote{display:block}
+  .ref{width:auto}
+  section.part{padding:20px 16px}
+  h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.printbar,.btns{display:none!important}
+  header.hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:3px solid var(--indigo)}
+  header.hero::after,header.hero::before{display:none}
+  .eyebrow{color:var(--indigo)}
+  .papers{color:#555}
+  .lead{background:#F4F5FA;color:#000;border-left:4px solid var(--gold)}
+  .panel{display:block!important;border-top:1px solid #ddd}
+  .qa .answer{display:block!important}
+  section.part{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .quote{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">유란시아서 핵심 52주 스터디 · 제43강</p>
+    <h1>예수의 로마 여행</h1>
+    <p class="papers">유란시아서 130편 로마로 가는 길에 · 132편 로마에서의 체류 · 133편 로마에서의 귀환</p>
+    <div class="lead">유란시아서 130편, 132편, 133편은 예수가 지상 생애 스물여덟째 해의 대부분과 스물아홉째 해 전체를 보낸 지중해 여행을 기록한다. 예수는 인도 출신의 상인 고노드와 그의 아들 가니드와 함께 예루살렘을 떠나 요파, 가이사랴, 알렉산드리아, 크레타, 카르타고를 거쳐 로마에 이르렀고, 돌아오는 길에는 타렌툼, 고린도, 아테네, 에베소, 키프로스, 안디옥을 지나 메소포타미아의 차락스에서 두 사람과 작별했다. 그는 하루의 절반가량을 가니드를 가르치고 고노드의 통역을 맡는 데 보냈고, 나머지 시간은 만나는 사람들과의 친밀한 개인적 접촉에 바쳤다. 요나 이야기와 선악의 본질, 실체와 두 눈의 비유, 두려움의 극복, 로마의 서른두 명의 종교 지도자, 참된 가치와 살아 있는 선, 부의 열 가지 출처, 부처에 대한 평가, 자비와 정의의 구별, 아내의 지위, 고린도의 두 여인, 과학과 종교와 철학, 혼과 마음에 관한 담론이 이 여정에서 나왔다. 사람들은 그를 다마스커스의 서기관이나 교사 여호수아로만 알았고, 그에게 배운 이들 가운데 많은 사람이 훗날 그리스도교의 기초가 되었지만 누구도 그 교사가 나사렛 예수였다는 것을 알지 못했다. 이 학습 페이지는 이 세 편을 일곱 마디로 나누어 읽는다.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례"><div class="wrap"><ol><li><a href="#s1">1. 요파와 가이사랴: 요나, 선과 악, 형제</a></li><li><a href="#s2">2. 알렉산드리아: 등대, 도서관, 실체</a></li><li><a href="#s3">3. 크레타에서 로마로 가는 길</a></li><li><a href="#s4">4. 로마의 종교 지도자들과 세 담론</a></li><li><a href="#s5">5. 개인적 사역, 부의 청지기, 부처</a></li><li><a href="#s6">6. 귀환길: 자비와 정의, 아내, 고린도</a></li><li><a href="#s7">7. 아테네·에베소·키프로스, 그리고 작별</a></li></ol></div></nav>
+
+<main><div class="wrap"><section class="part" id="s1" style="--c:var(--indigo)">
+  <div class="head"><span class="num">1</span>
+    <div><h2>요파와 가이사랴: 요나, 선과 악, 형제</h2><p class="sub">의무로부터의 도피와 하나님을 아는 사람의 시선</p></div></div>
+  <p class="summary">요파에서 예수는 진리를 추구하는 블레셋인 통역관 가디아와 우정을 쌓았다. 큰 물고기가 정말 요나를 삼켰느냐는 물음에 예수는 우리 모두가 하나님의 뜻에 따라 살아야 할 삶을 지닌 요나들이며, 의무로부터의 도피는 진리를 희생하는 것이라고 대답했다. 마지막 대화에서는 하나님이 악을 창조하지 않으며, 악은 미성숙한 선택과 실수이고 고의로 선택될 때 죄가 된다고 가르쳤다. 가이사랴에서는 조선소 노동자에게 소금의 비유를, 가니드에게는 하나님을 아는 사람에게 낯선 사람이 없다는 진리를 전했다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s1-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s1-more"><p>요파에서 예수와 가디아는 바닷가를 거닐며 요나가 다시스로 떠났다고 전해지는 곳을 바라보았다. 예수는 이 전통이 가디아의 삶에서 의무를 회피하지 않도록 지켜 주는 동기가 되어 왔음을 알았기에, 그 동기를 갑자기 무너뜨리지 않고 의미를 넓혀 주었다. 먼 곳의 유혹을 따라 현재의 의무를 피하는 사람은 진리의 힘이 이끌지 않는 영향력 아래 놓이고, 결국 이기심이라는 고래와 고통스러운 갈등을 벌이게 된다. 그러나 진리에 주리고 의로움에 목마른 마음으로 하나님을 찾는 혼은 새로운 봉사와 더 지혜로운 삶의 마른 땅으로 건져진다. 선과 악에 관한 대화에서 예수는 하나님은 사랑이시므로 선하셔야 하고, 그 선은 너무나 크고 실제적이어서 작고 비실제적인 악을 포함할 수 없다고 말했다. 아버지가 진리와 오류 사이에서 선택할 힘을 주셨기에 잠재적 악이 생기지만, 그것은 창조체가 잘못된 길을 의지할 때까지 실제로 존재하지 않으며, 알면서 고의로 선택할 때 죄로 높여진다. 가이사랴에서 예수는 배의 조향 노 만드는 일을 도왔고, 불의한 감독을 원망하는 아낙산드에게 그가 그 사람을 더 낫게 만들 소금일지 모른다고 말했다. 가니드가 왜 늘 낯선 사람을 찾아가느냐고 묻자, 하나님을 아는 사람에게는 모든 사람이 형제라고 대답했다. 양치기 개에 관한 질문에는 개가 주인을 아는 마음은 지녔지만 영이신 하나님을 알 수 없으므로 영적 체험을 할 수 없다고 설명했다.</p></div>
+  <div class="panel" id="s1-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수는 요나 이야기를 어떻게 해석했으며, 그 해석은 가디아에게 어떤 의미가 있었습니까?</span></button><div class="answer">예수는 이야기의 사실 여부를 따지기보다 그것이 가디아에게 의무에서 도망치는 어리석음을 경계하게 해 온 동기임을 존중했습니다. 그래서 우리 모두가 하나님의 뜻에 따라 살아야 할 삶을 지닌 요나들이며, 의무로부터의 도피는 진리를 희생하는 것이라고 가르쳤습니다. 진심으로 하나님을 찾는 혼은 어떤 수렁에서도 건져진다는 희망도 함께 주었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수는 하나님이 악을 창조하는가라는 물음에 어떻게 답했습니까?</span></button><div class="answer">하나님은 너무나 적극적으로 선하시기 때문에 부정적인 악이 끼어들 여지가 없다고 답했습니다. 악은 선에 저항하고 진리에 충실하지 않은 이들의 미성숙한 선택과 실수이며, 현명하지 못한 빛의 거부가 초래하는 어둠입니다. 선택의 자유가 잠재적 악을 낳지만, 악은 창조체가 그것을 의지할 때 실제가 되고, 알면서 고의로 선택할 때 죄가 됩니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>개에게 혼이 있느냐는 가니드의 질문에 예수는 무엇을 기준으로 답했습니까?</span></button><div class="answer">예수는 영적 분별력과 진리 선택의 능력을 기준으로 삼았습니다. 개는 주인을 알 수 있는 마음과 훈련으로 강화된 의지를 가질 수 있지만, 영이신 하나님을 알 수 없고 영원한 가치를 선택하지 못하므로 영적 체험을 할 수 없습니다. 인간을 도덕적 존재로 만들고 영원한 생존의 잠재성을 주는 것이 바로 이 능력이라고 설명했습니다.</div></div></div>
+  <div class="panel" id="s1-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">130:0.5</div><div class="qtext">이 지중해 여행 동안 예수는 하루의 절반가량을 가니드를 가르치고 고노드의 사업 회의와 사교 접촉에서 통역을 맡는 데 보냈다. 자기 뜻대로 쓸 수 있었던 나머지 시간은 동료 인간들과 그러한 친밀한 개인적 접촉, 곧 공적 사역 직전 몇 년 동안의 활동을 특징짓는, 그 영역의 필사자들과의 친밀한 관계를 맺는 데 바쳤다.</div></div><div class="quote"><div class="ref">130:1.1</div><div class="qtext">이 블레셋 젊은이는 진리를 추구하는 사람이었고, 예수는 진리를 주는 자였다. 그는 유란시아의 그 세대를 위한 진리 그 자체였다. 위대한 진리를 찾는 자와 위대한 진리를 주는 자가 만나면 그 결과는 새로운 진리의 체험에서 비롯된 크고 해방적인 깨달음이다.</div></div><div class="quote"><div class="ref">130:1.2</div><div class="qtext">“내 친구여, 우리는 모두 하나님의 뜻에 따라 살아야 할 삶을 지닌 요나들이다. 우리가 먼 곳의 유혹을 따라 현재의 삶 속 의무를 회피하려 할 때, 우리는 진리의 힘과 의로움의 세력에 의해 이끌리지 않는 영향력의 즉각적인 지배 아래 놓이게 된다. 의무로부터의 도피는 진리를 희생하는 것이다.</div></div><div class="quote"><div class="ref">130:1.5</div><div class="qtext">예수는 이렇게 대답했다. “내 형제여, 하나님은 사랑이시니 선하셔야 하며, 그분의 선은 너무나 크고 실제적이어서 악이라는 작고 비실제적인 것들을 포함할 수 없다. 하나님은 너무나 적극적으로 선하시기 때문에 부정적인 악이 끼어들 여지가 없다. 악은 선에 저항하고 아름다움을 거절하며 진리에 충실하지 않은 사람들의 미성숙한 선택과 생각지 못한 실수일 뿐이다. 악은 미성숙의 잘못된 적응이거나 무지에서 비롯된 파괴적이고 왜곡된 영향이다. 악은 현명하지 못한 빛의 거부가 초래하는 피할 수 없는 어둠이다. 악은 어둡고 참되지 않은 것이며, 의식적으로 받아들이고 고의적으로 지지할 때 죄가 된다.</div></div><div class="quote"><div class="ref">130:1.6</div><div class="qtext">“하늘에 계신 너희 아버지께서는 진리와 오류 사이에서 선택할 수 있는 힘을 너희에게 부여함으로써, 빛과 생명의 긍정적 길이 지니는 잠재적 부정을 창조하셨다. 그러나 그러한 악의 오류는 지적 창조체가 삶의 길을 잘못 선택함으로써 그 존재를 의지할 때까지는 실제로 존재하지 않는다. 그런 뒤에 그러한 악은 고의적이고 반항적인 창조체가 알면서도 의도적으로 선택함으로써 나중에 죄로 높여진다.</div></div><div class="quote"><div class="ref">130:2.4</div><div class="qtext">“너는 친절의 길을 알고 정의를 소중히 여기니, 아마도 신들이 네가 이 잘못을 저지르는 사람을 더 좋은 길로 인도하도록 그를 가까이 데려온 것이다. 아마도 너는 이 형제를 다른 모든 사람에게 더 호감 가는 사람으로 만들 소금일 것이다. 물론, 네가 맛을 잃지 않았다면 말이다.</div></div><div class="quote"><div class="ref">130:2.6</div><div class="qtext">그러자 예수가 대답했다. “가니드, 하나님을 아는 사람에게는 낯선 사람이 없다. 하늘에 계신 아버지를 찾는 체험 속에서 모든 사람이 너의 형제라는 것을 발견하게 되는데, 새로 발견한 형제를 만나는 고양감을 누리는 것이 이상하게 보이느냐? 형제자매와 친해지고, 그들의 문제를 알고, 그들을 사랑하는 법을 배우는 것은 삶의 최상의 체험이다.”</div></div><div class="quote"><div class="ref">130:2.7</div><div class="qtext">예수는 요지로 이렇게 말했다. 하나님의 뜻은 하나님의 길이며, 어떤 잠재적인 대안에 직면하여 하나님의 선택과 협력하는 것이다. 그러므로 하나님의 뜻을 행한다는 것은 점점 더 하나님을 닮아가는 점진적인 체험이며, 하나님은 선하고 아름답고 참된 모든 것의 원천이자 운명이다. 인간의 의지는 인간의 길이며, 인간이 존재하고 행하기로 선택한 것의 총체이자 실질이다. 의지는 지성적 성찰에 기초한 결정-행동에 이르는 자의식적 존재의 의도적 선택이다.</div></div><div class="quote"><div class="ref">130:2.8</div><div class="qtext">그날 오후 예수와 가니드는 매우 똑똑한 양치기 개와 즐겁게 놀았는데, 가니드는 개에게 혼이 있는지, 의지가 있는지 알고 싶어 했고, 그의 질문에 대해 예수는 이렇게 말했다. “개는 주인인 물질적인 사람을 알 수 있는 마음을 가지고 있지만 영이신 하나님은 알 수 없으므로, 개는 영적인 본성을 가지고 있지 않으며 영적인 체험을 누릴 수 없다. 개는 자연에서 파생되고 훈련에 의해 강화된 의지를 가질 수 있지만, 그러한 마음의 힘은 영적인 힘이 아니며, 더 높고 도덕적인 의미를 분별하거나 영적이고 영원한 가치를 선택한 결과가 아니라는 점에서 인간의 의지와 비교할 수 없다.</div></div><div class="quote"><div class="ref">130:2.9</div><div class="qtext">“동물 존재의 물질적 문제와 관련된 일시적 결정을 내리는 데에만 온통 몰두하는 인간 의지는 시간 속에서 멸망할 운명에 처해 있다. 전심으로 도덕적 결정을 내리고 무조건적인 영적 선택을 하는 사람들은 내주하는 신성한 영과 점차 동일화되며, 그럼으로써 영원한 생존의 가치, 곧 신성한 봉사의 끝없는 진보로 점점 더 변형되게 된다.”</div></div><div class="quote"><div class="ref">130:2.10</div><div class="qtext">이날 우리는 현대적 용어로 표현하면 다음과 같은 중대한 진리를 처음 들었다. “의지는 주관적 의식이 객관적으로 자신을 표현하고 하나님과 같이 되고자 하는 열망의 현상을 체험할 수 있게 하는 인간 마음의 표현이다.” 그리고 이와 같은 의미에서 성찰적이고 영적인 마음을 가진 모든 인간은 창조적이 될 수 있다.</div></div></div></div>
+</section>
+<section class="part" id="s2" style="--c:var(--teal)">
+  <div class="head"><span class="num">2</span>
+    <div><h2>알렉산드리아: 등대, 도서관, 실체</h2><p class="sub">생명의 빛이 되라는 당부와 두 눈의 비유</p></div></div>
+  <p class="summary">알렉산드리아에 도착했을 때 가니드는 파로스섬의 등대에 매료되었고, 예수는 그가 인도로 돌아가 어둠 속에 앉은 이들에게 생명의 빛이 되리라고 말했다. 두 사람은 세계에서 가장 큰 도서관에서 세계의 종교들을 토론했고, 예수는 각 종교 속의 진리를 가리켰다. 떠나기 전날 밤 예수는 우주 실체의 근원이 무한자이며, 물질적 마음의 눈과 영성화된 지성의 눈이 조화를 이룰 때 실체의 세계가 드러난다고 가르쳤다. 악은 상대적 개념이며 불완전함의 그림자라는 설명도 이어졌다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s2-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s2-more"><p>알렉산드리아는 로마 다음으로 크고 웅장한 도시였고, 세계에서 가장 큰 도서관과 예술·과학·문학의 대학인 박물관이 있었다. 예수와 가니드는 매일 도서관에서 시간을 보내며 세계의 모든 종교를 토론했다. 예수는 각 종교 속의 진리를 가리키되, 야훼가 멜기세덱의 계시와 아브라함의 언약을 통해 발달한 하나님이라는 점을 덧붙였다. 그의 지시에 따라 가니드는 우주 신을 인정하는 세계 종교들의 가르침을 모았고, 거룩한 문헌의 뛰어난 저자들이 영원하신 하나님에 관해 상당히 견해가 일치한다는 데 놀랐다. 박물관의 강의를 통역하던 중 가니드가 교수들을 가르치라고 권하자, 예수는 영성화되지 않은 학식의 교만이 위험하며 참된 교사는 언제나 배우는 사람으로 머문다고 답했다. 떠나기 전날 밤 플라톤을 강의하는 교수와의 만남 뒤에 예수는 실체에 관한 긴 담론을 펼쳤다. 유한 창조의 물질적 사물들은 파라다이스 원형과 영원하신 하나님의 우주 마음의 시간-공간 반향이며, 끊임없이 변화하는 우주 안에서도 인과관계와 지성과 영적 체험의 원초적 인격은 변하지 않는다. 한 눈만 가진 사람이 원근의 깊이를 그릴 수 없듯이, 한 눈만 가진 물질 과학자도 영적 신비주의자도 실체의 깊이를 이해할 수 없다. 지식은 증명 가능하고 진리는 체험되며, 지식은 마음의 소유물이고 진리는 혼의 체험이다. 이 담론은 악을 불완전함의 벌이자 상대적 미완성의 그림자로 설명하며, 정적이고 죽은 개념은 모두 잠재적으로 악하다고 덧붙인다.</p></div>
+  <div class="panel" id="s2-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>파로스 등대 앞에서 예수가 가니드에게 한 말은 무엇이며, 그것은 가니드의 장래와 어떻게 연결됩니까?</span></button><div class="answer">예수는 가니드가 인도로 돌아가면 이 등대처럼 주위 어둠 속에 앉은 이들에게 생명의 빛같이 되어 구원의 항구에 이르는 길을 보여 줄 것이라고 말했습니다. 가니드는 그렇게 하겠다고 대답했고, 본문은 그가 인도로 돌아가 영향력 있는 인물이 되어 교사에게 배운 많은 진리를 널리 퍼뜨렸다고 기록합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수가 말한 한 눈만 가진 사람의 비유는 무엇을 뜻합니까?</span></button><div class="answer">한 눈만으로는 원근의 깊이를 그릴 수 없듯이, 물질적 사실만 보는 과학자나 영적 측면만 보는 신비주의자는 우주 실체의 참된 깊이를 이해할 수 없다는 뜻입니다. 물질적 마음의 눈은 사실적 지식의 세계를, 영성화된 지성의 눈은 참된 가치의 세계를 보며, 두 관점이 조화될 때 실체의 세계가 드러나고 지혜가 그것을 해석합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>박물관 교수들을 가르치라는 가니드의 권유를 예수는 왜 받아들이지 않았습니까?</span></button><div class="answer">그 교사들은 예수와 가니드가 자신들을 가르치는 데 관심이 없었기 때문입니다. 예수는 영성화되지 않은 학식의 교만이 인간 체험에서 위험한 것이라고 지적하고, 참된 교사는 언제나 배우는 사람으로 머무름으로써 지적 온전함을 지킨다고 말했습니다. 가르침은 받을 준비가 된 사람에게 주어진다는 원칙이 여기서도 드러납니다.</div></div></div>
+  <div class="panel" id="s2-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">130:3.2</div><div class="qtext">그들은 아침 일찍 일어나 인간이 만든 이 훌륭한 인명 구조 장치를 보러 갔고, 가니드가 감탄사를 연발하는 가운데 예수는 이렇게 말했다. “내 아들아, 네 아버지가 세상을 떠나 잠든 뒤에라도, 네가 인도로 돌아가면 너는 이 등대처럼 될 것이다.</div></div><div class="quote"><div class="ref">130:3.4</div><div class="qtext">“그러나 야훼는 멜기세덱의 계시와 아브라함의 언약을 통해 발달한 하나님이다. 유대인들은 아브라함의 후손이며 멜기세덱이 살며 가르쳤던 바로 그 땅을 차지했고, 그가 온 세계로 교사를 보냈기에, 그들의 종교는 결국 다른 어떤 종교보다도 우주 아버지이신 이스라엘의 주 하나님을 더 분명하게 인식하게 되었다.”</div></div><div class="quote"><div class="ref">130:3.6</div><div class="qtext">그는 세계 거룩한 문헌의 가장 뛰어난 저자들이 모두 다소 분명하게 영원하신 하나님의 존재를 인식하고 있으며, 그분의 성품과 필사 사람과의 관계에 관해 상당히 견해가 일치한다는 사실에 매우 놀랐다.</div></div><div class="quote"><div class="ref">130:3.7</div><div class="qtext">“여호수아 교사여, 교사께서는 이 교수들보다 더 많은 것을 아시니 일어나서 제게 말씀해 주신 위대한 것들을 그들에게 말씀해 주셔야 합니다. 그들은 너무 많이 생각하여 안개에 싸여 있습니다. 제가 아버지께 말씀드려 자리를 마련하겠습니다.” 예수는 미소를 지으며 대답했다. “너는 감탄하는 제자이지만, 이 교사들은 너와 내가 그들을 가르치는 데 관심이 없다. 영성화되지 않은 학식의 교만은 인간 체험에서 위험한 것이다. 참된 교사는 언제나 배우는 사람으로 머무름으로써 자신의 지적 온전함을 지킨다.”</div></div><div class="quote"><div class="ref">130:3.10</div><div class="qtext">예수는 가니드에게 그리스 철학과 스토아 교리의 많은 점을 권했지만, 이 믿음 체계들은, 그의 동족 일부의 막연한 가르침과 마찬가지로, 사람들을 하나님을 찾도록 이끌고 영원자를 아는 살아 있는 체험을 누리게 한다는 의미에서만 종교라는 진리를 그 젊은이에게 깊이 심어 주었다.</div></div><div class="quote"><div class="ref">130:4.2</div><div class="qtext">우주 실체의 근원은 무한자이시다. 유한 창조의 물질적 사물들은 파라다이스 원형과 영원하신 하나님의 우주 마음의 시간-공간 반향이다.</div></div><div class="quote"><div class="ref">130:4.3</div><div class="qtext">의지의 완전함과 조화와 일치 속에서만 창조체는 창조주와 하나가 될 수 있다. 그리고 이러한 신성의 상태는 자신의 유한한 인격적 의지를 창조주의 신성한 뜻에 일관되게 일치시키며 시간과 영원 속에서 계속 살아갈 때에만 달성되고 유지된다. 아버지의 뜻을 행하려는 소망이 항상 혼 안에서 최상이어야 하고, 상승하는 하나님의 아들의 마음을 지배해야 한다.</div></div><div class="quote"><div class="ref">130:4.4</div><div class="qtext">한 눈만 가진 사람은 원근의 깊이를 결코 마음속에 그릴 수 없다. 한 눈만 가진 물질 과학자도, 한 눈만 가진 영적 신비주의자와 우의(寓意)론자도 우주 실체의 진정한 깊이를 올바로 그려 보고 충분히 이해할 수 없다. 창조체 체험의 모든 진정한 가치는 인식의 깊이 속에 감추어져 있다.</div></div><div class="quote"><div class="ref">130:4.10</div><div class="qtext">지식은 물질적 사실을 분별하는 마음의 영역이다. 진리는 하나님을 아는 것을 자각하는 영적으로 부여된 지성의 영역이다. 지식은 증명 가능하고, 진리는 체험된다. 지식은 마음의 소유물이며, 진리는 혼, 곧 진보하는 자아의 체험이다. 지식은 비영적 수준의 기능이며, 진리는 우주들의 마음-영 수준의 한 국면이다. 물질적 마음의 눈은 사실적 지식의 세계를 인식하고, 영성화된 지성의 눈은 참된 가치의 세계를 분별한다. 이 두 관점이 동조되고 조화를 이루면 실체의 세계가 드러나며, 그 세계에서 지혜는 우주의 현상들을 진보하는 인격적 체험의 관점에서 해석한다.</div></div><div class="quote"><div class="ref">130:4.11</div><div class="qtext">오류(악)는 불완전함의 벌이다. 불완전성의 특질이나 부적응의 사실들은 물질 수준에서는 비판적 관찰과 과학적 분석으로, 도덕적 수준에서는 인간의 체험으로 드러난다. 악의 존재는 마음의 부정확성과 진화하는 자아의 미성숙함을 증거한다.</div></div><div class="quote"><div class="ref">130:4.13</div><div class="qtext">악은 상대적인 개념이다. 그것은 유한한 사물들과 존재들로 구성된 우주가 무한자의 영원한 실체들의 보편적 표현인 살아 있는 빛을 가릴 때, 그 우주가 드리우는 그림자 속에 나타나는 불완전함을 관찰하는 데서 생겨난다.</div></div><div class="quote"><div class="ref">130:4.15</div><div class="qtext">정적이고 죽은 모든 개념은 잠재적으로 악하다. 상대적이며 살아 있는 진리의 유한한 그림자는 끊임없이 움직인다. 정적 개념은 과학, 정치, 사회, 종교를 언제나 지체시킨다.</div></div></div></div>
+</section>
+<section class="part" id="s3" style="--c:var(--plum)">
+  <div class="head"><span class="num">3</span>
+    <div><h2>크레타에서 로마로 가는 길</h2><p class="sub">두려움을 이기는 신앙과 낙담한 이들을 향한 사역</p></div></div>
+  <p class="summary">크레타 미항에서 예수는 술 취한 남자에게 폭행당하던 노예 소녀를 구했는데, 본문은 이것을 그의 생애에서 몸싸움에 가장 가까운 일로 기록한다. 산에서는 두려움과 열등감에 갇힌 젊은이 포춘에게 마음은 두려움의 노예가 아니라 용감한 동맹이어야 하며 내주하는 영이 신앙으로 두려움을 이기게 하리라고 말했다. 카르타고에서는 시간과 공간을, 몰타와 시라쿠사와 메시나에서는 낙담한 젊은이, 배교한 유대인, 과일 파는 소년을 만나 각자에게 맞는 말을 건넸다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s3-quo">유란시아서 인용 11개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s3-more"><p>크레타에 간 목적은 쉬고 섬을 거닐며 산을 오르는 것이었다. 가니드가 왜 공적으로 가르치지 않느냐고 묻자, 예수는 모든 일은 자기 때가 오기를 기다려야 하며 시간만이 나무의 푸른 열매를 익게 한다고 대답했고, 모세가 사십 년 동안 기다리며 준비한 이야기를 들려주었다. 미항에서 노예 소녀를 구한 날 저녁, 가니드는 그 남자가 맞아야 한다고 생각했고 예수는 왜 그를 때리지 않았는지 설명하느라 애를 먹었다. 산비탈에서 만난 젊은이에게 예수는 먼저 페닉스로 가는 길을 물어 그가 도움을 주는 기쁨을 맛보게 한 뒤, 이번에는 자기가 그의 좌절된 희망의 도시로 가는 길을 안다고 말했다. 그는 젊은이의 강한 몸과 맑은 마음을 일깨우고, 무엇보다 값진 것은 그 안에 사는 영이라고 말했다. 그 영이 두려움의 족쇄에서 풀려나면 마음을 자극하고 몸을 움직이게 하며, 살아 있는 신앙이 사람에 대한 두려움을 이길 것이다. 젊은이는 오늘 다시 태어나 의무로 돌아가야 했다. 카르타고에서는 미트라교 사제에게 시간은 흘러가는 사건들의 흐름이며, 내주하는 영의 인도를 받는 인간의 인격은 일시적 사건들의 물질적 순서를 초월할 수 있다고 설명했다. 시라쿠사의 에스라에게는 하나님을 찾고자 하는 소망 자체가 이미 그분을 찾았다는 증거이며 아버지께서 이미 그를 찾으셨다고 말했다. 나폴리에서는 영의 인도에 응답할 능력이 없는 사람에게 말을 낭비하지 않았다.</p></div>
+  <div class="panel" id="s3-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수는 두려움에 빠진 젊은이에게 어떤 순서로 다가갔습니까?</span></button><div class="answer">그는 곧바로 충고하지 않고 먼저 페닉스로 가는 길을 물어 젊은이가 자기 지식으로 남을 돕는 기쁨을 느끼게 했습니다. 그다음 젊은이의 얼굴에 도움을 구하는 호소가 담겨 있다고 말하며 대화를 열었고, 그의 몸과 마음의 장점을 일깨운 뒤 내주하는 영과 신앙이 두려움을 이기게 할 것이라고 가르쳤습니다. 마지막으로 의무로 돌아가라고 권했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>가니드가 공적으로 가르치지 않는 이유를 묻자 예수는 무엇이라고 대답했습니까?</span></button><div class="answer">모든 일은 자기 때가 오기를 기다려야 하며, 아무리 조바심을 내도 그것이 사람을 자라게 하지 못한다고 대답했습니다. 시간만이 나무의 푸른 열매를 익게 하며, 자기의 내일은 온전히 하늘 아버지의 손에 달려 있다고 했습니다. 그리고 모세가 사십 년 동안 조심스럽게 기다리며 준비했던 이야기를 들려주었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>시라쿠사에서 하나님을 찾을 수 없다고 한 에스라에게 예수는 어떤 관점을 제시했습니까?</span></button><div class="answer">예수는 하나님을 찾고자 하는 소망 자체가 이미 그분을 찾았다는 증거라고 말했습니다. 문제는 하나님을 찾을 수 없다는 데 있지 않으니 아버지께서 이미 그를 찾으셨기 때문이며, 그의 문제는 다만 하나님을 알지 못한다는 것이라고 했습니다. 에스라는 하나님을 찾았고, 뒤에 시라쿠사 최초의 그리스도교 교회를 세웠습니다.</div></div></div>
+  <div class="panel" id="s3-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">130:5.3</div><div class="qtext">“내 아들아, 모든 일은 자기 때가 오기를 기다려야 한다. 너는 세상에 태어났지만, 아무리 걱정하고 조바심을 내도 그것이 너를 자라게 하지는 못한다. 이러한 문제에서는 반드시 시간을 기다려야 한다. 시간만이 나무의 푸른 열매를 익게 한다. 오직 시간이 흘러야만 계절이 계절 뒤에 오고, 일몰이 일출 뒤에 오는 법이다.</div></div><div class="quote"><div class="ref">130:5.4</div><div class="qtext">예수는 소녀의 곤경을 보자 달려가 그 미친 사람의 공격에서 소녀를 끌어냈다. 겁에 질린 아이가 예수에게 매달리는 동안, 예수는 강한 오른팔을 뻗어 그 가엾은 사내가 허공에 분노의 주먹질을 하다가 지쳐 버릴 때까지 안전한 거리에 붙들어 두었다.</div></div><div class="quote"><div class="ref">130:6.3</div><div class="qtext">너는 작은 원수들에게 둘러싸여 있고 많은 장애물에 가로막혀 있을지 모르지만, 이 세상과 우주의 큰 것들과 실제적인 것들은 네 편이다.</div></div><div class="quote"><div class="ref">130:6.3</div><div class="qtext">너의 마음은 지금까지 그래 왔듯이 두려움의 비참한 노예, 낙담과 패배의 종이 될 것이 아니라, 삶의 문제를 푸는 너의 용감한 동맹이 되어야 한다. 그러나 무엇보다 값진 것은 참된 성취의 잠재력, 곧 네 안에 사는 영이다.</div></div><div class="quote"><div class="ref">130:6.4</div><div class="qtext">“젊은이여, 오늘 너는 다시 태어나야 한다. 하나님을 위하여, 신앙과 용기와 사람에 대한 헌신적 봉사의 사람으로 다시 세워져야 한다. 네가 네 안에서 삶에 이렇게 재조정되면 마찬가지로 우주에도 재조정된다. 너는 다시 태어난 것이고, 영으로 태어난 것이며, 이제부터 네 온 생애는 승리하는 성취의 삶이 될 것이다.</div></div><div class="quote"><div class="ref">130:6.5</div><div class="qtext">이 젊은이 포춘은 훗날 크레타에서 그리스도교인들의 지도자가 되었고, 디도의 가까운 동료가 되어 크레타 신자들의 향상을 위해 헌신적으로 일했다.</div></div><div class="quote"><div class="ref">130:7.2</div><div class="qtext">예수는 이렇게 말했다. “네 동료들에게 진심으로 관심을 기울여라. 그들을 사랑하는 법을 배우고, 그들이 원하는 것이 분명한 일을 해 줄 기회를 살펴라.” 그러고는 “친구를 얻고자 하는 자는 스스로 친절함을 보여야 한다”는 옛 유대 속담을 인용했다.</div></div><div class="quote"><div class="ref">130:7.4</div><div class="qtext">거주 세계들에서 파라다이스 아버지의 영이 내주하고 그 영에 의해 방향이 정해지는 인간의 인격은 물리적으로 연관된 실체 가운데 일시적 사건들의 물질적 순서를 초월할 수 있는 유일한 것이다.</div></div><div class="quote"><div class="ref">130:8.1</div><div class="qtext">이곳에서 예수는 의기소침하고 낙담한 클라우두스라는 젊은이와 오랫동안 대화를 나누었다. 이 젊은이는 스스로 목숨을 끊을 생각을 품고 있었으나, 다마스커스의 서기관과 대화를 마친 후 “남자답게 삶에 맞서겠습니다.</div></div><div class="quote"><div class="ref">130:8.2</div><div class="qtext">그러자 예수는 말했다. “네가 진정으로 하나님을 찾고자 한다면, 그 소망 자체가 이미 그분을 찾았다는 증거다. 네 문제는 하나님을 찾을 수 없다는 것이 아니다. 아버지께서 이미 너를 찾으셨기 때문이다.</div></div><div class="quote"><div class="ref">130:8.4</div><div class="qtext">그러나 가니드는 예수가 길거리 거지에게 동전을 건넨 뒤, 멈춰 서서 그 사람에게 위로의 말을 건네기를 거부했을 때 예수의 말의 의미를 이해하지 못했다. 이에 예수는 말했다. “네가 하는 말을 이해할 능력이 없는 자에게 왜 말을 낭비하느냐? 아버지의 영은 아들됨의 능력이 없는 자를 가르치고 구원할 수 없다.” 이는 그 사람이 정상적인 마음을 지니지 못했다는 것, 곧 영의 인도에 응답할 능력이 없다는 것을 뜻했다.</div></div></div></div>
+</section>
+<section class="part" id="s4" style="--c:var(--gold)">
+  <div class="head"><span class="num">4</span>
+    <div><h2>로마의 종교 지도자들과 세 담론</h2><p class="sub">참된 가치, 선과 악, 진리와 신앙</p></div></div>
+  <p class="summary">로마에서 예수는 스토아 철학자 다섯, 견유학자 열하나, 신비 제의 지도자 열여섯을 골라 육 개월 동안 친밀하게 교제했다. 그는 그들의 오류를 공격하지 않고 그들이 가르친 것 속의 진리를 꾸미고 밝혀 오류를 밀어내게 했고, 그 가운데 서른 명이 로마 그리스도교의 핵심이 되었다. 스토아학자 앙가몬에게는 참된 가치의 기준을, 견유학자 마르두스에게는 선과 악의 상대성을, 미트라교 대사제 나본에게는 진리와 신앙을 가르쳤다. 그들 누구도 다마스커스의 서기관이 누구였는지 깨닫지 못했다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s4-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s4-more"><p>로마에 도착한 지 사흘째 되는 날 세 사람은 황제 티베리우스를 만났고, 황제는 예수의 왕다운 태도에 감탄했다. 예수가 이 여행에 동의한 가장 큰 이유는 세계 각지에서 모인 로마의 필사자 집단을 연구하고 그들과 어울리려는 열망이었다. 그는 자신의 사자들이 머지않아 로마에 와서 하늘 왕국을 선포하리라는 것을 내다보고, 그들의 메시지가 잘 받아들여지도록 길을 준비했다. 그 일은 전적으로 개인적이어서 한 번에 세 명을 넘게 만나지 않았고 대부분 한 사람씩 가르쳤다. 이 사람들이 전통에 얽매이지 않았기에 그런 훈련이 가능했다. 본문은 그리스도교가 유럽에 빠르게 퍼진 기초로 세 가지를 드는데, 베드로를 사도로 선택한 일, 예루살렘에서 스데반과 나눈 대화, 그리고 이 서른 명의 로마인을 미리 준비시킨 일이다. 앙가몬에게 예수는 과학자가 과학자로서 물질적 사실의 관계를 발견하는 데 한정되며, 도덕적 통찰 없는 물질 문화의 무제한 진보는 문명에 위협이 될 수 있다고 말했다. 마르두스에게는 선과 악이 인간 이해의 상대적 수준을 상징하는 말이며, 혼은 내주하는 영이 세운 영적 기준으로 선과 악 사이에서 살아 있는 선택을 해야 한다고 가르쳤다. 나본에게는 진리가 말이 아니라 삶으로만 정의될 수 있고, 지식은 사실을, 지혜는 관계를, 진리는 실체 가치를 다룬다고 했다. 그리고 진리는 신앙 없이는 인간의 소유가 될 수 없다고 덧붙였다.</p></div>
+  <div class="panel" id="s4-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수가 로마의 종교 지도자들을 가르친 방식의 특징은 무엇입니까?</span></button><div class="answer">그는 단 한 번도 그들의 오류를 공격하거나 가르침의 결함을 언급하지 않았습니다. 대신 그들이 가르친 것 속의 진리를 골라 그들의 마음속에서 꾸미고 밝혀, 고양된 진리가 관련된 오류를 스스로 밀어내게 했습니다. 이렇게 준비된 사람들은 훗날 그리스도교 선교사들의 가르침 속에서 비슷한 진리를 알아볼 수 있었습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>마르두스와의 대화에서 예수는 선을 어떻게 설명했습니까?</span></button><div class="answer">선은 진리처럼 상대적이며 언제나 악과 대비된다고 했습니다. 선은 살아 있고 언제나 진보하며 언제나 인격적 체험이고, 진리와 아름다움의 분별과 연관됩니다. 파라다이스에 이를 때까지 선은 소유라기보다 추구이며, 의로움에 굶주리고 목마를수록 선의 부분적 성취에서 더 큰 만족을 체험하게 된다고 설명했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>나본에게 가르친 진리와 신앙의 관계는 무엇입니까?</span></button><div class="answer">진리는 말로 정의될 수 없고 삶을 통해서만 정의되며, 언제나 지식 이상이라고 했습니다. 그러나 진리는 신앙 없이는 인간의 소유가 될 수 없는데, 인간의 생각과 지혜와 이상이 그의 신앙보다 높아질 수 없기 때문입니다. 신앙은 내주하는 신성한 불꽃의 활동을 풀어놓으며, 이것이 영원한 생존의 잠재력이라고 설명했습니다.</div></div></div>
+  <div class="panel" id="s4-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">132:0.3</div><div class="qtext">예수가 이 여행을 하기로 동의한 가장 큰 이유는 바로 세계 각지에서 모인 이 유란시아 필사자 집단을 연구하고 그들과 어울리고자 하는 열망 때문이었다.</div></div><div class="quote"><div class="ref">132:0.4</div><div class="qtext">그는 단 한 번도 그들의 오류를 공격하거나 그 가르침의 결함을 언급조차 하지 않았다. 각 경우에 그는 그들이 가르친 것 속의 진리를 골라내고, 그 진리를 그들의 마음속에서 꾸미고 밝혀서 아주 짧은 시간에 이 고양된 진리가 관련된 오류를 효과적으로 밀어내게 했다.</div></div><div class="quote"><div class="ref">132:0.5</div><div class="qtext">이 놀라운 일의 의의는, 예수가 로마에서 가르친 이 서른두 명의 종교 지도자 가운데 두 명만이 열매를 맺지 못했고, 나머지 서른 명은 로마에서 그리스도교를 세우는 데 핵심적 역할을 하였으며, 그중 일부는 주요 미트라 사원을 이 도시의 첫 그리스도교 교회로 바꾸는 데 기여했다는 점을 상기할 때 더욱 분명해진다.</div></div><div class="quote"><div class="ref">132:0.9</div><div class="qtext">그들의 모든 체험을 통틀어, 스데반도 이 서른 명의 선택된 자들도 그 이름이 자신들의 종교적 가르침의 주제가 된 그 사람과 한때 대화를 나누었다는 것을 결코 깨닫지 못했다. 원래의 서른두 명을 위한 예수의 일은 전적으로 개인적이었다. 그는 이들을 위해 일하는 동안 한 번에 세 명을 넘게 만난 적이 없었고 두 명을 넘는 경우도 드물었으며, 대부분의 경우 한 사람씩 가르쳤다. 그가 이 위대한 종교 훈련의 일을 할 수 있었던 이유는 이 남녀가 전통에 얽매이지 않았기 때문이었다. 그들은 장래의 모든 종교 발전에 대한 고정된 선입견의 희생자가 아니었다.</div></div><div class="quote"><div class="ref">132:1.2</div><div class="qtext">참된 가치의 기준은 영적 세계와 영원한 실체의 신성한 수준에서 찾아야 한다. 상승하는 필사자에게 모든 낮고 물질적인 기준은 일시적이고 부분적이며 열등한 것으로 보아야 한다.</div></div><div class="quote"><div class="ref">132:1.3</div><div class="qtext">인류의 도덕적 통찰과 영적 성취가 그에 비례하여 증가하지 않는다면, 순전히 물질주의적인 문화의 무제한 진보는 결국 문명에 위협이 될 수 있다. 순전히 물질주의적인 과학은 모든 과학적 노력을 파괴할 잠재적 씨앗을 그 안에 품고 있는데, 바로 이런 태도가 도덕적 가치의 감각을 버리고 영적 달성 목표를 부인한 문명의 궁극적 붕괴를 예고하기 때문이다.</div></div><div class="quote"><div class="ref">132:2.2</div><div class="qtext">그러나 시간 속에서 생존하여 영원 속으로 떠오르는 혼은, 하늘에 계신 아버지께서 사람의 마음에 거하도록 보내신 신성한 영이 세운 영적 기준의 참된 가치로 규정되는 대로, 선과 악 사이에서 살아 있는 인격적 선택을 해야 한다. 내주하는 이 영이 바로 인격 생존의 기준이다.</div></div><div class="quote"><div class="ref">132:2.6</div><div class="qtext">네가 창조체 발달의 우주 척도를 오를수록 선은 증가하고 악은 줄어든다. 이는 선-체험과 진리-분별 능력에 완전히 상응한다. 오류를 저지르거나 악을 체험할 가능성은 상승하는 인간의 혼이 최종 영 수준에 도달할 때까지 완전히 사라지지 않는다.</div></div><div class="quote"><div class="ref">132:2.8</div><div class="qtext">네가 파라다이스 수준에 도달할 때까지, 선은 언제나 소유라기보다는 추구이며, 성취의 체험이라기보다는 목표일 것이다. 그러나 네가 의로움에 굶주리고 목마를수록, 선의 부분적 성취 속에서 더 큰 만족을 체험하게 된다. 세상에 선과 악이 존재한다는 사실은 인간의 도덕적 의지, 곧 이 가치들을 식별하고 또 그 사이에서 선택할 수 있는 인격의 존재와 실체에 대한 적극적 증거이다.</div></div><div class="quote"><div class="ref">132:2.10</div><div class="qtext">악의 가능성은 도덕적 선택에 필수적이지만, 실제 악이 반드시 존재해야 하는 것은 아니다. 그림자는 상대적으로만 실제이다. 실제 악은 인격적 체험으로서 필요하지 않다. 잠재적 악은 영적 발달의 낮은 수준에서 도덕적 진보의 영역에서 결정 자극으로 똑같이 잘 작용한다. 악은 도덕적 마음이 그것을 선택할 때에만 인격적 체험의 실체가 된다.</div></div><div class="quote"><div class="ref">132:3.2</div><div class="qtext">진리는 말로 정의될 수 없고, 오직 삶을 통해서만 정의될 수 있다. 진리는 언제나 지식 이상이다. 지식은 관찰된 사실에 속하지만, 진리는 그러한 순수한 물질적 수준을 초월하여 지혜와 함께하며 인간 체험, 심지어 영적이고 살아 있는 실체와 같은 측정할 수 없는 것들을 포괄한다. 지식은 과학에서 나오고, 지혜는 참된 철학에서, 진리는 영적 생활의 종교적 체험에서 비롯된다. 지식은 사실을 다루고, 지혜는 관계를 다루며, 진리는 실체 가치를 다룬다.</div></div><div class="quote"><div class="ref">132:3.5</div><div class="qtext">그러나 진리는 신앙 없이는 인간의 소유가 될 수 없다. 이는 인간의 생각, 지혜, 윤리, 이상이 그의 신앙, 곧 그의 숭고한 희망보다 결코 높아질 수 없기 때문이다. 모든 참된 신앙은 깊은 성찰, 진지한 자기비판, 그리고 타협하지 않는 도덕적 의식에 기초한다. 신앙은 영성화된 창조적 상상의 영감이다.</div></div></div></div>
+</section>
+<section class="part" id="s5" style="--c:var(--coral)">
+  <div class="head"><span class="num">5</span>
+    <div><h2>개인적 사역, 부의 청지기, 부처</h2><p class="sub">로마 시민 오백 명과의 만남과 주변 여행</p></div></div>
+  <p class="summary">로마에서 예수는 오백 명이 넘는 사람들과 개인적으로 접촉했다. 그의 메시지의 핵심은 언제나 하늘 아버지의 사랑과 자비, 그리고 사람이 사랑의 하나님의 신앙-아들이라는 기쁜 소식이었다. 한 부유한 시민에게는 재산을 신탁으로 여기고 열 가지 출처에 따라 다르게 관리하라고 조언했다. 북이탈리아에서는 진리에 굶주리지 않은 사람에게 하나님을 나타낼 수 없다고 말했고, 스위스 산지에서는 부처를 하늘 아버지를 시야에서 잃은 고아 선지자로 평가했다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s5-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s5-more"><p>예수는 사람들을 대할 때 주로 질문으로 대화를 이끌었고, 가장 많이 가르친 사람들에게 가장 적게 말했다. 그에게서 가장 큰 유익을 얻은 이들은 짐과 걱정으로 낙심한 사람들이었다. 그는 노예주 클라우디우스에게 사람이 하나님의 아들이라는 것을 이야기했고, 그는 다음 날 노예들에게 자유를 베풀었다. 그리스인 의사에게는 환자가 몸뿐 아니라 마음과 혼을 지닌 존재임을 말했고, 거짓 고발당한 가난한 사람을 변호하며 민간 정부가 정의에 기초하듯 참된 종교는 자비에 기초한다고 말했다. 길 잃은 아이를 어머니에게 돌려보낸 뒤에는 대부분의 사람이 안전에서 멀지 않은데도 두려움에 울고 있다고 가니드에게 말했다. 부자에게 준 조언은 그 사람만을 위한 것이었다. 예수는 상속, 발견, 거래, 부당한 착취, 이자, 천재성, 우연, 도둑질, 신탁, 노동이라는 열 가지 출처를 들고, 출처마다 정의와 형평에 따라 관리하라고 했다. 압제받는 이의 땀에서 나온 재물은 되돌려 주어야 하고, 사기로 얻은 이득은 정당한 소유자에게 돌려주어 재산을 깨끗이 해야 한다. 의심스러울 때는 궁핍한 이들에게 유리하게 결정하라고 권했다. 부처에 대해서는 그가 위대한 사람이었으나 하나님 없이 하나님의 사자로 살고 가르치려 했으며, 구원의 배를 항구 바로 앞까지 인도했지만 잘못된 항해 도표로 좌초했다고 평가했다. 새 종교를 만들자는 가니드에게는 종교는 만들어지는 것이 아니라고 답했다.</p></div>
+  <div class="panel" id="s5-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>부자에게 준 조언에서 예수가 특히 강조한 원칙들은 무엇입니까?</span></button><div class="answer">먼저 이 조언이 오직 그 사람을 위한 것이며 다른 부자들에게 강요하지 말라고 당부했습니다. 재산을 신탁으로 여기고 그 출처를 열 가지로 분석해, 출처마다 정의와 형평과 공정의 법칙에 따라 관리하라고 했습니다. 착취나 사기로 얻은 부는 되돌려 주어야 하고, 형평에 관해 정직하게 의심이 들 때는 궁핍한 이들에게 유리하게 결정하라고 권했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>예수는 왜 북이탈리아에서 만난 이교도에게 말을 걸지 않았습니까?</span></button><div class="answer">그 사람은 진리에 굶주려 있지 않았고, 자신에 대해 불만이 없었으며, 도움을 구할 마음도 없었기 때문입니다. 예수는 하나님을 찾지 않는 사람에게 하나님을 나타낼 수 없다고 설명했습니다. 그 대신 하나님을 아는 사람의 참된 일은 자기 삶을 통해 아버지가 드러나도록 사는 것이며, 그러면 하나님을 찾는 사람이 스스로 도움을 청하게 된다고 했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>예수는 부처와 불교를 어떻게 구별해서 평가했습니까?</span></button><div class="answer">부처는 불교보다 훨씬 더 나았으며 위대한 사람이자 선지자였지만, 하늘 아버지를 시야에서 잃은 고아 선지자였다고 했습니다. 그는 구원의 배를 항구 바로 앞까지 인도했으나 잘못된 항해 도표로 좌초했습니다. 불교 민족들은 철학적 배를 버리고 부처의 고귀한 영을 붙잡을 때 비로소 안식의 항구에 들어갈 수 있다고 평가했습니다.</div></div></div>
+  <div class="panel" id="s5-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">132:4.2</div><div class="qtext">그의 메시지의 핵심은 언제나 하늘 아버지의 사랑과 그분의 자비의 진리, 그리고 사람이 바로 이 사랑의 하나님의 신앙-아들이라는 기쁜 소식이었다.</div></div><div class="quote"><div class="ref">132:4.3</div><div class="qtext">그는 예루살렘에서도, 알렉산드리아에서도 결코 얻을 수 없었을 인간의 다양한 인종에 대한 지식을 얻었다. 그는 이 육 개월을 지상 생애의 그와 같은 어느 기간 중에서도 가장 풍부하고 유익한 시기 가운데 하나로 늘 여겼다.</div></div><div class="quote"><div class="ref">132:4.6</div><div class="qtext">예수는 티베르강을 따라 걷던 한 로마 병사에게 말했다. “손뿐 아니라 마음도 용감하라. 정의를 실현하는 용기를 내고 자비를 베풀 수 있는 넓은 마음을 가져라. 네가 상관에게 복종하듯 너의 낮은 본성을 더 높은 본성에 복종시켜라. 선을 존중하고 진리를 높여라. 추한 것을 버리고 아름다운 것을 선택하라. 동료를 사랑하고 온 마음을 다해 하나님을 찾으라. 하나님은 하늘에 계신 네 아버지이시기 때문이다.”</div></div><div class="quote"><div class="ref">132:4.8</div><div class="qtext">“정의는 나라를 위대하게 만든다. 그리고 나라가 위대할수록 가장 비천한 시민에게도 부당한 일이 일어나지 않도록 더 주의를 기울일 것이다. 돈과 권력을 가진 자들만 법정에서 신속한 정의를 얻을 수 있는 나라에 화가 있을 것이다. 재판관의 신성한 의무는 죄인을 처벌하는 것뿐 아니라 무고한 자를 무죄로 하는 것이다. 그 법정의 공정성, 공평성, 청렴성에 국가의 존립이 달려 있다. 민간 정부는 정의에 기초하니, 이는 참된 종교가 자비에 기초하는 것과 같다.” 재판관은 사건을 다시 열었고, 증거를 가려낸 뒤 죄수를 석방했다.</div></div><div class="quote"><div class="ref">132:5.1</div><div class="qtext">여러 차례의 친밀한 대화를 나눈 후, 이 부유한 시민은 예수에게 만약 그가 부를 소유하게 된다면 무엇을 할 것인지 물었고, 예수는 이렇게 대답했다. “나는 물질적 부를 물질적 삶의 향상을 위해 증여하겠으며, 지식, 지혜, 그리고 영적 봉사를 통해 지적 삶을 풍요롭게 하고, 사회적 삶을 고귀하게 하며, 영적 삶을 증진시키기 위해 봉사하겠소. 나는 물질적 부를 다음 세대와 그 후속 세대의 이익과 고귀함을 위해 한 세대의 자원을 현명하고 효과적으로 관리하는 수탁자로서 다루겠소.”</div></div><div class="quote"><div class="ref">132:5.13</div><div class="qtext">“그러니, 내 친구여, 만약 당신이 하나님 앞에서 그리고 인간에 대한 봉사에서 당신의 막대한 재산의 신실하고 공정한 청지기가 되기를 원한다면, 당신의 부를 이 열 가지 주요 부문으로 대략 나눈 다음, 정의·형평·공정·참된 효율의 법칙을 지혜롭고 정직하게 해석하여 각 부분을 관리해야 하오.</div></div><div class="quote"><div class="ref">132:5.22</div><div class="qtext">“8. 당신 재산의 어느 부분이라도 사기에서 나온 것을 알고 있다면, 당신 부의 무엇이라도 부정직한 관행이나 불공정한 방법으로 축적되었다면, 당신의 재물이 동료와의 불의한 거래의 산물이라면, 이 모든 부정하게 얻은 이득을 정당한 소유자에게 서둘러 돌려주시오. 온전히 배상하고 그리하여 당신의 재산을 모든 부정직한 재물에서 깨끗이 하시오.</div></div><div class="quote"><div class="ref">132:6.1</div><div class="qtext">“가니드, 알다시피 대부분의 사람은 이 길 잃은 아이와 같다. 이 아이가 집에서 조금밖에 떨어져 있지 않았듯이, 그들은 사실 안전과 안심에서 얼마 멀지 않은데도 많은 시간을 두려움에 울고 슬픔에 괴로워하며 보낸다.</div></div><div class="quote"><div class="ref">132:7.2</div><div class="qtext">하나님을 찾지 않는 사람에게 하나님을 나타낼 수는 없다. 원하지 않는 혼을 구원의 기쁨으로 이끌 수는 없다. 다른 사람이 그런 동료 필사자를 하늘에 계신 아버지께 인도하는 수단이 될 수 있으려면, 그 사람이 먼저 삶의 체험의 결과로 진리에 굶주리거나, 아니면 신성한 아버지를 아는 사람들의 삶과 접촉한 결과로 하나님을 알기를 원해야 한다. 우리가 하나님을 안다면, 땅에서 우리의 참된 일은 우리 삶을 통해 아버지가 자신을 드러내실 수 있도록 사는 것이다.</div></div><div class="quote"><div class="ref">132:7.4</div><div class="qtext">부처는 위대한 사람이었고, 심지어 그의 백성들에게는 선지자였다. 그러나 그는 고아 선지자였다. 내 말은 그가 일찍이 영적 아버지, 곧 하늘에 계신 아버지를 시야에서 잃어버렸다는 뜻이다.</div></div><div class="quote"><div class="ref">132:7.5</div><div class="qtext">“고노드, 아시다시피 부처는 영 안에서 하나님을 알았으나 마음 안에서 그분을 분명히 발견하는 데는 실패했다. 유대인들은 마음 안에서 하나님을 발견했지만 영 안에서 그분을 아는 데는 대체로 실패했다.</div></div><div class="quote"><div class="ref">132:7.6</div><div class="qtext">“교사여, 당신과 제가 새 종교를 만듭시다. 인도에 충분히 좋고 로마에 충분히 큰 것으로요. 어쩌면 유대인들에게 야훼와 맞바꿀 수도 있겠지요.” 예수가 대답했다. “가니드, 종교는 만들어지는 것이 아니다. 사람의 종교는 오랜 세월에 걸쳐 자라나지만, 하나님의 계시는 동료들에게 하나님을 드러내는 사람들의 삶 속에서 땅 위에 번쩍인다.” 그러나 둘은 이 선지자적 말의 의미를 이해하지 못했다.</div></div></div></div>
+</section>
+<section class="part" id="s6" style="--c:var(--green)">
+  <div class="head"><span class="num">6</span>
+    <div><h2>귀환길: 자비와 정의, 아내, 고린도</h2><p class="sub">약한 자를 구하되 심판하지 않는 태도</p></div></div>
+  <p class="summary">타렌툼으로 가는 길에 예수는 공격당하는 소년을 구했지만 공격자를 때리려는 가니드는 제지했다. 자비의 사역은 개인의 일이고 정의의 처벌은 사회와 우주 행정 집단의 기능이라는 것이다. 타렌툼 선착장에서는 아내를 학대하는 남편에게, 여자가 자발적으로 권위를 주지 않는 한 남자는 정당한 권위가 없으며 남녀는 하나님의 동반자라고 가르쳤다. 고린도에서는 두 기녀를 물리친 가니드를 꾸짖고, 그들을 하나님의 사랑받는 자녀로 대하며 새 삶의 길을 열어 주었다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s6-quo">유란시아서 인용 12개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s6-more"><p>귀환길의 첫 대화는 카스트 제도에 관한 것이었다. 예수는 하나님 앞에서 모든 필사자가 동등한 위치에 서 있으며, 하나님의 눈에는 하나님의 뜻을 행하려는 자들과 그렇지 않은 자들의 두 부류만 있다고 말했다. 타렌툼 근처에서 소년을 구한 사건 뒤 가니드는 정의가 벌을 요구하지 않느냐고 물었다. 예수는 자기가 할 일은 공격받는 소년을 구하고 약한 쪽이 도망칠 시간 동안 공격자를 붙잡아 두는 것까지였다고 설명했다. 공격자의 동기를 심판하고 벌을 집행하는 일은 모든 사정을 아는 이들에게 맡겨져 있으며, 벌에 관해 두 사람의 의견이 같기 어렵다는 것이다. 자기 방어에 관한 물음에는 도덕적 판단력이 없는 창조체에게는 스스로를 방어하겠지만 아들됨의 동료를 미리 벌하지는 않겠다고 했고, 우주 전체가 자기에게 우호적임을 확신한다고 말했다. 선착장에서 예수는 격분한 남편을 따로 불러 그의 정의감을 인정하며 대화를 열었고, 남자가 아내와 자녀에게 베푸는 돌봄은 그가 도달한 영적 자의식의 척도라고 가르쳤다. 고린도에서는 회당장 크리스퍼스를 스무 번 넘게 만났고, 가니드는 유대인 가정에서 여성의 지위를 보고 하나의 계시로 받아들였다. 기녀들을 만난 밤 예수는 그들이 고의로 악하지 않으며 절망에 가까운 낙담 속에서 압력에 굴복했다고 말했다. 그는 그들을 유스투스의 집에 맡기며 새 삶을 위해 기도하겠다고 했다. 고린도에서는 제분업자, 백부장, 판사, 가출한 소년, 사형수에게도 각자에게 맞는 말을 남겼다.</p></div>
+  <div class="panel" id="s6-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>예수는 자비와 정의를 어떻게 구별했습니까?</span></button><div class="answer">자비의 사역은 언제나 개인의 일이지만 정의의 처벌은 사회와 정부와 우주 행정 집단의 기능이라고 했습니다. 개인으로서 그는 공격받는 소년을 구하고 공격자를 제지하는 데 필요한 만큼 힘을 썼을 뿐, 공격자의 동기를 심판하고 벌을 집행하려 하지 않았습니다. 자비는 넘칠 수 있지만 정의는 정확해야 하므로 공정한 심판을 맡은 이들에게 맡겨야 한다는 것입니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>타렌툼 선착장에서 예수가 남편에게 가르친 아내의 지위는 무엇입니까?</span></button><div class="answer">여자가 기꺼이 자발적으로 권위를 주지 않는 한 남자는 여자에 대해 정당한 권위가 없다고 가르쳤습니다. 남자와 여자는 불멸의 혼의 잠재력을 지닐 존재를 창조하는 데 협력한다는 점에서 하나님과 동반자이며, 아내와 삶을 동등한 조건으로 나누는 것은 하나님과 같이 되는 일이라고 했습니다. 이 말은 고노드가 가정을 다시 세우기로 결심하게 했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>고린도에서 기녀들을 대하는 예수의 태도는 가니드의 태도와 어떻게 달랐습니까?</span></button><div class="answer">가니드는 예수의 높은 이상을 생각해 날카로운 말과 무례한 손짓으로 그들을 물리쳤습니다. 예수는 그의 의도가 선하다고 인정하면서도, 하나님의 자녀들에게 그렇게 말해서는 안 되며 우리에게 그들을 심판할 자리가 없다고 했습니다. 그는 그들의 얼굴에서 악이 아니라 슬픔을 보았고, 음식을 나누고 새 삶을 도울 사람에게 그들을 맡겼습니다.</div></div></div>
+  <div class="panel" id="s6-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">133:0.3</div><div class="qtext">예수가 말했다. “비록 인간들이 여러 방면에서 서로 다르지만, 하나님 앞과 영적 세계에서는 모든 필사자가 동등한 위치에 서 있다. 하나님의 눈에는 필사자가 단 두 부류만 있다.</div></div><div class="quote"><div class="ref">133:1.2</div><div class="qtext">“가니드, 정말로 너는 이해하지 못하고 있다. 자비의 사역은 언제나 개인의 일이지만, 정의의 처벌은 사회·정부·우주 행정 집단의 기능이다.</div></div><div class="quote"><div class="ref">133:1.2</div><div class="qtext">어떤 이는 마흔 대의 채찍질을, 또 어떤 이는 스무 대를, 또 다른 이는 정당한 벌로 독방 감금을 권할 것이다. 이 세상에서는 이런 책임이 집단에 맡겨지거나 집단이 선택한 대표자들이 집행하는 편이 낫다는 것을 알지 못하느냐?</div></div><div class="quote"><div class="ref">133:1.4</div><div class="qtext">가니드, 나는 하늘 아버지의 보호를 절대적으로 믿는다. 나는 아버지의 뜻을 행하는 데 헌신하고 있다. 나는 나에게 진정한 해가 올 수 있다고 믿지 않는다. 그리고 나의 필생의 일이 내 적들이 내게 가하고자 하는 그 무엇으로도 정말로 위태로워질 수 있다고 믿지 않으며, 우리 친구들에게서는 분명 두려워할 폭력이 없다. 나는 우주 전체가 나에게 우호적이라는 것을 절대적으로 확신하며, 이 전능한 진리를, 그와 반대되는 모든 겉모습에도 불구하고, 나는 전심의 신뢰로 한사코 믿는다.”</div></div><div class="quote"><div class="ref">133:2.2</div><div class="qtext">남자가 기꺼이 아내와 자녀들에게 베푸는 사랑 어린 돌봄과 배려는 그 남자가 창조적이고 영적인 자의식의 더 높은 수준에 도달한 척도요. 남자와 여자는 자라서 불멸의 혼의 잠재력을 지니게 되는 존재들을 창조하는 데 협력한다는 점에서 하나님과 동반자라는 것을 모르시오?</div></div><div class="quote"><div class="ref">133:3.4</div><div class="qtext">처음에는 유대인 가정에서의 여성의 지위에 충격을 받았지만, 곧 매료되었다. 이 젊은 인도인에게 그것은 하나의 계시였다.</div></div><div class="quote"><div class="ref">133:3.6</div><div class="qtext">“네 의도는 선하지만, 설령 그들이 잘못을 저지르는 자녀들일지라도, 하나님의 자녀들에게 감히 그렇게 말해서는 안 된다. 우리가 누구이기에 이 여자들을 심판하는 자리에 앉겠느냐?</div></div><div class="quote"><div class="ref">133:3.7</div><div class="qtext">그들의 얼굴을 보면 그들이 많은 슬픔을 겪었음을 알 수 있다. 그들은 겉보기에 잔인한 운명의 손에 많은 고통을 겪었다. 그들은 의도적으로 이런 삶을 선택한 것이 아니라, 절망에 가까운 낙담 속에서 그때그때의 압력에 굴복했고, 자기들에게는 희망이 없어 보이는 상황에서 벗어날 가장 좋은 길로 이 역겨운 생계 수단을 받아들였다.</div></div><div class="quote"><div class="ref">133:3.9</div><div class="qtext">유스투스의 아내 마르다가 식탁에 음식을 차려 놓자, 예수는 뜻밖에 그들과 작별하며 말했다. “시간이 늦어 가고 젊은이의 아버지가 우리를 기다리고 있을 것이므로, 당신들 세 여자, 곧 지극히 높으신 이의 사랑받는 자녀들을 여기 함께 남겨 두고 떠나는 것을 양해해 주기를 바라오. 그리고 당신들이 땅에서의 새롭고 더 나은 삶과 저 너머 위대한 세계에서의 영원한 삶을 계획하는 동안, 나는 당신들의 영적 인도를 위해 기도하겠소.”</div></div><div class="quote"><div class="ref">133:4.3</div><div class="qtext">로마 백부장에게 그는 말했다. “카이사르의 것은 카이사르에게, 하나님의 것은 하나님께 바쳐라. 하나님의 진실한 섬김과 카이사르에 대한 충성스러운 섬김은 서로 충돌하지 않는다. 단, 카이사르가 오직 신만이 요구할 수 있는 경의를 감히 자기 것으로 가로채려 하지 않는 한 그렇다. 네가 하나님을 알게 된다면, 하나님께 대한 충성은 가치 있는 황제에게 바치는 너의 헌신에서 너를 더욱더 충성스럽고 신실하게 만들 것이다.”</div></div><div class="quote"><div class="ref">133:4.11</div><div class="qtext">가출한 소년에게 예수는 말했다. “기억해라. 네가 도망칠 수 없는 두 가지가 있다. 그것은 하나님과 너 자신이다. 네가 어디로 가든지, 너는 너 자신과 네 마음속에 사는 하늘 아버지의 영을 데리고 간다. 내 아들아, 너 자신을 속이려 하기를 그만두어라. 인생의 사실들을 직면하는 용감한 실천에 자리를 잡아라. 내가 너에게 가르친 대로, 하나님과의 아들됨의 확신과 영원한 생명의 확실성을 굳게 붙잡아라. 오늘부터는 참된 사람, 곧 인생을 용감하고 지혜롭게 직면하기로 결심한 사람이 되기를 작정하라.”</div></div><div class="quote"><div class="ref">133:4.12</div><div class="qtext">너의 동료들은 네가 행한 것으로 너를 심판할 수밖에 없지만, 네가 용서를 호소할 수 있는 심판자가 계시며, 그분은 너의 참된 동기와 더 나은 의도로 너를 심판하실 것이다. 네 회개가 참되고 네 신앙이 진실하다면, 하나님의 심판을 두려워할 필요가 없다. 네 잘못이 사람이 부과한 사형이라는 벌을 수반한다는 사실이 하늘 법정 앞에서 네 혼이 정의를 얻고 자비를 누릴 기회를 해치지는 않는다.”</div></div></div></div>
+</section>
+<section class="part" id="s7" style="--c:var(--sky)">
+  <div class="head"><span class="num">7</span>
+    <div><h2>아테네·에베소·키프로스, 그리고 작별</h2><p class="sub">과학과 종교, 혼과 마음, 교사 여호수아의 사명</p></div></div>
+  <p class="summary">아테네에서 예수는 과학은 물리적 에너지 활동을, 종교는 영원한 가치를 다루며, 참된 철학은 둘을 상호 연관시키는 지혜에서 자란다고 말했다. 에베소에서는 혼을 인간을 동물 수준 위로 높이는 자기 성찰적이고 영을 지각하는 부분으로 정의했고, 키프로스에서는 자아가 감각이나 의식 상태의 단순한 합이 아니라고 가르쳤다. 우르에서 지식과 지혜와 진리를 이야기한 뒤 차락스에서 두 사람과 작별했고, 가니드는 훗날 십자가의 교사에 대해 들었지만 그가 자기 교사였다는 것을 알지 못했다.</p>
+  <div class="btns">
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-more">더 알아보기 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-q">소그룹 질문과 모범답안 <span class="chev">&#9662;</span></button>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="s7-quo">유란시아서 인용 14개 <span class="chev">&#9662;</span></button>
+  </div>
+  <div class="panel more" id="s7-more"><p>아테네의 여관에서 한 그리스 철학자의 긴 강연을 들은 뒤 예수는 과학자들이 언젠가 중력과 빛과 전기의 에너지를 측정할 수는 있겠지만 그것이 무엇인지는 결코 과학적으로 말할 수 없다고 했다. 논리와 수학은 물질 세계에서 유효하지만 인생 문제에 적용할 때는 전적으로 믿을 만하지 않다. 열 사람이 양털을 일 분에 깎을 수 있다는 계산은 건전한 수학이지만 참이 아니며, 반대로 조율된 인격의 연합은 산술적 합보다 훨씬 큰 힘을 나타낸다. 과학과 종교가 덜 독단적이 되고 비판에 관대해질 때 철학은 통일성을 이루기 시작하며, 양적 사실과 질적 가치가 파라다이스 아버지 안에 공통의 원인을 가진다고 생각할 때 우주를 아는 마음 상태에 이른다. 에베소에서 예수는 자의식 그 자체는 혼이 아니며 도덕적 자의식이 혼의 기초라고 말했다. 신성한 영은 마음이 처음 도덕적 활동을 시작할 때 도착하고 그 순간 혼이 탄생하며, 물질 과학도 순수한 영 시험도 혼을 증명하지 못하지만 도덕적으로 의식하는 모든 필사자는 자기 혼의 존재를 실제적 체험으로 안다. 키프로스에서 가니드가 중병에서 회복한 뒤 예수는 관념이 감각에 자아의 성찰적 해석을 더한 것이며, 마음은 이중 충성의 갈등을 견디지 못한다고 가르쳤다. 안디옥에서는 언젠가 다시 오게 될 것이라고 말했고, 우르에서는 지혜를 높이라는 히브리 현인의 말이 가니드를 매료했다. 차락스의 작별에서 가니드는 하늘 아버지가 교사와 비슷한 분일 것이라고 말했다.</p></div>
+  <div class="panel" id="s7-q"><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q1</span><span>아테네에서 예수는 과학, 종교, 철학의 관계를 어떻게 정리했습니까?</span></button><div class="answer">과학은 물리적 에너지 활동을 다루고 종교는 영원한 가치를 다루며, 참된 철학은 이 양적 관찰과 질적 관찰을 상호 연관시키는 지혜에서 자란다고 했습니다. 순전히 물리적인 과학자는 수학적 교만과 영적 맹목에 빠질 위험이 있고, 양적 사실과 질적 가치가 파라다이스 아버지 안에 공통의 원인을 가진다고 생각할 때 우주의 통일성을 이해하게 된다고 했습니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q2</span><span>에베소의 담론에서 혼은 어떻게 정의되며 내주하는 영과 어떻게 구별됩니까?</span></button><div class="answer">혼은 인간을 동물 세계의 수준 위로 영원히 높이는, 자기 성찰적이고 진리를 분별하며 영을 지각하는 인간의 부분입니다. 도덕적 자의식이 혼의 기초이며, 도덕적 선택과 하나님을 아는 능력이 혼의 특징입니다. 혼은 내주하는 신성한 영과 구별되는데, 영은 마음이 처음 도덕적 활동을 시작할 때 도착하고 바로 그 순간 혼이 탄생합니다.</div></div><div class="qa"><button type="button" class="qa-toggle" aria-expanded="false"><span class="qmark">Q3</span><span>가니드와 여정에서 만난 이들이 다마스커스의 서기관의 정체를 몰랐다는 사실은 무엇을 보여 줍니까?</span></button><div class="answer">예수의 이 시기 사역이 전적으로 개인적이었고 자신을 드러내지 않았다는 것을 보여 줍니다. 그럼에도 가디아, 포춘, 로마의 서른 명, 크리스퍼스 같은 이들은 훗날 그리스도교의 확산에 큰 역할을 했고, 가니드는 배운 진리를 인도에 퍼뜨렸습니다. 고노드에게 말했듯 그의 사명은 책을 쓰는 것이 아니라 한 생애를 사는 것이었습니다.</div></div></div>
+  <div class="panel" id="s7-quo"><p class="qcount">본문 그대로 옮긴 문장입니다. 번호는 편:장.절.</p>
+    <div class="quotes"><div class="quote"><div class="ref">133:5.4</div><div class="qtext">과학자들은 언젠가 중력, 빛, 전기의 에너지 곧 힘의 현시를 측정할 수 있을지 모르지만, 바로 그 과학자들도 이 우주 현상들이 무엇인지는 결코 (과학적으로) 말해 줄 수 없다. 과학은 물리적 에너지 활동을 다루고, 종교는 영원한 가치를 다룬다. 참된 철학은 이 양적 관찰과 질적 관찰을 상호 연관시키려고 최선을 다하는 지혜에서 자라난다. 순전히 물리적인 과학자가 영적 맹목은 말할 것도 없고 수학적 교만과 통계적 자기중심주의에 걸릴 위험이 언제나 존재한다.</div></div><div class="quote"><div class="ref">133:5.5</div><div class="qtext">생명은 전적으로 물질적이지 않은 현상들을 포함한다. 산수는 한 사람이 양 한 마리의 털을 십 분에 깎을 수 있다면 열 사람은 그것을 일 분에 깎을 수 있다고 말한다. 그것은 건전한 수학이지만 참이 아니다. 열 사람은 그렇게 할 수 없기 때문이다. 그들은 서로 몹시 방해가 되어 일이 크게 지연될 것이다.</div></div><div class="quote"><div class="ref">133:5.6</div><div class="qtext">그러나 인간 인격을 다룰 때는 그러한 인격 연합이 단순한 산술적 합이 아니라 그 방정식에 관련된 인격 수의 제곱과 같은 합이라고 말하는 것이 진리에 더 가깝다. 조율된 작업 조화 속에 있는 인간의 사회 집단은 그 부분들의 단순한 합보다 훨씬 더 큰 힘을 나타낸다.</div></div><div class="quote"><div class="ref">133:5.7</div><div class="qtext">과학과 종교가 둘 다 덜 독단적이 되고 비판에 더 관대해질 때, 그때 철학은 우주에 대한 지성적 이해에서 통일성을 이루기 시작할 것이다.</div></div><div class="quote"><div class="ref">133:5.9</div><div class="qtext">물질과 영, 그리고 그 둘 사이에 개입하는 상태는 실제 우주의 참된 통일성을 이루는 세 가지 상호 관련되고 상호 연합된 수준이다. 사실과 가치의 우주 현상이 아무리 다르게 보일지라도, 그것들은 결국 최상 존재 안에서 통일된다.</div></div><div class="quote"><div class="ref">133:6.5</div><div class="qtext">자의식은 그 자체로는 혼이 아니다. 도덕적 자의식은 참된 인간 자아실현이며 인간 혼의 기초를 이룬다.</div></div><div class="quote"><div class="ref">133:6.6</div><div class="qtext">구원은 도덕적 의식의 자아실현이 영성화되는 것이며, 그로써 생존 가치를 갖게 된다. 모든 형태의 혼 갈등은 도덕적, 곧 영적 자의식과 순전히 지적인 자의식 사이의 조화 결여에 있다.</div></div><div class="quote"><div class="ref">133:6.7</div><div class="qtext">물질 과학과 영적 기준이 인간의 혼을 발견하지 못할지라도, 도덕적으로 의식하는 모든 필사자는 자기 혼의 존재를 실제적이고 실질적인 인격적 체험으로서 안다.”</div></div><div class="quote"><div class="ref">133:7.7</div><div class="qtext">관념은 단순히 감각의 기록이 아니다. 관념은 감각에 인격적 자아의 성찰적 해석을 더한 것이다.</div></div><div class="quote"><div class="ref">133:7.10</div><div class="qtext">신체적 감각 의식만으로 구성된 인간의 마음은 결코 영적 수준에 이를 수 없다.</div></div><div class="quote"><div class="ref">133:7.12</div><div class="qtext">최상으로 행복하고 효율적으로 통일된 마음은 하늘에 계신 아버지의 뜻을 행하는 데 온전히 바쳐진 마음이다. 해결되지 않은 갈등은 통일성을 파괴하고 마음의 붕괴로 끝날 수 있다. 그러나 혼의 생존 특성은 어떤 대가를 치르더라도 마음의 평화를 확보하려는 시도로, 고귀한 열망의 포기로, 영적 이상의 타협으로 길러지지 않는다. 오히려 그런 평화는 참된 것의 승리를 굳세게 주장함으로써 얻어지며, 이 승리는 선의 강력한 힘으로 악을 극복하는 데서 성취된다.</div></div><div class="quote"><div class="ref">133:8.2</div><div class="qtext">“이 도시는 팔레스타인에서 멀지 않다. 아마 언젠가 내가 여기 다시 오게 될 것이다.”</div></div><div class="quote"><div class="ref">133:9.3</div><div class="qtext">그리고 그는 히브리 현인의 말에 크게 매료되었다. “지혜가 으뜸이다. 그러므로 지혜를 얻으라. 네가 지식을 구하는 그 모든 추구와 더불어 명철을 얻으라. 지혜를 높이라. 그러면 지혜가 너를 높이리라. 네가 지혜를 품기만 하면 지혜가 너를 영예롭게 하리라.”</div></div><div class="quote"><div class="ref">133:9.6</div><div class="qtext">이렇게 해서 사람의 아들의 생애에서 교사 여호수아의 사명이라고 일컬을 수 있는 그 장이 끝났다.</div></div></div></div>
+</section></div></main>
+
+<footer>한국 유란시아서 독자 모임 · 인용문은 유란시아서 한글 본문 그대로이며 절 번호를 함께 표기했습니다.</footer>
+
+<div class="printbar"><button type="button" id="printBtn">PDF로 출력하기</button></div>
+
+<script>
+(function(){
+  function closestEl(el, sel){
+    while(el && el.nodeType === 1){
+      if(el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var tab = closestEl(e.target, "button.tab");
+    if(tab){
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var open = panel.className.indexOf("open") === -1;
+      panel.className = open ? panel.className + " open" : panel.className.replace(/\s*open/, "");
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      var chev = tab.getElementsByClassName("chev")[0];
+      if(chev) chev.innerHTML = open ? "\u25B4" : "\u25BE";
+      return;
+    }
+    var qbtn = closestEl(e.target, ".qa-toggle");
+    if(qbtn){
+      var ans = qbtn.nextElementSibling;
+      var o = ans.className.indexOf("open") === -1;
+      ans.className = o ? ans.className + " open" : ans.className.replace(/\s*open/, "");
+      qbtn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+  });
+  var pb = document.getElementById("printBtn");
+  if(pb) pb.addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
