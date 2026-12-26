@@ -79,7 +79,7 @@ window.LECTURE=function(d){
     h+=d.slides.map(function(s,k){
       var ps=(s.x||'').split(/\n+/).filter(Boolean).map(function(p){return '<p>'+UBLINK(esc(p))+'</p>';}).join('');
       return '<section id="s'+(k+1)+'"><h3><i>'+(k+1)+'</i>'+esc(s.t||'')+'</h3>'
-        +'<img loading="lazy" src="../slides/'+pad(d.n)+'/'+pad(k+1)+'.jpg" alt="" data-k="'+(k+1)+'">'+ps+'</section>';
+        +'<img loading="lazy" src="https://audio.urantiareaders.com/core52/slides/'+pad(d.n)+'/'+pad(k+1)+'.jpg" alt="" data-k="'+(k+1)+'">'+ps+'</section>';
     }).join('');
   } else h+='<div class="empty">이 강은 원고 대신 위의 자료로 공부합니다.</div>';
   main.innerHTML=h;

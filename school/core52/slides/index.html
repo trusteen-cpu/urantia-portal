@@ -5,7 +5,8 @@
 <script src="/auth.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>유란시아서 핵심 52강 · PPT 슬라이드</title>
-<script>if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<script>
+var IMG='https://audio.urantiareaders.com/core52/slides/';if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <style>
 :root{--bg:#0f1726;--panel:#172238;--ink:#e9edf4;--mute:#9aa7bd;--gold:#e0b45a;--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box}
@@ -114,18 +115,18 @@ window.LECTURE=function(d){
   if(d.interactive) links.push('<a href="'+d.interactive+'"'+tgt+'>🧭 인터렉티브 스터디</a>');
   if(d.audiobook) links.push('<a href="'+d.audiobook+'"'+tgt+'>🎧 오디오북</a>');
   sub.innerHTML='슬라이드 '+d.slides.length+'장'+(links.length?' · '+links.join(' · '):'');
-  strip.innerHTML=d.slides.map(function(s,k){return '<button data-k="'+k+'" title="'+esc(s.t)+'"><img loading="lazy" src="'+pad(d.n)+'/'+pad(k+1)+'.jpg" alt=""><i>'+(k+1)+'</i></button>';}).join('');
+  strip.innerHTML=d.slides.map(function(s,k){return '<button data-k="'+k+'" title="'+esc(s.t)+'"><img loading="lazy" src="'+IMG+pad(d.n)+'/'+pad(k+1)+'.jpg" alt=""><i>'+(k+1)+'</i></button>';}).join('');
   var h=+(location.hash.replace('#','')||1); go(Math.min(Math.max(h-1,0),d.slides.length-1));
 };
 function go(k){
   if(!L) return; I=(k+L.slides.length)%L.slides.length;
-  img.src=pad(L.n)+'/'+pad(I+1)+'.jpg'; img.alt=L.slides[I].t||('슬라이드 '+(I+1));
+  img.src=IMG+pad(L.n)+'/'+pad(I+1)+'.jpg'; img.alt=L.slides[I].t||('슬라이드 '+(I+1));
   cnt.textContent=(I+1)+' / '+L.slides.length;
   st.textContent=L.slides[I].t||'';
   notes.textContent=L.slides[I].x||'(이 슬라이드에는 원고가 없습니다)';
   [].forEach.call(strip.children,function(b,j){b.classList.toggle('cur',j===I);});
   history.replaceState(null,'','?n='+L.n+(EMB?'&embed=1':'')+'#'+(I+1));
-  var nx=new Image(); nx.src=pad(L.n)+'/'+pad((I+1)%L.slides.length+1)+'.jpg';
+  var nx=new Image(); nx.src=IMG+pad(L.n)+'/'+pad((I+1)%L.slides.length+1)+'.jpg';
 }
 prev.onclick=b2.onclick=function(){go(I-1);};
 next.onclick=b3.onclick=function(){go(I+1);};
