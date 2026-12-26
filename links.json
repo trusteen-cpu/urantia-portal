@@ -74,6 +74,10 @@
           "url": "https://urantiareaders.com/devotion/morning"
         },
         {
+          "name": "365일 영혼의 기도",
+          "url": "/prayer365.html"
+        },
+        {
           "name": "명상록",
           "url": "/meditation/",
           "member": true
