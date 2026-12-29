@@ -69,8 +69,11 @@ let D=[],R=[],cur=0;
 const dayOf=()=>{const t=new Date(),m=t.getMonth()+1,d=m===2&&t.getDate()===29?28:t.getDate();return (D.find(x=>x.m===m&&x.d===d)||D[0]).n};
 function toc(v){const q=(v||'').trim();$('toc').innerHTML=[...Array(12).keys()].map(k=>{const L=D.filter(x=>x.m===k+1&&(!q||x.t.includes(q)));if(!L.length)return'';
  return '<details'+(q||L.some(x=>x.n===cur)?' open':'')+'><summary>'+(k+1)+'월</summary><ol>'+L.map(x=>'<li>'+(x.r?'<a href="#'+x.n+'"'+(x.n===cur?' class="cur"':'')+'>':'<span title="준비 중">')+'<b>'+x.m+'월 '+x.d+'일</b>'+E(x.t)+(x.r?'</a>':'</span>')+'</li>').join('')+'</ol></details>'}).join('')}
+const BASE='https://audio.urantiareaders.com/study365/day/',GOT={};
+window.STUDY365=(n,h)=>{GOT[n]=h};
+const load=x=>GOT[x.n]!=null?Promise.resolve(GOT[x.n]):new Promise((ok,no)=>{const s=document.createElement('script');s.src=BASE+String(x.n).padStart(3,'0')+'.js?v='+x.r;s.onload=()=>{s.remove();GOT[x.n]!=null?ok(GOT[x.n]):no()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)});
 async function show(n){const x=D[n-1];cur=n;toc($('q').value);$('sel').value=n;const i=R.indexOf(x);$('prev').disabled=i<=0;$('next').disabled=i<0||i>=R.length-1;$('pdf').href=x.pdf;
- $('page').innerHTML='<p>불러오는 중…</p>';try{const r=await fetch('day/'+String(n).padStart(3,'0')+'.html?v='+x.r);if(!r.ok)throw 0;const h=await r.text();if(cur===n){$('page').innerHTML=h;document.title=x.m+'월 '+x.d+'일 '+x.t+' | 365일 유란시아서 공부';scrollTo(0,0)}}catch(e){$('page').innerHTML='<p>글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주십시오.</p>'}}
+ $('page').innerHTML='<p>불러오는 중…</p>';try{const h=await load(x);if(cur===n){$('page').innerHTML=h;document.title=x.m+'월 '+x.d+'일 '+x.t+' | 365일 유란시아서 공부';scrollTo(0,0)}}catch(e){$('page').innerHTML='<p>글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주십시오.</p>'}}
 function go(){const h=+location.hash.slice(1),x=D[h-1];if(x&&x.r)return show(h);const t=dayOf(),y=R.find(z=>z.n===t)||R[0];
  if(y)show(y.n);else{document.querySelector('.bar').style.display='none';$('page').innerHTML='<div class="hero"><h1>365일 유란시아서 공부</h1><p>첫 글을 준비하고 있습니다. 1월 1일 글부터 차례로 올립니다.</p></div><div class="in">'+D.slice(0,31).map(z=>'<div>'+z.m+'월 '+z.d+'일 &nbsp; '+E(z.t)+'</div>').join('')+'</div>'}}
 $('prev').onclick=()=>location.hash=R[R.findIndex(x=>x.n===cur)-1].n;$('next').onclick=()=>location.hash=R[R.findIndex(x=>x.n===cur)+1].n;$('sel').onchange=e=>location.hash=e.target.value;
