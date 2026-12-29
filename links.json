@@ -64,11 +64,6 @@
           "member": true
         },
         {
-          "name": "오늘의 취침 묵상 ",
-          "url": "/devotion/",
-          "member": true
-        },
-        {
           "member": true,
           "name": "오늘의 아침 묵상 ",
           "url": "https://urantiareaders.com/devotion/morning"
@@ -90,6 +85,10 @@
         {
           "name": "365일 유란시아서와 함께",
           "url": "/365days/"
+        },
+        {
+          "name": "365일 유란시아서 공부",
+          "url": "/study365/"
         }
       ]
     },

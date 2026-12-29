@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>365일 유란시아서 공부 | 한국 유란시아서 독자회</title>
+<meta name="description" content="한 해 365개 주제로 유란시아서를 공부합니다. 날마다 강독, 기도, 유란시아서 본문, 오늘의 공부와 되새김을 담았습니다.">
+<link rel="canonical" href="https://urantiareaders.com/study365/">
+<meta property="og:title" content="365일 유란시아서 공부">
+<meta property="og:description" content="365개 주제로 한 해 동안 유란시아서를 공부합니다">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--a:#1f3a5f;--tint:#eaf0f7;--gold:#9a743a;--sand:#f7f1e3;--ink:#2a2f3a;--mut:#5f6672;--rule:#d9e0ea;--sans:"Noto Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbfc;color:var(--ink);font:17px/1.85 "Noto Serif KR","Batang",serif;word-break:keep-all;overflow-wrap:anywhere}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;background:var(--a);color:#fff;font:700 16px/1.2 var(--sans)}
+.top .ttl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{display:none;font:700 14px/1 var(--sans);color:#fff;background:transparent;border:1px solid #ffffff80;border-radius:8px;padding:9px 11px}
+.lay{display:grid;grid-template-columns:300px minmax(0,1fr)}
+aside{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;background:#fff;border-right:1px solid var(--rule);padding:12px 10px 40px;font:14.5px/1.45 var(--sans)}
+aside input{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;margin-bottom:8px}
+aside summary{cursor:pointer;font-weight:700;color:var(--a);padding:8px 6px}
+aside ol{list-style:none;margin:0;padding:0}
+aside li a,aside li span{display:grid;grid-template-columns:62px 1fr;padding:6px;border-radius:6px;text-decoration:none;color:var(--ink)}
+aside li a:hover{background:var(--tint)}
+aside li a.cur{background:var(--a);color:#fff}
+aside li span{color:#8a919c}
+main{max-width:860px;width:100%;margin:0 auto;padding:22px 24px 70px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font:700 14px/1.2 var(--sans)}
+.bar button,.bar select,.bar a{font:inherit;border:1px solid var(--rule);background:#fff;color:var(--a);border-radius:8px;padding:9px 12px;cursor:pointer;text-decoration:none;max-width:100%}
+.bar .pdf{background:var(--gold);border-color:var(--gold);color:#fff;margin-left:auto}
+.bar button:disabled{color:#a5abb5;cursor:default}
+.hero{background:var(--a);color:#fff;text-align:center;padding:26px 18px;border-radius:12px;font-family:var(--sans)}
+.hero p{margin:0;color:#e8d9b5;font-size:15px}.hero h1{margin:6px 0;font-size:29px;line-height:1.3}
+.in{margin:16px 0 0;padding:14px 18px;background:#fff;border:1px solid var(--rule);border-radius:10px;font:15px/1.7 var(--sans)}
+.in a{color:var(--a);text-decoration:none;display:block}.in a:hover{text-decoration:underline}.in a.s{padding-left:20px;color:var(--mut)}
+h2{margin:52px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--gold);color:var(--a);font:700 24px/1.35 var(--sans);scroll-margin-top:64px}
+h3{margin:42px 0 12px;color:var(--a);font:700 20px/1.4 var(--sans);scroll-margin-top:64px}
+h4{margin:26px 0 8px;color:#1f5fa8;font:700 17px/1.45 var(--sans)}
+p{margin:0 0 13px}
+blockquote,.box{margin:16px 0;padding:14px 18px;border-left:4px solid var(--gold);background:var(--sand);border-radius:0 8px 8px 0}
+blockquote cite{font-style:normal;color:var(--gold);font-size:14px;white-space:nowrap}
+.box{border-color:var(--a);background:var(--tint)}.box ul{margin:6px 0 0}
+.pray{text-align:center}.pray p{margin:0 0 20px}
+.ub{font-size:16px;line-height:1.8}.ub sup{font:11px var(--sans);color:#7d8593;margin-right:5px}
+.tw{overflow-x:auto;margin:14px 0 20px}table{border-collapse:collapse;width:100%;font:14.5px/1.55 var(--sans)}
+caption{font-weight:700;color:var(--a);padding:6px}th{background:var(--a);color:#fff}th,td{border:1px solid #b8c6d8;padding:8px 10px;text-align:left;vertical-align:top}td:first-child{background:var(--tint)}
+ul{padding-left:22px}li{margin-bottom:5px}
+.embed .top,.embed aside{display:none}.embed .lay{display:block}.embed h2,.embed h3{scroll-margin-top:12px}
+@media(max-width:820px){.top button{display:block}.lay{display:block}aside{display:none;position:fixed;inset:52px 0 0 0;width:100%;height:auto;z-index:15}.toc aside{display:block}main{padding:16px 16px 60px}body{font-size:16.5px}.hero h1{font-size:24px}.bar .pdf{margin-left:0}}
+@media print{.top,aside,.bar{display:none!important}.lay{display:block}}
+</style>
+<script src="/home-button.js" data-into=".top" defer></script>
+</head>
+<body>
+<div class="top"><span class="ttl">365일 유란시아서 공부</span><button id="tg" type="button">☰ 목차</button></div>
+<div class="lay">
+<aside><input id="q" type="search" placeholder="주제 찾기" aria-label="주제 찾기"><div id="toc"></div></aside>
+<main>
+<div class="bar"><button id="prev" type="button">‹ 전날</button><select id="sel" aria-label="날짜 고르기"></select><button id="next" type="button">다음 날 ›</button><a class="pdf" id="pdf" target="_blank" rel="noopener">PDF로 받기</a></div>
+<div id="page"><p>불러오는 중…</p></div>
+</main></div>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');
+let D=[],R=[],cur=0;
+const dayOf=()=>{const t=new Date(),m=t.getMonth()+1,d=m===2&&t.getDate()===29?28:t.getDate();return (D.find(x=>x.m===m&&x.d===d)||D[0]).n};
+function toc(v){const q=(v||'').trim();$('toc').innerHTML=[...Array(12).keys()].map(k=>{const L=D.filter(x=>x.m===k+1&&(!q||x.t.includes(q)));if(!L.length)return'';
+ return '<details'+(q||L.some(x=>x.n===cur)?' open':'')+'><summary>'+(k+1)+'월</summary><ol>'+L.map(x=>'<li>'+(x.r?'<a href="#'+x.n+'"'+(x.n===cur?' class="cur"':'')+'>':'<span title="준비 중">')+'<b>'+x.m+'월 '+x.d+'일</b>'+E(x.t)+(x.r?'</a>':'</span>')+'</li>').join('')+'</ol></details>'}).join('')}
+async function show(n){const x=D[n-1];cur=n;toc($('q').value);$('sel').value=n;const i=R.indexOf(x);$('prev').disabled=i<=0;$('next').disabled=i<0||i>=R.length-1;$('pdf').href=x.pdf;
+ $('page').innerHTML='<p>불러오는 중…</p>';try{const r=await fetch('day/'+String(n).padStart(3,'0')+'.html?v='+x.r);if(!r.ok)throw 0;const h=await r.text();if(cur===n){$('page').innerHTML=h;document.title=x.m+'월 '+x.d+'일 '+x.t+' | 365일 유란시아서 공부';scrollTo(0,0)}}catch(e){$('page').innerHTML='<p>글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주십시오.</p>'}}
+function go(){const h=+location.hash.slice(1),x=D[h-1];if(x&&x.r)return show(h);const t=dayOf(),y=R.find(z=>z.n===t)||R[0];
+ if(y)show(y.n);else{document.querySelector('.bar').style.display='none';$('page').innerHTML='<div class="hero"><h1>365일 유란시아서 공부</h1><p>첫 글을 준비하고 있습니다. 1월 1일 글부터 차례로 올립니다.</p></div><div class="in">'+D.slice(0,31).map(z=>'<div>'+z.m+'월 '+z.d+'일 &nbsp; '+E(z.t)+'</div>').join('')+'</div>'}}
+$('prev').onclick=()=>location.hash=R[R.findIndex(x=>x.n===cur)-1].n;$('next').onclick=()=>location.hash=R[R.findIndex(x=>x.n===cur)+1].n;$('sel').onchange=e=>location.hash=e.target.value;
+$('q').oninput=e=>toc(e.target.value);$('tg').onclick=()=>document.body.classList.toggle('toc');
+$('toc').addEventListener('click',e=>{if(e.target.closest('a'))document.body.classList.remove('toc')});
+$('page').addEventListener('click',e=>{const a=e.target.closest('a[data-to]');if(a){e.preventDefault();$(a.dataset.to).scrollIntoView({behavior:'smooth'})}});
+addEventListener('hashchange',go);
+fetch('days.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;R=D.filter(x=>x.r);$('sel').innerHTML=R.map(x=>'<option value="'+x.n+'">'+x.m+'월 '+x.d+'일 '+E(x.t)+'</option>').join('');toc();go()}).catch(()=>{$('page').innerHTML='<p>목록을 읽지 못했습니다.</p>'});
+</script>
+</body>
+</html>
